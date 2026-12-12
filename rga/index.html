@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0b0b">
+<title>Overlap: R/GA Alumni</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='12' cy='16' r='9' fill='none' stroke='%23ff2b2b' stroke-width='3'/%3E%3Ccircle cx='20' cy='16' r='9' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0b0b0b; --panel:#161616; --line:#2a2a2a; --ink:#f4f4f4; --mute:#9a9a9a;
+  --red:#ff2b2b; --red-ink:#fff; --ok:#34d27b;
+  --r:14px; --pad:clamp(16px,4vw,24px);
+  font-family: ui-sans-serif, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+body{min-height:100svh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:30rem;margin:0 auto;padding:var(--pad);padding-bottom:6.5rem}
+[hidden]{display:none!important}
+
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:800;letter-spacing:-.01em;font-size:1.05rem;margin:.25rem 0 1.25rem}
+.brand svg{width:34px;height:24px;flex:none}
+.brand small{display:block;font-weight:500;color:var(--mute);font-size:.8rem;letter-spacing:0}
+
+h1{font-size:clamp(1.9rem,8vw,2.6rem);line-height:1.02;letter-spacing:-.03em;margin:.2rem 0 .8rem}
+h2{font-size:1.05rem;margin:1.6rem 0 .7rem;letter-spacing:-.01em}
+p{line-height:1.45}
+.mute{color:var(--mute)}
+.lede{color:#cfcfcf;font-size:1.02rem;margin:0 0 1.4rem}
+
+label{display:block;font-size:.85rem;color:var(--mute);margin:0 0 .35rem}
+.field{margin-bottom:1rem}
+input[type=text],select{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.85rem .9rem;font-size:1rem;outline:none;appearance:none}
+input[type=text]:focus,select:focus{border-color:var(--ink)}
+.row{display:flex;gap:.75rem}.row>*{flex:1;min-width:0}
+.check{display:flex;align-items:center;gap:.55rem;font-size:.95rem;color:var(--ink);margin:-.25rem 0 1rem}
+.check input{width:1.2rem;height:1.2rem;accent-color:var(--red)}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:.55rem;width:100%;border:0;border-radius:999px;padding:1rem 1.2rem;font-weight:750;font-size:1.05rem;cursor:pointer;background:var(--ink);color:#000}
+.btn.red{background:var(--red);color:var(--red-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5}
+.btn svg{width:22px;height:22px}
+.err{color:#ff8a8a;font-size:.9rem;min-height:1.2em;margin:.5rem 0 0}
+
+/* Me */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:var(--pad)}
+.qrcard{text-align:center}
+.qrcard .who{font-weight:800;font-size:1.35rem;letter-spacing:-.02em;margin:0}
+.qrcard .yrs{color:var(--mute);margin:.2rem 0 1rem;font-variant-numeric:tabular-nums}
+.qr{background:#fff;border-radius:12px;padding:12px;display:inline-block;line-height:0}
+.qr img,.qr svg{width:min(62vw,240px);height:auto;display:block}
+.hint{font-size:.88rem;color:var(--mute);margin:.9rem 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:1rem 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.8rem .6rem;text-align:center}
+.stat b{display:block;font-size:1.7rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat span{font-size:.75rem;color:var(--mute)}
+.stat.hot b{color:var(--red)}
+
+/* lists */
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:center;gap:.8rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+.list .rank{width:1.8rem;text-align:right;font-weight:800;color:var(--mute);font-variant-numeric:tabular-nums}
+.list .nm{flex:1;min-width:0}
+.list .nm b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list .nm span{font-size:.82rem;color:var(--mute)}
+.list .sc{text-align:right;font-variant-numeric:tabular-nums}
+.list .sc b{font-size:1.25rem}
+.list .sc span{display:block;font-size:.72rem;color:var(--mute)}
+.list li.me{background:linear-gradient(90deg,rgba(255,43,43,.14),transparent);border-radius:8px;padding-left:.4rem}
+.list li.gold .rank{color:#ffd34d}
+.pill{display:inline-block;font-size:.72rem;padding:.15rem .5rem;border-radius:999px;background:#2a2a2a;color:#ddd;margin-left:.3rem;vertical-align:1px}
+.pill.red{background:var(--red);color:#fff}
+.empty{color:var(--mute);text-align:center;padding:1.5rem 0}
+
+/* tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(11,11,11,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:.5rem .75rem calc(.5rem + env(safe-area-inset-bottom))}
+.tabs .in{max-width:30rem;margin:0 auto;display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:.5rem;align-items:center}
+.tab{background:none;border:0;color:var(--mute);font-size:.78rem;display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.35rem 0;cursor:pointer}
+.tab svg{width:24px;height:24px}
+.tab[aria-selected=true]{color:var(--ink)}
+.tab.scan{background:var(--red);color:#fff;border-radius:999px;flex-direction:row;justify-content:center;gap:.45rem;font-size:1rem;font-weight:800;padding:.85rem 0}
+
+/* scanner */
+.scanner{position:fixed;inset:0;z-index:20;background:#000;display:flex;flex-direction:column}
+.scanner video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scanner .frame{position:absolute;left:50%;top:45%;width:min(70vw,300px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:22px;box-shadow:0 0 0 100vmax rgba(0,0,0,.55);outline:3px solid #fff}
+.scanner .top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 14px) 16px 0}
+.scanner .top b{font-size:1.05rem}
+.scanner .close{background:rgba(255,255,255,.15);border:0;border-radius:999px;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+.scanner .msg{position:absolute;z-index:1;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 28px);text-align:center;padding:0 24px;color:#ddd}
+
+/* result sheet */
+.sheet{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center}
+.sheet .box{width:100%;max-width:30rem;background:var(--panel);border-radius:22px 22px 0 0;padding:1.6rem var(--pad) calc(1.4rem + env(safe-area-inset-bottom));animation:up .28s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.venn{display:block;margin:0 auto .6rem;width:150px;height:84px}
+.sheet h3{text-align:center;font-size:1.5rem;letter-spacing:-.02em;margin:.2rem 0 .3rem}
+.sheet .big{text-align:center;font-size:3rem;font-weight:850;letter-spacing:-.04em;color:var(--red);margin:.2rem 0 0;line-height:1}
+.sheet .sub{text-align:center;color:#cfcfcf;margin:.4rem 0 1rem}
+.timeline{position:relative;height:56px;margin:.6rem 0 1.2rem}
+.timeline .bar{position:absolute;height:14px;border-radius:7px}
+.timeline .a{top:6px;background:#fff}
+.timeline .b{top:26px;background:#777}
+.timeline .ov{top:0;height:46px;border-radius:4px;background:rgba(255,43,43,.3);border-left:2px solid var(--red);border-right:2px solid var(--red)}
+.timeline .ax{position:absolute;bottom:0;font-size:.7rem;color:var(--mute);font-variant-numeric:tabular-nums}
+.facts{list-style:none;padding:0;margin:0 0 1.2rem}
+.facts li{padding:.45rem 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem}
+.facts li span{color:var(--mute)}
+.facts li b{font-weight:400;text-align:right}
+
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 12px);transform:translateX(-50%);z-index:40;background:var(--ink);color:#000;border-radius:999px;padding:.7rem 1.1rem;font-weight:650;font-size:.92rem;box-shadow:0 8px 30px rgba(0,0,0,.5);max-width:92vw;text-align:center}
+
+/* projector board */
+body.board .wrap{max-width:64rem}
+body.board .tabs{display:none}
+body.board h1{font-size:clamp(2rem,5vw,4rem)}
+body.board .list li{padding:1rem .4rem}
+body.board .list .nm b{font-size:clamp(1.1rem,2.2vw,1.8rem)}
+body.board .list .sc b{font-size:clamp(1.4rem,2.8vw,2.4rem)}
+.boardhead{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap}
+.boardjoin{display:flex;align-items:center;gap:1rem}
+.boardjoin .qr img,.boardjoin .qr svg{width:150px}
+.boardstats{display:flex;gap:2rem;color:var(--mute);margin:.2rem 0 1rem}
+.boardstats b{color:var(--ink);font-size:1.6rem;display:block}
+@media (min-width:60rem){ body.board .list{columns:2;column-gap:3rem} body.board .list li{break-inside:avoid} }
+@media (prefers-reduced-motion:reduce){.sheet .box{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <svg viewBox="0 0 34 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#ff2b2b" stroke-width="3"/><circle cx="22" cy="12" r="9.5" fill="none" stroke="#fff" stroke-width="3"/></svg>
+    <div>Overlap<small id="eventName">R/GA Alumni</small></div>
+  </div>
+
+  <section id="vLoading"><p class="mute">Loading…</p></section>
+
+  <section id="vSetup" hidden>
+    <h1>Almost ready</h1>
+    <p class="lede">This game needs its Firebase config. Paste it into <code>rga/config.js</code>; the steps are in <code>tools/rga/README.md</code>.</p>
+  </section>
+
+  <section id="vError" hidden>
+    <h1>Can’t connect</h1>
+    <p class="lede" id="errText">Check your connection and reload.</p>
+    <button class="btn" onclick="location.reload()">Reload</button>
+  </section>
+
+  <section id="vJoin" hidden>
+    <h1>Who did you overlap with?</h1>
+    <p class="lede">Tell us when you were at R/GA. Then scan each other’s codes: every alum whose years overlap with yours puts you up the leaderboard.</p>
+    <form id="joinForm" autocomplete="off" novalidate>
+      <div class="field"><label for="fName">Your name</label><input type="text" id="fName" maxlength="40" required placeholder="First and last" autocomplete="name"></div>
+      <div class="row">
+        <div class="field"><label for="fStart">Started</label><select id="fStart" required></select></div>
+        <div class="field"><label for="fEnd">Left</label><select id="fEnd" required></select></div>
+      </div>
+      <label class="check"><input type="checkbox" id="fCurrent"> I still work there</label>
+      <div class="field"><label for="fOffice">Main office</label><input type="text" id="fOffice" maxlength="40" list="offices" placeholder="New York"></div>
+      <div class="field"><label for="fRole">Discipline</label><input type="text" id="fRole" maxlength="40" list="roles" placeholder="Technology"></div>
+      <datalist id="offices"><option>New York</option><option>San Francisco</option><option>Los Angeles</option><option>Chicago</option><option>Austin</option><option>Portland</option><option>London</option><option>Berlin</option><option>Stockholm</option><option>Bucharest</option><option>São Paulo</option><option>Buenos Aires</option><option>Santiago</option><option>Bogotá</option><option>Mexico City</option><option>Singapore</option><option>Sydney</option><option>Melbourne</option><option>Tokyo</option><option>Shanghai</option></datalist>
+      <datalist id="roles"><option>Technology</option><option>Design</option><option>Copy</option><option>Strategy</option><option>Production</option><option>Account</option><option>Data</option><option>Product</option><option>Experience design</option><option>Motion</option><option>Ventures</option><option>Operations</option></datalist>
+      <button class="btn red" type="submit" id="joinBtn">Get my code</button>
+      <p class="err" id="joinErr" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="vMe" hidden>
+    <div class="card qrcard">
+      <p class="who" id="meName"></p>
+      <p class="yrs" id="meYears"></p>
+      <div class="qr" id="meQr" role="img" aria-label="Your connection code"></div>
+      <p class="hint">Hold your phone up to theirs. One of you scans the other’s code and you’re both connected.</p>
+    </div>
+    <div class="stats">
+      <div class="stat hot"><b id="sOver">0</b><span>overlaps</span></div>
+      <div class="stat"><b id="sMet">0</b><span>people met</span></div>
+      <div class="stat"><b id="sRank">–</b><span>rank</span></div>
+    </div>
+    <h2>Your people</h2>
+    <ul class="list" id="myList"></ul>
+    <p class="empty" id="myEmpty">Nobody yet. Go find someone from your era.</p>
+    <p class="mute" style="font-size:.8rem;margin-top:2rem">Playing as <span id="meName2"></span>. Your profile lives in this browser, so keep using this one tonight. <a href="#" id="editLink" style="color:inherit">Edit name or office</a></p>
+  </section>
+
+  <section id="vBoard" hidden>
+    <div class="boardhead">
+      <div>
+        <h1>Leaderboard</h1>
+        <div class="boardstats"><div><b id="bPlayers">0</b>alumni playing</div><div><b id="bLinks">0</b>connections</div><div id="bOldWrap" hidden><b id="bOld"></b>earliest start</div></div>
+      </div>
+      <div class="boardjoin" id="boardJoin" hidden><div class="qr" id="joinQr"></div><p class="mute" style="max-width:12rem">Scan to play.<br>Ranked by how many people you met whose R/GA years overlap with yours.</p></div>
+    </div>
+    <p class="mute" id="boardRule" style="font-size:.9rem;margin-top:0">Ranked by people met whose R/GA years overlapped with yours. Ties go to most shared years.</p>
+    <ul class="list" id="boardList"></ul>
+    <p class="empty" id="boardEmpty">No connections yet.</p>
+  </section>
+</div>
+
+<nav class="tabs" id="tabs" hidden>
+  <div class="in" role="tablist">
+    <button class="tab" role="tab" data-tab="me" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>My code</button>
+    <button class="tab scan" id="scanBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg>Scan</button>
+    <button class="tab" role="tab" data-tab="board" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21V11M16 21V7M12 21V3M4 21h16"/></svg>Leaderboard</button>
+  </div>
+</nav>
+
+<div class="scanner" id="scanner" hidden>
+  <video id="cam" playsinline muted></video>
+  <div class="frame" aria-hidden="true"></div>
+  <div class="top"><b>Scan their code</b><button class="close" id="scanClose" aria-label="Close scanner"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p class="msg" id="scanMsg">Point at the code on their phone.</p>
+</div>
+
+<div class="sheet" id="sheet" hidden><div class="box" id="sheetBox" role="dialog" aria-modal="true" aria-labelledby="rName"></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="vendor/qrcode.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
