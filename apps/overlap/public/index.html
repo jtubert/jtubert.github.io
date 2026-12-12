@@ -139,11 +139,6 @@ body.board .list .sc b{font-size:clamp(1.4rem,2.8vw,2.4rem)}
 
   <section id="vLoading"><p class="mute">Loading…</p></section>
 
-  <section id="vSetup" hidden>
-    <h1>Almost ready</h1>
-    <p class="lede">This game needs its Firebase config. Paste it into <code>rga/config.js</code>; the steps are in <code>tools/rga/README.md</code>.</p>
-  </section>
-
   <section id="vError" hidden>
     <h1>Can’t connect</h1>
     <p class="lede" id="errText">Check your connection and reload.</p>
@@ -219,7 +214,7 @@ body.board .list .sc b{font-size:clamp(1.4rem,2.8vw,2.4rem)}
 <div class="sheet" id="sheet" hidden><div class="box" id="sheetBox" role="dialog" aria-modal="true" aria-labelledby="rName"></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script src="vendor/qrcode.js"></script>
+<script src="lib/qrcode.js"></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>

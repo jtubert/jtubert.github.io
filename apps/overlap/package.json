@@ -1,0 +1,17 @@
+{
+  "name": "overlap",
+  "private": true,
+  "description": "Overlap: an R/GA alumni party game. Vercel + Neon.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "jsqr": "^1.4.0",
+    "pngjs": "^7.0.0"
+  }
+}

@@ -3,8 +3,9 @@ const { PNG } = require('pngjs');
 const jsQR = require('jsqr');
 const { execSync } = require('child_process');
 const fs = require('fs');
-const BASE = 'http://localhost:4000/rga/?emu';
-const OUT = require('os').tmpdir() + '/rga-shots';
+const PORT = process.env.PORT || 3000;
+const BASE = `http://localhost:${PORT}/`;
+const OUT = process.env.OUT || require('os').tmpdir() + '/overlap-shots';
 fs.mkdirSync(OUT, { recursive: true });
 let fails = 0;
 const check = (name, cond, extra = '') => { console.log((cond ? 'ok   ' : 'FAIL ') + name, extra); if (!cond) fails++; };
@@ -46,10 +47,10 @@ async function qrOf(page) {
   await A.page.screenshot({ path: OUT + '/1-me.png' });
 
   const urlA = await qrOf(A.page);
-  check('QR decodes to a code URL', /\/rga\/#c=\w+\.\w+$/.test(urlA || ''), urlA);
+  check('QR decodes to a code URL', /\/#c=\w+\.\w+$/.test(urlA || ''), urlA);
 
   // Bob "scans" Alice: same page, hash-only navigation
-  await B.page.goto(urlA.replace('/rga/#', '/rga/?emu#'));
+  await B.page.goto(urlA);
   await B.page.waitForSelector('#sheet:not([hidden])', { timeout: 10000 });
   const bSheet = await B.page.textContent('#sheetBox');
   check('Bob sees 3 years with Alice', /Alice Arnold/.test(bSheet) && /3 years/.test(bSheet) && /2010 to 2012/.test(bSheet), bSheet.replace(/\s+/g, ' ').slice(0, 160));
@@ -65,14 +66,14 @@ async function qrOf(page) {
 
   // rescan: already connected
   await B.page.click('#rDone');
-  await B.page.goto(urlA.replace('/rga/#', '/rga/?emu#'));
+  await B.page.goto(urlA);
   await B.page.waitForSelector('#sheet:not([hidden])');
   check('rescan says already connected', /already connected/.test(await B.page.textContent('#sheetBox')));
   await B.page.click('#rDone');
 
   // Carol scans Alice: no overlap
   const C2 = C.page;
-  await C2.goto(urlA.replace('/rga/#', '/rga/?emu#'));
+  await C2.goto(urlA);
   await C2.waitForSelector('#sheet:not([hidden])');
   const cSheet = await C2.textContent('#sheetBox');
   check('Carol: different eras', /Different eras/.test(cSheet) && /left in 2012; you started in 2016/.test(cSheet), cSheet.replace(/\s+/g, ' ').slice(0, 160));
@@ -80,16 +81,16 @@ async function qrOf(page) {
 
   // own code
   const urlC = await qrOf(C2);
-  await C2.goto(urlC.replace('/rga/#', '/rga/?emu#'));
+  await C2.goto(urlC);
   await C2.waitForSelector('#toast:not([hidden])');
   check('own code refused', /your own code/.test(await C2.textContent('#toast')));
 
   // forged token
-  await C2.goto(urlA.replace('/rga/#', '/rga/?emu#').replace(/\.(\w+)$/, '.forgedforgedforged1234'));
+  await C2.goto(urlA.replace(/\.(\w+)$/, '.forgedforgedforged1234'));
   await new Promise(r => setTimeout(r, 1500));
   // C already linked to A, so forged token to A shows "already". Use Bob with forged token instead:
   const urlB = await qrOf(B.page);
-  await C2.goto(urlB.replace('/rga/#', '/rga/?emu#').replace(/\.(\w+)$/, '.forgedforgedforged1234'));
+  await C2.goto(urlB.replace(/\.(\w+)$/, '.forgedforgedforged1234'));
   await C2.waitForFunction(() => /didn’t work/.test(document.querySelector('#toast').textContent), null, { timeout: 8000 }).catch(() => {});
   check('forged token refused', /didn’t work/.test(await C2.textContent('#toast')), await C2.textContent('#toast'));
 
@@ -115,7 +116,7 @@ async function qrOf(page) {
   // projector
   const P = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const pp = await P.newPage();
-  await pp.goto('http://localhost:4000/rga/?emu#board');
+  await pp.goto(BASE + '#board');
   await pp.waitForFunction(() => document.querySelectorAll('#boardList li').length >= 3 && document.querySelector('#bLinks').textContent !== '0');
   check('board stats', (await pp.textContent('#bPlayers')) === '3' && (await pp.textContent('#bLinks')) === '2' && (await pp.textContent('#bOld')) === '2005',
     [await pp.textContent('#bPlayers'), await pp.textContent('#bLinks'), await pp.textContent('#bOld')].join(','));
@@ -133,6 +134,20 @@ async function qrOf(page) {
   check('camera scan connects Dan to Bob (1 year)', /Bob Brown/.test(dSheet) && /1 year/.test(dSheet) && /in 2011/.test(dSheet), dSheet.replace(/\s+/g, ' ').slice(0, 120));
   check('scanner closed after scan', await D.page.isHidden('#scanner'));
   await camBrowser.close();
+
+  // Direct API abuse, bypassing the page
+  const call = async (a, body, auth) => { const r = await fetch(BASE + 'api/game?a=' + a, { method: body ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json', ...(auth && { Authorization: auth }) }, body: body && JSON.stringify(body) }); return { status: r.status, json: await r.json() }; };
+  check('state without auth is 401', (await call('state')).status === 401);
+  check('forged auth is 401', (await call('state', null, 'Bearer abcdefgh.ijklmnop')).status === 401);
+  const ev = await call('join', { name: 'Eve', start: 2010, end: 2012 });
+  const eveAuth = `Bearer ${ev.json.id}.${ev.json.key}`;
+  const aliceId = urlA.match(/#c=(\w+)\./)[1];
+  check('connect with wrong token is 404', (await call('connect', { id: aliceId, tok: 'guessguessguess' }, eveAuth)).status === 404);
+  check('bad years rejected', (await call('join', { name: 'X', start: 2015, end: 2010 })).status === 400);
+  const board = await call('board');
+  check('board leaks no secrets', !/key_hash|scan_token|"tok"|"key"/.test(JSON.stringify(board.json)));
+  check('board totals: 5 players, 3 links', board.json.players === 5 && board.json.links === 3, JSON.stringify({ p: board.json.players, l: board.json.links }));
+  check('XSS name is escaped', await (async () => { const x = await call('join', { name: '<img src=x onerror=alert(1)>', start: 2010, end: 2011 }); const B2 = B.page; await B2.goto(BASE + '#c=' + x.json.id + '.' + (await call('state', null, `Bearer ${x.json.id}.${x.json.key}`)).json.me.tok); await B2.waitForFunction(() => /img/.test(document.querySelector('#rName')?.textContent || ''), null, { timeout: 8000 }); return (await B2.$$('#sheetBox img')).length === 0 && /&lt;img|<img/.test(await B2.textContent('#rName')); })());
 
   await browser.close();
   console.log(fails ? `\n${fails} FAILED` : '\nall passed');

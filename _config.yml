@@ -29,4 +29,6 @@ exclude:
    # repo notes and build scripts: in the public GitHub repo, not pages of the site
    - CLAUDE.md
    - tools
+   # Overlap, the alumni party game: deployed by Vercel, not part of this site
+   - apps
 
