@@ -159,10 +159,10 @@ words: `_includes/logo/tagline.svg`, on `/work/` and on the story's last page.
 sort posts by type (`_data/lanes.yml`); he chose to keep both meanings rather
 than re-sort the posts.
 
-**The story's lines.** `_includes/route.html` runs the three lines down the
-gutter of every page after the cover, with the dot on the post's lane.
-`templates/END.html` is the last page, added by `index.markdown` after the
-sheet's rows, so it is not a post and `story_complete` now fires on it.
+**The story's last page** is `templates/END.html`, added by `index.markdown`
+after the sheet's rows, so it is not a post and `story_complete` fires on it.
+The three lines once also ran down the left of every story page; he saw it live
+and did not like it (December 2026). Do not bring them back.
 
 **The cover reel has the logo baked in.** `assets/homepage-cover.mp4` carries its
 own titles, so the logo drawing itself, the orange, and the closing name are

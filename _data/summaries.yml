@@ -2,6 +2,7 @@
 # Lives here rather than in the CSV because `npm run download`
 # overwrites that file from the Google Sheet. If you later add a
 # `summary` column to the sheet, that wins over anything here.
+gatorade: "For Gatorade at El Cruce, a website let family and friends record messages that runners heard along the race: more than 24,900, from 59 countries."
 latinspot: "Latinspots interviews Juan Tubert on creativity, media, technology and AI, and on how Tombras evolved out of Buenos Aires."
 mirren: "Juan Tubert spoke on a panel at Mirren Live, held May 13 and 14, 2026."
 ojo_full: "Full video of Juan Tubert's talk at El Ojo de Iberoamérica, now on YouTube."

@@ -1,8 +1,0 @@
-{%- comment -%}
-  The logo's three lines down the side of a story page, the same on every page
-  so that tapping through reads as following one route. The dot is on the line
-  this post's category belongs to (_data/lanes.yml), as on /work/.
-{%- endcomment -%}
-{%- assign cat = include.category | upcase -%}
-{%- assign lane = site.data.lanes.of[cat] | default: "work" -%}
-<div class="route on-{{ lane }}"><i></i><i></i><i></i><b></b></div>
