@@ -1,6 +1,7 @@
 <amp-story-page id="{{ include.id }}" class="pg-quote ms-st-pg" auto-advance-after="{{ include.autoAdvance }}">
   <amp-story-grid-layer template="vertical">
     <div class="frame">
+      {% include route.html category=include.category %}
 
       <svg class="quote-mark" viewBox="0 0 269.875 233.147" aria-hidden="true">
         <path d="M.057,203.475a64.413,64.413,0,1,0,43.436-60.731C57.951,59.828,122.609,6.357,62.671,50.365-3.792,99.165-.014,201.512.061,203.387.061,203.417.057,203.443.057,203.475Z" transform="translate(0 -34.571)" fill="currentColor" />

@@ -152,6 +152,18 @@ only icon include). Its mark is one `<symbol id="jt-mark">` in
 each page, because inlining it per page added about 50 KB. The publisher logo is
 `assets/logo/publisher.png`.
 
+**The tagline** (December 2026) is "Connecting business, creativity and
+technology", drawn as the logo with its three lines running on into the three
+words: `_includes/logo/tagline.svg`, on `/work/` and on the story's last page.
+`/about/` prints it from `tagline` in `person.yml`. The same three lines still
+sort posts by type (`_data/lanes.yml`); he chose to keep both meanings rather
+than re-sort the posts.
+
+**The story's lines.** `_includes/route.html` runs the three lines down the
+gutter of every page after the cover, with the dot on the post's lane.
+`templates/END.html` is the last page, added by `index.markdown` after the
+sheet's rows, so it is not a post and `story_complete` now fires on it.
+
 **The cover reel has the logo baked in.** `assets/homepage-cover.mp4` carries its
 own titles, so the logo drawing itself, the orange, and the closing name are
 edits to the video, not elements over it. Changing any of them means re-editing

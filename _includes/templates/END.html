@@ -1,0 +1,16 @@
+{%- comment -%}
+  The story's last page, added by index.markdown after the sheet's rows: the
+  three lines that ran down every page end in the tagline. Not a sheet row, so
+  it is not a post and is not counted as one.
+{%- endcomment -%}
+<amp-story-page id="tagline" class="pg-end ms-st-pg">
+  <amp-story-grid-layer template="vertical">
+    <div class="frame">
+      {% capture lock %}{% include logo/tagline.svg class="lock" %}{% endcapture %}{{ lock | remove: ' pathLength="100"' }}
+      <p class="end-name">{{ site.data.person.name }}<br>CTO at {{ site.data.person.employer.name }}</p>
+    </div>
+  </amp-story-grid-layer>
+  <amp-story-page-outlink layout="nodisplay" theme="custom" cta-accent-color="#ff4a1c" cta-accent-element="background">
+    <a href="{{ site.url }}/work/" title="See all {{ site.data.nav.total }} posts" data-vars-ctalink="{{ site.url }}/work/">See all {{ site.data.nav.total }} posts</a>
+  </amp-story-page-outlink>
+</amp-story-page>

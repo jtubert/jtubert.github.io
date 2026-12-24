@@ -34,3 +34,5 @@ date:   2025-06-08 11:16:09 -0400
     preview=story.preview
   %}
 {% endfor %}
+
+{% include templates/END.html %}

@@ -17,6 +17,9 @@ alternate_names:
   - John Tubert
   - Juan (John) Tubert
 job_title: Chief Technology Officer
+# On /about/ under his name, and drawn as the logo in _includes/logo/tagline.svg.
+# His words, December 2026.
+tagline: Connecting business, creativity and technology
 employer:
   name: Tombras
   url: https://www.tombras.com/

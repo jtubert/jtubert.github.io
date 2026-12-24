@@ -39,7 +39,7 @@ amp-story-grid-layer{
 	width:100%;
 	height:100%;
 	box-sizing:border-box;
-	padding:7em 1.75em 94px;
+	padding:7em 1.75em 94px 4.3em;
 	display:flex;
 	flex-direction:column;
 	gap:1.35em;
@@ -52,23 +52,74 @@ amp-story-grid-layer{
 .eyebrow{
 	position:absolute;
 	top:4.6em;
-	left:1.75em;
+	left:4.3em;
 	right:1.75em;
 	display:flex;
 	align-items:center;
 	gap:.62em;
-}
-.glyph{
-	display:block;
-	width:1.5em;
-	height:1.25em;
-	flex:0 0 auto;
 }
 .eyebrow-label{
 	font-size:1em;
 	font-weight:700;
 	color:var(--ink-3);
 	line-height:1.2;
+}
+
+/* The three lines, in the gutter left of the column (_includes/route.html). They
+   run off both ends of the page and sit in the same place on all of them. The
+   dot lands level with the category label. */
+.route{
+	position:absolute;
+	left:1.35em;
+	top:0;
+	bottom:0;
+	width:1.48em;
+	color:var(--ink);
+}
+.route i{
+	position:absolute;
+	top:0;
+	bottom:0;
+	left:0;
+	width:.24em;
+	background:var(--accent);
+}
+.route i:nth-child(2){
+	left:.62em;
+	background:currentColor;
+}
+.route i:nth-child(3){
+	left:1.24em;
+	background:currentColor;
+}
+.route b{
+	position:absolute;
+	top:4.72em;
+	left:-.36em;
+	width:.96em;
+	height:.96em;
+	border-radius:50%;
+	background:var(--accent);
+}
+.route.on-work b{
+	left:.26em;
+	background:currentColor;
+}
+.route.on-awards b{
+	left:.88em;
+	background:currentColor;
+}
+.pg-quote .route b{
+	top:50%;
+}
+.pg-full .route{
+	color:var(--on-dark);
+}
+amp-story-page[active] .route b{
+	animation:pop .45s ease-out .1s backwards;
+}
+@keyframes pop{
+	from{transform:scale(0)}
 }
 
 /* Media well. flex-shrink is deliberate: a long headline is allowed
@@ -117,12 +168,15 @@ amp-story-grid-layer{
 	align-items:center;
 	gap:.55em;
 	flex:0 0 auto;
-	font-size:.85em;
+	font-size:.78em;
 	font-weight:600;
-	letter-spacing:.05em;
+	/* one line: the longest address and month just fit, reaching a little into
+	   the page's right margin */
+	margin-right:-.8em;
 	text-transform:uppercase;
 	color:var(--ink-3);
 	line-height:1.2;
+	white-space:nowrap;
 }
 .meta-sep{
 	width:.24em;
@@ -234,7 +288,6 @@ amp-story-grid-layer{
 	height:20%;
 	background:linear-gradient(to bottom, rgba(16,16,20,.6) 0%, rgba(16,16,20,0) 100%);
 }
-.pg-full .glyph,
 .pg-full .eyebrow-label,
 .pg-full .meta{
 	color:rgba(247,245,241,.88);
@@ -248,13 +301,80 @@ amp-story-grid-layer{
 	color:var(--on-dark);
 }
 
+/* ---------- last page: the tagline ---------- */
+
+.pg-end .frame{
+	padding-left:1.75em;
+	justify-content:center;
+	gap:2.4em;
+}
+.lock{
+	display:block;
+	width:100%;
+	height:auto;
+	color:var(--ink);
+}
+.lock .w{
+	fill:currentColor;
+	font:700 32px Manrope, system-ui, sans-serif;
+	letter-spacing:-.6px;
+}
+.end-name{
+	margin:0;
+	font-size:1.55em;
+	font-weight:700;
+	line-height:1.35;
+	letter-spacing:-.02em;
+	color:var(--ink);
+}
+/* It draws itself, as on /work/ (site.css). AMP rejects pathLength, so --len is
+   each line's measured length; the dash gap is longer than any of them. */
+.l0{--len:377}
+.l1{--len:406;--at:.12s}
+.l2{--len:404;--at:.24s}
+.l3{--len:253;--at:1.1s}
+.l4{--len:136;--at:1.1s}
+.n10{--at:.12s}
+.n20{--at:.24s}
+.n30{--at:1.1s}
+.n01{--at:1.6s}
+.n11{--at:1.7s}
+.n21{--at:1.8s}
+.n31,.n40{--at:2.6s}
+amp-story-page[active] .lock .l{
+	stroke-dasharray:var(--len) 900;
+	animation:line 1.9s cubic-bezier(.6,0,.2,1) var(--at,0s) backwards;
+}
+amp-story-page[active] .lock .n{
+	transform-box:fill-box;
+	transform-origin:center;
+	animation:pop .45s ease-out var(--at,0s) backwards;
+}
+amp-story-page[active] .lock .w{
+	animation:word .5s ease-out var(--at,0s) backwards;
+}
+@keyframes line{
+	/* in px: a bare number will not interpolate to 0 and jumps instead */
+	from{stroke-dashoffset:calc((var(--len) + 8) * 1px)}
+}
+@keyframes word{
+	from{opacity:0;transform:translateX(-10px)}
+}
+@media (prefers-reduced-motion:reduce){
+	amp-story-page[active] .route b,
+	amp-story-page[active] .lock .l,
+	amp-story-page[active] .lock .n,
+	amp-story-page[active] .lock .w{
+		animation:none;
+	}
+}
+
 /* ---------- quote ---------- */
 
 .pg-quote .frame{
 	padding-top:4.6em;
 	justify-content:center;
 	gap:1.6em;
-	padding-left:2.1em;
 	padding-right:2.1em;
 }
 .quote-mark{
