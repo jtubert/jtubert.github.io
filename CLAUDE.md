@@ -145,9 +145,18 @@ shares, then `work.css` for `/work/` or `entry.css` for the entry pages,
 **The JT logo** (December 2026) is three parallel lines ending in dots, in
 `_includes/logo/`. The header is `_includes/masthead.html` and the footer
 `_includes/site-footer.html`. The orange `--accent` is for fills, lines and dots
-only: as text on the cream it is 2.9:1, so words use `--link`. **The AMP story
-has not been moved to the logo yet**, so it keeps `favicons.html` (the photo
-icon) while the ordinary pages use `favicons-site.html`.
+only: as text on the cream it is 2.9:1, so words use `--link`. The AMP
+story uses the same colours, lane glyphs and icons (`favicons-site.html` is the
+only icon include). Its mark is one `<symbol id="jt-mark">` in
+`_includes/logo/mark-story.svg`, defined once on the cover and referenced by
+each page, because inlining it per page added about 50 KB. The publisher logo is
+`assets/logo/publisher.png`.
+
+**The cover reel has the logo baked in.** `assets/homepage-cover.mp4` carries its
+own titles, so the logo drawing itself, the orange, and the closing name are
+edits to the video, not elements over it. Changing any of them means re-editing
+the video; `homepage-cover.jpg` is its frame at 2.6 s and has to follow. The
+untouched reel is in git history at `03ef337`.
 
 **The logo draws itself once per visit**, on whichever page the visit starts:
 the large mark on `/work/`, the header's elsewhere. `_includes/logo-once.html`

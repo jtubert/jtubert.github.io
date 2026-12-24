@@ -8,6 +8,7 @@
 
   <amp-story-grid-layer template="vertical">
     <div class="frame">
+      {% include logo/mark-story.svg %}
       <h1 class="sr-only">Juan Tubert — Chief Technology Officer at Tombras</h1>
       {%- comment -%}
         The cover is a video whose words are pixels, so a crawler reading the
@@ -23,8 +24,8 @@
     The one link from the story into the rest of the site. Without it the
     homepage, the only page Google had indexed, pointed at nothing but other
     sites, so every /work/ page was reachable only through the sitemap, which
-    Google treats as a weak signal. One link is enough: /work/ carries the
-    drawer, which exposes all of them.
+    Google treats as a weak signal. One link is enough: /work/ lists
+    all of them.
 
     On the cover because it has no call to action of its own to displace; every
     other page already spends its single outlink on the external article. The
@@ -33,7 +34,7 @@
     served from an AMP cache on another host, where a root-relative href would
     resolve against the cache.
   {%- endcomment -%}
-  <amp-story-page-outlink layout="nodisplay" theme="custom" cta-accent-color="#e0141d" cta-accent-element="background">
+  <amp-story-page-outlink layout="nodisplay" theme="custom" cta-accent-color="#ff4a1c" cta-accent-element="background">
     <a href="{{ site.url }}/work/" title="See all {{ site.data.nav.total }} posts" data-vars-ctalink="{{ site.url }}/work/">See all {{ site.data.nav.total }} posts</a>
   </amp-story-page-outlink>
 
