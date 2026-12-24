@@ -30,6 +30,7 @@
       if (a.closest('.cta')) return 'cta';
       if (a.closest('.media-link') || a.closest('.media')) return 'pdf';
       if (a.closest('.picks')) return 'pick';
+      if (a.closest('.posts')) return 'list';
       if (a.closest('.wnav-drawer')) return 'menu';
       if (a.closest('.wnav-step') || a.closest('.pager-link')) return 'pager';
       if (a.closest('.brandmark')) return 'brand';
@@ -40,15 +41,14 @@
 
     // A readable name for the thing that was clicked. The logo is an image
     // with no text, and both a drawer row and a pick lead with a small span,
-    // the month and the category, which run straight into the title:
+    // the month or the category, which run straight into the title:
     // "JunCreativity, Media..." and "BOOKYou Work for Your User".
     function labelOf(a, kind) {
       var t = '';
-      var strip = kind === 'menu' ? '.wnav-mo' : (kind === 'pick' ? '.pk' : null);
+      var strip = { menu: '.wnav-mo', pick: '.pk', list: '.mo, .tg' }[kind];
       if (strip) {
         var copy = a.cloneNode(true);
-        var lead = copy.querySelector(strip);
-        if (lead) lead.remove();
+        copy.querySelectorAll(strip).forEach(function (lead) { lead.remove(); });
         t = copy.textContent || '';
       } else {
         t = a.textContent || '';
@@ -93,11 +93,11 @@
 
       if (kind === 'menu')  jtEvent('menu_nav',  { to_path: url.pathname, link_text: label });
       if (kind === 'pick')  jtEvent('pick_click',{ to_path: url.pathname, link_text: label });
+      if (kind === 'list')  jtEvent('list_click',{ to_path: url.pathname, link_text: label });
       if (kind === 'pager') jtEvent('pager_nav', { to_path: url.pathname, method: 'button' });
     }, true);
 
-    // Is the side menu found at all? The lede points at it, so this is the
-    // line that says whether the pointing works.
+    // Is the side menu found at all? Only the entry pages carry it.
     document.addEventListener('click', function (e) {
       var t = e.target && e.target.closest && e.target.closest('#wnav-toggle');
       if (t && t.getAttribute('aria-expanded') !== 'true') jtEvent('menu_open', {});

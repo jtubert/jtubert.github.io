@@ -1,21 +1,28 @@
 #!/usr/bin/env python3
 """
-Small square thumbnails for the cards that lead /work/.
+The pictures on /work/: a large card for each featured entry and a small
+thumbnail for every row of the list.
 
-Only the featured entries need one - the rest of the index is a text list -
-so this generates from _data/featured.json, which the page generator writes.
+  assets/thumbs/cards/<id>.jpg   960x640, the entries in _data/featured.json
+  assets/thumbs/list/<id>.jpg    288x192, every entry in _data/work_list.json
 
-Images are centre-cropped; videos use their poster, or a frame pulled with
-ffmpeg when there is no poster. Skips work already done, so re-running is
+Both of those files are written by the page generator, so run it first.
+
+Images are cropped; videos use their poster, or a frame pulled with ffmpeg when
+the poster is missing or nearly blank. Skips work already done, so re-running is
 cheap - only new or changed assets are processed.
+
+_data/thumbs.json records which source produced each file. The page reads it
+too: an entry that is not in it gets the logo instead of a broken image.
 """
-import csv, glob, json, os, shutil, subprocess, sys
+import hashlib
+import csv, glob, json, os, re, shutil, subprocess, sys
 
 # `python3` resolves to a different interpreter depending on which shell runs
 # this - homebrew's has no Pillow, miniforge's does. Rather than pin a path in
 # package.json, find one that works and hand off to it.
 try:
-    from PIL import Image, ImageStat
+    from PIL import Image, ImageOps, ImageStat
 except ModuleNotFoundError:
     if os.environ.get('_THUMBS_REEXEC'):
         sys.exit('thumbs: no python3 with Pillow found. pip install Pillow')
@@ -31,9 +38,13 @@ except ModuleNotFoundError:
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT  = os.path.join(ROOT, 'assets', 'thumbs')
-SIZE = 288           # 90px of picture inside the border; 288 covers a 3x screen
-MAX_BYTES = 24000
-HAND = os.path.join(ROOT, 'assets', 'thumbs-src')   # hand-made art wins
+MANIFEST = os.path.join(ROOT, '_data', 'thumbs.json')
+CARD = (960, 640)    # up to 395 CSS px wide on a desktop
+LIST = (288, 192)    # 96 CSS px wide; 288 covers a 3x screen
+MAX_BYTES = {CARD: 130000, LIST: 16000}
+HAND = os.path.join(ROOT, 'assets', 'thumbs-src')   # hand-made card art wins
+FALLBACK = 'assets/story-poster-landscape.jpg'
+VIDEO = ('.mp4', '.mov', '.webm')
 
 
 def detail(im):
@@ -73,97 +84,129 @@ def clean(p):
 def exists(p):
     return p and p != 'N/A' and os.path.exists(os.path.join(ROOT, p))
 
-def square(im, dst):
-    """Crop biased above centre. Screenshots put their headline at the top and
-    photographs put faces there, so a true centre crop slices through both."""
-    w, h = im.size
-    s = min(w, h)
-    top = int((h - s) * 0.18)
-    im = im.crop(((w - s) // 2, top, (w - s) // 2 + s, top + s))
-    im = im.resize((SIZE, SIZE), Image.LANCZOS)
-    for q in range(78, 25, -6):
+def crop(im, dst, size, focus):
+    """Cover-crop to size. focus is where the vertical cut falls: 0 keeps the
+    top, 1 the bottom. Transparent art is laid on white first, or JPEG turns
+    the clear parts black."""
+    im = ImageOps.exif_transpose(im).convert('RGBA')
+    flat = Image.new('RGBA', im.size, 'white')
+    flat.alpha_composite(im)
+    im = ImageOps.fit(flat.convert('RGB'), size, Image.LANCZOS, centering=(0.5, focus))
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    for q in range(84, 40, -6):
         im.save(dst, 'JPEG', quality=q, optimize=True, progressive=True)
-        if os.path.getsize(dst) < MAX_BYTES:
+        if os.path.getsize(dst) < MAX_BYTES[size]:
             break
 
-def main():
-    os.makedirs(OUT, exist_ok=True)
-    fp = os.path.join(ROOT, '_data', 'featured.json')
-    if not os.path.exists(fp):
-        print('thumbs: no _data/featured.json - run generate-entry-pages.py first')
-        return 1
-    want = {i['id'] for i in json.load(open(fp, encoding='utf-8'))['items']}
-    rows = [r for r in csv.DictReader(open(os.path.join(ROOT, '_data/stories.csv'), encoding='utf-8'))
-            if (r.get('id') or '').strip() in want]
-    # Entries demoted out of the featured set shouldn't leave art behind.
-    for f in os.listdir(OUT):
-        if f.endswith('.jpg') and f[:-4] not in want:
-            os.remove(os.path.join(OUT, f))
-    # Which source produced each file, so that swapping art - or deleting an
-    # override so the derived frame comes back - actually invalidates it.
-    mpath = os.path.join(OUT, 'sources.json')
-    try:
-        manifest = json.load(open(mpath, encoding='utf-8'))
-    except Exception:
-        manifest = {}
-    made = skipped = nothing = 0
-    for r in rows:
-        eid = r['id'].strip()
-        dst = os.path.join(OUT, f'{eid}.jpg')
-        asset, poster = clean(r.get('asset')), clean(r.get('poster'))
-        src = None
-        # A file dropped in assets/thumbs-src/ beats anything derived from the
-        # sheet: art composed for a 90px square always reads better than a
-        # crop out of a video frame or a title card.
+def load_focus():
+    """_data/thumb_focus.yml: entry id to vertical crop, for the list."""
+    path = os.path.join(ROOT, '_data', 'thumb_focus.yml')
+    if not os.path.exists(path):
+        return {}
+    return {k: float(v) for k, v in
+            re.findall(r'^([\w-]+):\s*([\d.]+)\s*$', open(path, encoding='utf-8').read(), re.M)}
+
+def digest(path):
+    """Content hash, not mtime: a fresh clone gives every file a new mtime,
+    which would rebuild and re-commit every picture for nothing."""
+    h = hashlib.sha1()
+    with open(path, 'rb') as f:
+        for chunk in iter(lambda: f.read(1 << 20), b''):
+            h.update(chunk)
+    return h.hexdigest()[:12]
+
+def pick_source(row, eid, hand):
+    asset, poster = clean(row.get('asset')), clean(row.get('poster'))
+    if hand:
         for ext in ('.png', '.jpg', '.jpeg', '.webp'):
             cand = os.path.join('assets', 'thumbs-src', eid + ext)
-            if os.path.exists(os.path.join(ROOT, cand)):
-                src = cand
-                break
-        if src:
-            pass
-        elif r.get('type') == 'image' and exists(asset):
-            src = asset
-        elif exists(poster):
-            src = poster
-        elif exists(asset):
-            src = asset                       # a video with no poster
+            if exists(cand):
+                return cand
+    if row.get('type') == 'image' and exists(asset):
+        return asset
+    if exists(poster):
+        return poster
+    if exists(asset):
+        return asset                            # a video with no poster
+    # a quote has no art; use what the page generator gives it as og:image
+    return FALLBACK if exists(FALLBACK) else None
+
+def draw(row, eid, src, dst, size, focus):
+    srcp = os.path.join(ROOT, src)
+    asset = clean(row.get('asset'))
+    try:
+        if src.lower().endswith(VIDEO):
+            crop(Image.open(best_frame(srcp, eid)), dst, size, focus)
+            return
+        crop(Image.open(srcp), dst, size, focus)
+        # A poster is preferred, but some are a title card or a fade. If the
+        # result carries almost no detail and there is a video behind it, pull a
+        # real frame instead.
+        if not src.startswith('assets/thumbs-src') and exists(asset) \
+           and asset.lower().endswith(VIDEO) and detail(Image.open(dst)) < 20:
+            frame = best_frame(os.path.join(ROOT, asset), eid)
+            if frame and detail(Image.open(frame)) > detail(Image.open(dst)):
+                crop(Image.open(frame), dst, size, focus)
+    finally:
+        for t in glob.glob(os.path.join(OUT, f'_{eid}_*.png')):
+            os.remove(t)
+
+def build(kind, ids, rows, size, old, hand, focus, default):
+    """One set of pictures. Returns its manifest: id to [source, hash, focus]."""
+    out = os.path.join(OUT, kind)
+    os.makedirs(out, exist_ok=True)
+    # Entries dropped from the set shouldn't leave art behind.
+    for f in os.listdir(out):
+        if f.endswith('.jpg') and f[:-4] not in ids:
+            os.remove(os.path.join(out, f))
+    new, made, skipped, nothing = {}, 0, 0, 0
+    for eid in ids:
+        row = rows.get(eid)
+        src = pick_source(row, eid, hand) if row else None
+        dst = os.path.join(out, f'{eid}.jpg')
         if not src:
             nothing += 1
             continue
-        srcp = os.path.join(ROOT, src)
-        stamp = [src, int(os.path.getmtime(srcp)), SIZE]
-        if os.path.exists(dst) and manifest.get(eid) == stamp \
-           and Image.open(dst).size == (SIZE, SIZE):
+        at = focus.get(eid, default)
+        stamp = [src, digest(os.path.join(ROOT, src)), at]
+        if os.path.exists(dst) and old.get(eid) == stamp and Image.open(dst).size == size:
+            new[eid] = stamp
             skipped += 1
             continue
         try:
-            if src.lower().endswith(('.mp4', '.mov', '.webm')):
-                square(Image.open(best_frame(srcp, eid)).convert('RGB'), dst)
-                for t in glob.glob(os.path.join(OUT, f'_{eid}_*.png')):
-                    os.remove(t)
-            else:
-                square(Image.open(srcp).convert('RGB'), dst)
-            # A poster is preferred, but some posters are a title card or a
-            # fade. If the result carries almost no detail and there is a video
-            # behind it, pull a real frame instead.
-            if not src.startswith('assets/thumbs-src') and \
-               detail(Image.open(dst)) < 20 and exists(asset) and \
-               asset.lower().endswith(('.mp4', '.mov', '.webm')):
-                frame = best_frame(os.path.join(ROOT, asset), eid)
-                if frame and detail(Image.open(frame)) > detail(Image.open(dst)):
-                    square(Image.open(frame).convert('RGB'), dst)
-                for t in glob.glob(os.path.join(OUT, f'_{eid}_*.png')):
-                    os.remove(t)
-            manifest[eid] = stamp
+            draw(row, eid, src, dst, size, at)
+            new[eid] = stamp
             made += 1
         except Exception as e:
             print(f'  {eid}: {e.__class__.__name__} on {src}')
             nothing += 1
-    json.dump({k: v for k, v in manifest.items() if k in want}, open(mpath, 'w'), indent=1)
-    total = sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT) if f.endswith('.jpg'))
-    print(f'thumbs: {made} generated, {skipped} already current, {nothing} without art')
-    print(f'  {len([f for f in os.listdir(OUT) if f.endswith(".jpg")])} files, {total//1024} KB total')
+    total = sum(os.path.getsize(os.path.join(out, f)) for f in os.listdir(out))
+    print(f'thumbs/{kind}: {made} generated, {skipped} already current, '
+          f'{nothing} without art, {total//1024} KB total')
+    return new
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    data = lambda n: os.path.join(ROOT, '_data', n)
+    for need in ('featured.json', 'work_list.json'):
+        if not os.path.exists(data(need)):
+            print(f'thumbs: no _data/{need} - run generate-entry-pages.py first')
+            return 1
+    cards = [i['id'] for i in json.load(open(data('featured.json'), encoding='utf-8'))['items']]
+    listed = [i['id'] for g in json.load(open(data('work_list.json'), encoding='utf-8'))['years']
+              for i in g['items']]
+    rows = {(r.get('id') or '').strip(): r
+            for r in csv.DictReader(open(data('stories.csv'), encoding='utf-8'))}
+    try:
+        old = json.load(open(MANIFEST, encoding='utf-8'))
+    except Exception:
+        old = {}
+    # Hand-made art is composed for the cards; the small list wants the plain
+    # picture, and thumb_focus.yml is tuned for its crop.
+    new = {'cards': build('cards', cards, rows, CARD, old.get('cards', {}), True, {}, 0.12),
+           'list': build('list', listed, rows, LIST, old.get('list', {}), False, load_focus(), 0.4)}
+    with open(MANIFEST, 'w', encoding='utf-8') as f:
+        json.dump(new, f, indent=1)
     return 0
 
 if __name__ == '__main__':

@@ -12,12 +12,10 @@ Everything is driven from one Google Sheet, and every entry appears twice:
    `amp-story-page` per sheet row.
 2. **`/work/<id>/`** is a normal HTML page per entry, plus the **`/work/`**
    landing. These exist because the story alone gave all 52 entries one URL,
-   which is unindexable. The landing does **not** list the entries: it is a
-   full-bleed clip with a headline and three picks over it, and the full list
-   lives in the drawer behind the edge tab, the same drawer every entry page
-   carries. The drawer is
-   rendered server-side from `_data/nav.json`, so all 49 links are in the
-   markup of every page either way.
+   which is unindexable. The landing lists every entry on the page, grouped by
+   year, from `_data/work_list.json`. The entry pages carry the same entries in
+   a drawer behind the edge tab, from `_data/nav.json`. Both are rendered
+   server-side.
 3. **`/about/`** is the answer to "who is Juan Tubert?", built for answer
    engines: a 40 to 80 word third-person answer directly under the name, then
    question-shaped headings, each with a direct answer, then lists, tables and a
@@ -46,7 +44,9 @@ survive a download lives in the repo instead:
 | `_data/selected.yml` | The hand-picked ids that lead `/work/` as cards. Currently `telemundo`, `ojo3`, `agenciasargentinas`. |
 | `_data/pick_titles.yml` | Short titles for those cards, keyed by id. Without one a card shows the sheet title up to its first colon, which is wrong when the colon follows a label ("Talk: ...") or there is none. |
 | `_data/summaries.yml` | Fallback summaries, used only when the sheet column is empty. |
-| `assets/thumbs-src/<id>.jpg` | Hand-made card art that overrides the derived thumbnail. |
+| `_data/lanes.yml` | Which of the three lines on `/work/` each `category` sits on, and the filter labels. The generator warns about a category that is missing. |
+| `_data/thumb_focus.yml` | Vertical crop for a `/work/` list thumbnail that the default cuts badly. |
+| `assets/thumbs-src/<id>.jpg` | Hand-made card art, 3:2, that overrides the derived card. |
 | `_data/media_links.yml` | Entries whose hero opens a PDF. `id: <url> | <optional caption>`. |
 | `_data/audio.yml` | Entries with an episode to play. Same `id: <url> | <caption>` format. |
 | `_data/extra_images.yml` | Entries with a second picture under the hero, after its captions. `id: <url> | <alt text>`. Currently `sxsw` and `latinoaisummit`. |
@@ -59,7 +59,8 @@ survive a download lives in the repo instead:
 | `_data/thumb_alt.yml` | Alt text for the `/work/` pick thumbnails, describing the image rather than repeating the title beside it. |
 
 Generated, do not edit by hand: `work/*.md`, `_data/featured.json`,
-`_data/years.yml`, `_data/lastmod.json`, `assets/thumbs/*`.
+`_data/years.yml`, `_data/lastmod.json`, `_data/work_list.json`,
+`_data/thumbs.json`, `assets/thumbs/*`.
 
 ## Commands
 
@@ -88,8 +89,9 @@ and never by today, which changed every build and made its lastmod say "now".
 run deploying that exact commit to succeed (through `gh`) and only then submits,
 so Bing is never sent to the previous build.
 
-Order matters: `generate_thumbs` reads `_data/featured.json`, which
-`generate_pages` writes. It exits non-zero if that file is missing.
+Order matters: `generate_thumbs` reads `_data/featured.json` and
+`_data/work_list.json`, which `generate_pages` writes. It exits non-zero if
+either is missing.
 
 `npm run deploy` is `git add . && git commit && git push` with a generic
 message. Prefer a real commit message when the change is worth explaining.
@@ -135,49 +137,56 @@ which means something else entirely (quoted in someone else's article).
 
 ## Layout
 
-Two stylesheets, both inlined: `_includes/css/head.css` for the AMP story,
-`_includes/css/entry.css` for `/work/` and the entry pages.
+Stylesheets are inlined: `_includes/css/head.css` for the AMP story,
+`_includes/css/site.css` for the tokens, header and footer every ordinary page
+shares, then `work.css` for `/work/` or `entry.css` for the entry pages,
+`/about/` and `/bio/`.
+
+**The JT logo** (December 2026) is three parallel lines ending in dots, in
+`_includes/logo/`. The header is `_includes/masthead.html` and the footer
+`_includes/site-footer.html`. The orange `--accent` is for fills, lines and dots
+only: as text on the cream it is 2.9:1, so words use `--link`. **The AMP story
+has not been moved to the logo yet**, so it keeps `favicons.html` (the photo
+icon) while the ordinary pages use `favicons-site.html`.
+
+**The logo draws itself once per visit**, on whichever page the visit starts:
+the large mark on `/work/`, the header's elsewhere. `_includes/logo-once.html`
+decides from `sessionStorage` (`jt-logo-drawn`) and puts `.draw` on `<html>`. To
+see it again while testing, open a new tab.
 
 **Entry pages** (`_layouts/entry.html`). Flat DOM in the order head, media, CTA,
 body, which is exactly what a phone should stack, so mobile carries no rules at
-all. Above `62rem` the container is `70rem` (`.wrap-entry`) and `.entry-main`
+all. Above `62rem` the container is `83.5rem` (`.wrap-entry`), the header's own measure, and `.entry-main`
 becomes a two-column grid: media in the left column, everything else in the
 right. The grid has an **empty fourth row at `1fr`**; without it the media,
 spanning the real rows, stretches them and opens gaps under the meta, CTA and
 body. `ojoquote` has no media and falls back to a centred column via
 `.no-media`.
 
-**Below `48rem` the masthead is sticky** on entry pages and `/about/`, since it
-holds the phone's only menu button. It bleeds past the wrap's gutters, sits at
-z-index 6 under the scrim and drawer, and is excluded from `/work/` with
-`body:not(.stage-page)`, whose one-screen dark layout it would cover.
+**Below `48rem` the masthead is sticky** on entry pages, `/about/` and `/bio/`,
+since on an entry it holds the phone's only menu button. It sits at z-index 6
+under the scrim and drawer. `/work/` is excluded with `body:not(.work-page)`.
 
-**`/work/` landing** (`.wrap-index`, `.index-hero`). Full-bleed footage with
-the copy at its foot: `.stage-bg` is `position:fixed` at `z-index:-1`, and the
-wrap is a `100svh` flex column so `.index-hero` can sit on `margin-top:auto`.
-Everything fits one viewport at 1440x900, 1280x720, 768x1024 and 390x844.
+**`/work/` landing** (`work/index.html`, `work.css`). A dark intro with the large
+logo and three cards, then the list. Three lines (`.rail`) run
+its whole length, one per lane, and each post is a dot on its own. The rail is
+one absolutely placed element rather than a piece per row, so there are no
+seams, and `--p` is both the gap between lines and the 45 degree step at their
+ends. Everything is in the markup: the script only filters, searches, and folds
+the years before the newest two, which with scripting off simply stay open.
 
-**The dark treatment is scoped to `.stage-page` on `<body>`.** The entry pages
-share this stylesheet, so anything unscoped turns them dark too. The scoped
-set is the masthead rule, `.whoami`, the inverted `.brandmark img`, `.lede`,
-and the solid-red `.wnav-tab`.
-
-`.stage-veil` carries **two** gradients. A diagonal keeps the left quiet for
-the type and leaves the right open on the person, who sits on the right of a
-locked-off two-shot. On its own it put the copy halfway along its own ramp,
-over the brightest part it covers, so a second vertical pass darkens the foot.
-
-The headline is a sentence rather than a title, about 120 characters against
-the 30 an entry page carries, so `.index-hero h1` overrides the shared `h1`
-size down to `clamp(1.5rem, 3.6vw, 2.15rem)`.
+**The list is sorted by month; the drawer is not.** The drawer and prev/next
+follow the sheet's `order`, which is hand-set and puts an October talk below a
+September article. `/work/` prints the month beside each row, so
+`write_work_list()` sorts it. The two orders differ on purpose.
 
 ## Image and video specs
 
 | Where | Aspect | Deliver | Notes |
 |---|---|---|---|
 | Story page media (`DEFAULT`) | **3:2** | 1200x800 | Well is a constant 3:2, `object-position: 50% 40%` so the crop favours the top. Max rendered 530px CSS. |
-| `/work/` pick thumbnails | **1:1** | 600x600+ | Displayed at 52px (60 on phones). Build outputs 288px JPEG. One subject, no small text, nothing in the corners. |
-| `/work/` backdrop | **16:9 or wider** | 1920x1080 wanted | Five clips in `assets/bg/`, one picked per visit. All silent, 13 to 20s, under 410 KB each. The widest source is 960x540, so every one upscales on a laptop. |
+| `/work/` cards | **3:2** | 960x640 | Up to 395px CSS wide. From `assets/thumbs-src/` where there is art, else the asset. |
+| `/work/` list thumbnails | **3:2** | 288x192 | 96px wide, 72 on phones. One per entry, about 600 KB in all, lazy-loaded. |
 | Homepage cover video | **9:16** | portrait | Full bleed. |
 
 **The sheet's `preview` column is a story-only image** for an image row whose
@@ -187,9 +196,11 @@ size down to `clamp(1.5rem, 3.6vw, 2.15rem)`.
 preview to 3:2 between the card's text, measured, not guessed.
 
 Hand-made card art goes in `assets/thumbs-src/<id>.jpg` and beats the derived
-frame. `tools/generate-thumbs.py` tracks source path, mtime and size in
-`assets/thumbs/sources.json`, so swapping art in or deleting it invalidates
-correctly. It only generates for ids in `_data/selected.yml`.
+card. The list always uses the entry's own picture. `tools/generate-thumbs.py`
+records each source's path and content hash in `_data/thumbs.json`, so swapping
+art in or deleting it invalidates correctly and a fresh clone rebuilds nothing.
+Where a poster is nearly blank (`ojo_long`, `ny1`) it pulls a real frame from
+the video instead.
 
 ## Behaviour worth knowing
 
@@ -213,35 +224,8 @@ correctly. It only generates for ids in `_data/selected.yml`.
   so the file is not fetched until play. Encode speech as mono: the source for
   `podcast` was 320kbps dual-mono stereo at 80 MB, and 64kbps mono is 16 MB with
   no audible loss, since its side channel measured 0.08% of the mid.
-- **The `/work/` backdrop is one of five, picked at random per visit**, from
-  `assets/bg/`. Each has a matching `.jpg` poster and its own phone focal
-  point. The pick runs in an inline script **immediately after the `<video>`,
-  not at the foot of the page**: poster and source must be set together and
-  before first paint, or the browser paints one clip's still and then loads
-  another's video under it. The element ships with **no `src` or `poster` at
-  all** for the same reason, so with scripting off there is no backdrop, which
-  the veil over the dark ground survives. Only the chosen clip is fetched.
-
-  | file | source | window | why that window |
-  |---|---|---|---|
-  | `sofa` | `EO2025_VecinoTurbet_small` | 3:20 +13s | One locked-off two-shot for all 11m35s, but a lower-third names the interviewer around 3:35. |
-  | `ojostage` | `ojo_long` | 10:12 +13s | Bottom 15% cropped: the source carries burned-in subtitles exactly where the copy sits. |
-  | `workwall` | `work2025` | all 20s | Already 2.37:1, so almost nothing is lost to the crop. |
-  | `nodes` | `comfyui` | all 15s | The darkest of the five, so the best type legibility. |
-  | `pods` | `pods_compressed` | 0:16 +13s | Only this window. Elsewhere the clip is a talking head and screen-shared slides whose text fights the headline. |
-
-  All are silent, so they are muted with no controls and carry no mute note.
-  Reduced motion pauses whichever was picked and its poster stands in.
-- **`assets/test.mp4` must never be a backdrop.** It is the most cinematic
-  clip in the repo and has **TONGYI WANX burned into every frame**, which is
-  Alibaba's video-model watermark. Fine as the artifact on `/work/test/`;
-  not as a full-bleed hero.
-- **A phone keeps about a quarter of a 16:9 backdrop.** At 390px wide, cover
-  crops a 960x540 clip to roughly 26% of its width, and the quarter worth
-  keeping differs per clip, so each carries its own `--focus-x` (on `sofa`,
-  centred lands on the gap between the two men; `64%` is him). Below `48rem`
-  the veil also turns vertical, since a diagonal built for a wide screen
-  leaves the foot of a tall one too bright to read on.
+- **The `/work/` video backdrops are retired** (December 2026). The five clips are
+  still in `assets/bg/` but nothing loads them.
 - **Byte-range requests matter when a video is seeked.** GitHub Pages serves
   them, `python3 -m http.server` does not, so against a plain local server a
   seek silently does nothing. Check `video.seekable.end(0)`: the duration means
@@ -269,12 +253,11 @@ correctly. It only generates for ids in `_data/selected.yml`.
   `_includes/analytics.html` relies on GA detecting anything by itself. It
   emits `outbound_click` (any other host, with `link_kind` saying whether it
   was the CTA, the logo, a body link and so on), `pdf_open`, `menu_open`,
-  `menu_nav`, `pick_click`, `pager_nav` and `audio_play`. Two of those cannot
-  be caught by a click listener and report from their own handlers instead:
+  `menu_nav`, `pick_click`, `list_click`, `pager_nav` and `audio_play`. Some
+  cannot be caught by a link listener and report from their own handlers:
   `pager_nav` with `method` `key` or `swipe` from the script in
-  `_layouts/entry.html`, and `backdrop_shown` from the backdrop picker in
-  `work/index.html`, which is the only way to tell whether the clip on screen
-  changes what people do. Every call goes through `window.jtEvent`, so a
+  `_layouts/entry.html`, and `list_filter` and `list_expand` from
+  the list in `work/index.html`. `backdrop_shown` ended with the backdrops. Every call goes through `window.jtEvent`, so a
   blocked gtag.js is a no-op rather than a TypeError that takes the rest of the
   page's script with it. The AMP story cannot use any of this and has its own
   triggers.
@@ -282,7 +265,7 @@ correctly. It only generates for ids in `_data/selected.yml`.
   reading "See all N posts". It exists for crawling: before it, the homepage
   (for a while the only page Google had indexed) linked to nothing but other
   sites, so every `/work/` page was an orphan reachable only through the
-  sitemap. One link is enough, since `/work/` carries the drawer. It is on the
+  sitemap. One link is enough, since `/work/` lists everything. It is on the
   cover because every other page already spends its single outlink on the
   external article, and the href is absolute because the story can be served
   from an AMP cache on another host.

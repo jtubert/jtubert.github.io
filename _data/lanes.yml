@@ -1,0 +1,33 @@
+# The three lines that run down /work/, and which of them each post sits on.
+#
+# The JT logo is three parallel lines ending in dots, so the list is drawn the
+# same way: one line per kind of post, one dot per post. The entry pages show a
+# small version of it beside the category.
+#
+# `lanes` is the order they are drawn in, left to right, and the filter labels.
+# `of` maps the sheet's `category` column to a lane. A category that is missing
+# here lands on `work`, and tools/generate-entry-pages.py warns about it.
+lanes:
+  - id: press
+    label: Talks and press
+  - id: work
+    label: Work and writing
+  - id: awards
+    label: Awards and juries
+
+of:
+  SPEAKER: press
+  PANELIST: press
+  TALK: press
+  INTERVIEW: press
+  PODCAST: press
+  QUOTE: press
+  WORK: work
+  ARTICLE: work
+  AI TEST: work
+  GAME: work
+  VIDEO: work
+  BOOK: work
+  JUDGE: awards
+  AWARD: awards
+  CERTIFICATION: awards

@@ -123,7 +123,7 @@ def write_lastmod(entries):
     j = lambda *p: os.path.join(ROOT, *p)
     data = {
         'home':  git_date(CSV, j('index.markdown'), j('_includes', 'templates')),
-        'work':  git_date(CSV, j('work', 'index.html'), j('_data', 'selected.yml')),
+        'work':  git_date(CSV, j('work', 'index.html'), j('_data', 'selected.yml'), j('_data', 'lanes.yml')),
         'about': git_date(j('about', 'index.html'), j('_data', 'about.yml'), j('_data', 'person.yml')),
         'bio': git_date(j('bio', 'index.html'), j('_data', 'bio.yml'), j('_data', 'person.yml')),
         'entries': entries,
@@ -274,6 +274,54 @@ def write_nav(eligible, year_of):
     with open(os.path.join(ROOT, '_data', 'nav.json'), 'w', encoding='utf-8') as f:
         json.dump({'years': groups, 'total': len(eligible)},
                   f, ensure_ascii=False, indent=1)
+    return groups
+
+
+MONTH_ABBR = ('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec')
+
+def lane_categories():
+    """The categories _data/lanes.yml puts on a line. Read with a regex like the
+    other repo-side files, so the script keeps needing nothing but the stdlib."""
+    path = os.path.join(ROOT, '_data', 'lanes.yml')
+    of = open(path, encoding='utf-8').read().split('\nof:', 1)[-1]
+    return {m.strip().upper() for m in re.findall(r'^\s+([^#:\n]+):\s*\w+\s*$', of, re.M)}
+
+
+def write_work_list(eligible, year_of):
+    """What /work/ lists: every entry with its category, newest month first.
+
+    Separate from nav.json because the drawer keeps the sheet's order, which is
+    also the order prev and next walk, and that is hand-set: an October talk can
+    sit below a September article. /work/ prints the month beside every row, so
+    there it has to read as a timeline. Posts in the same month keep the
+    sheet's order, and one with no date stays with the entry above it.
+    """
+    known, unknown = lane_categories(), set()
+    groups, last = [], 0
+    for r in eligible:
+        eid = r['id'].strip()
+        yr = year_of.get(eid, 'Undated')
+        month = (r.get('date') or '').strip().split(' ')[0][:3].title()
+        cat = (r.get('category') or 'Work').strip()
+        if cat.upper() not in known:
+            unknown.add(cat)
+        if not groups or groups[-1]['year'] != yr:
+            groups.append({'year': yr, 'items': []})
+            last = 12
+        if month in MONTH_ABBR:
+            last = MONTH_ABBR.index(month) + 1
+        groups[-1]['items'].append((last, {
+            'id': eid,
+            'title': strip_tags(r.get('title') or ''),
+            'month': month if month in MONTH_ABBR else '',
+            'category': cat,
+        }))
+    for g in groups:
+        g['items'] = [it for _, it in sorted(g['items'], key=lambda t: -t[0])]
+    for cat in sorted(unknown):
+        print(f'  warning: category "{cat}" is not in _data/lanes.yml; /work/ files it under work')
+    with open(os.path.join(ROOT, '_data', 'work_list.json'), 'w', encoding='utf-8') as f:
+        json.dump({'years': groups}, f, ensure_ascii=False, indent=1)
     return groups
 
 
@@ -607,6 +655,7 @@ def main():
                              for r in eligible})
     order, counts, year_of = write_year_index(eligible, featured)
     nav = write_nav(eligible, year_of)
+    write_work_list(eligible, year_of)
     print(f"generated {written} entry pages in work/")
     print(f"  featured: {featured}")
     dated = sum(1 for v in lastmod['entries'].values() if v)

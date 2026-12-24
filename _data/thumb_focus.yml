@@ -1,0 +1,11 @@
+# Where to crop a /work/ list thumbnail vertically, keyed by entry id.
+# 0 keeps the top of the picture, 1 the bottom. Everything else uses 0.4, which
+# suits photographs. These are the ones that cut a face or a headline there.
+angie: 1
+argentina: 1
+cio: 0.35
+human: 0.3
+lanacion: 0
+latinoaisummit: 0.3
+latinspot: 0.75
+ojo: 0.45

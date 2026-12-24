@@ -13,11 +13,12 @@ permalink: /about/
 <title>About {{ p.display_name }}, {{ p.job_title }} at {{ p.employer.name }}</title>
 <meta name="description" content="{{ p.summary | strip_newlines | escape }}">
 <link rel="canonical" href="{{ site.url }}/about/">
-{% include favicons.html %}
+{% include favicons-site.html %}
+{% include logo-once.html %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
-<style>{% include css/entry.css %}</style>
+<style>{% include css/site.css %}{% include css/entry.css %}</style>
 
 <meta property="og:type" content="profile">
 <meta property="og:url" content="{{ site.url }}/about/">
@@ -70,16 +71,8 @@ permalink: /about/
 </script>
 </head>
 <body>
+{% include masthead.html here="about" %}
 <div class="wrap">
-  <header class="masthead">
-    <a class="whoami" href="/">Juan Tubert, CTO @</a>
-    <a class="brandmark" href="https://www.tombras.com/" target="_blank" rel="noopener" aria-label="Tombras">
-      <picture>
-        <source media="(min-width: 48rem)" srcset="/assets/tombras-logo.png">
-        <img src="/assets/tombras-mark.png" alt="Tombras" width="76" height="91">
-      </picture>
-    </a>
-  </header>
 
   <nav class="about-nav" aria-label="Site">
     <a href="/bio/">Bio</a> &middot; <a href="/work/">All {{ site.data.nav.total }} posts</a>
@@ -111,5 +104,6 @@ permalink: /about/
     </p>
   </main>
 </div>
+{% include site-footer.html %}
 </body>
 </html>

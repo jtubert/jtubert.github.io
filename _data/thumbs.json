@@ -1,0 +1,291 @@
+{
+ "cards": {
+  "telemundo": [
+   "assets/telemundo.jpg",
+   "7a6209cac680",
+   0.12
+  ],
+  "ojo3": [
+   "assets/thumbs-src/ojo3.jpg",
+   "7a550a22aa43",
+   0.12
+  ],
+  "agenciasargentinas": [
+   "assets/thumbs-src/agenciasargentinas.jpg",
+   "3d5536ef8aa6",
+   0.12
+  ]
+ },
+ "list": {
+  "latinoaisummit": [
+   "assets/latinoaisummit.jpg",
+   "4cb2e48e85c0",
+   0.3
+  ],
+  "ojojury2026": [
+   "assets/ojojury2026.jpg",
+   "520de969e26a",
+   0.4
+  ],
+  "agenciasargentinas": [
+   "assets/agenciasargentinas.png",
+   "cda233f11bb1",
+   0.4
+  ],
+  "lanacion": [
+   "assets/lanacion.png",
+   "02335ab1559d",
+   0.0
+  ],
+  "telemundo": [
+   "assets/telemundo.jpg",
+   "7a6209cac680",
+   0.4
+  ],
+  "latinspot": [
+   "assets/latinspot.png",
+   "3f3eb75e0df6",
+   0.75
+  ],
+  "mirren": [
+   "assets/mirren.png",
+   "37a4716da1dd",
+   0.4
+  ],
+  "ojo_full": [
+   "assets/ojo_long.jpg",
+   "8c442e126bc7",
+   0.4
+  ],
+  "book": [
+   "assets/book.jpeg",
+   "22d3ac26bceb",
+   0.4
+  ],
+  "ny1": [
+   "assets/ny1.jpg",
+   "bc87f38fc4f6",
+   0.4
+  ],
+  "work2025": [
+   "assets/work2025.jpg",
+   "0e442d0e2e84",
+   0.4
+  ],
+  "angie": [
+   "assets/angie.jpg",
+   "838773fe8a36",
+   1.0
+  ],
+  "posttalk": [
+   "assets/EO2025_VecinoTurbet_small.jpg",
+   "b2230a072884",
+   0.4
+  ],
+  "ojo2": [
+   "assets/ojo2.png",
+   "b46f895f4b4d",
+   0.4
+  ],
+  "ojo3": [
+   "assets/ojo3.jpg",
+   "3a24a672f169",
+   0.4
+  ],
+  "ojoquote": [
+   "assets/story-poster-landscape.jpg",
+   "34e55585431b",
+   0.4
+  ],
+  "comfyui": [
+   "assets/comfyui.jpg",
+   "a05dae941064",
+   0.4
+  ],
+  "ojo": [
+   "assets/ojo.png",
+   "cc735e18cd74",
+   0.45
+  ],
+  "tombrasai": [
+   "assets/tombrasai.gif",
+   "639a6676392a",
+   0.4
+  ],
+  "gifmaker": [
+   "assets/gifmaker.jpg",
+   "9b990ec18c93",
+   0.4
+  ],
+  "butterfly": [
+   "assets/butterfly.png",
+   "6bf5b91ee79b",
+   0.4
+  ],
+  "fwa": [
+   "assets/fwa.png",
+   "0924f9de55f3",
+   0.4
+  ],
+  "webby": [
+   "assets/webby.png",
+   "2b1a493d6bd8",
+   0.4
+  ],
+  "sweethearts": [
+   "assets/sweethearts.png",
+   "33e371a9850e",
+   0.4
+  ],
+  "adage": [
+   "assets/adage.png",
+   "9806278fd104",
+   0.4
+  ],
+  "aiagent": [
+   "assets/aiagent.png",
+   "e0c24a75eae0",
+   0.4
+  ],
+  "freezerflag": [
+   "assets/freezerflag.jpg",
+   "2f5b0945c34b",
+   0.4
+  ],
+  "test": [
+   "assets/test.jpg",
+   "bccfdbb3f7a1",
+   0.4
+  ],
+  "interview": [
+   "assets/interview.png",
+   "3874cd223789",
+   0.4
+  ],
+  "pods": [
+   "assets/pods.jpg",
+   "9527b0902f1a",
+   0.4
+  ],
+  "human": [
+   "assets/human.png",
+   "5dbdb4f03a08",
+   0.3
+  ],
+  "adai": [
+   "assets/adai.jpg",
+   "53e583768e69",
+   0.4
+  ],
+  "googleoffices": [
+   "assets/googleoffices.png",
+   "aa17810dfb6e",
+   0.4
+  ],
+  "argentina": [
+   "assets/argentina.jpg",
+   "b8c7d35367a2",
+   1.0
+  ],
+  "googlepods": [
+   "assets/googlepods.png",
+   "31485c366b60",
+   0.4
+  ],
+  "independent": [
+   "assets/independent.jpg",
+   "6806c7f6ccbd",
+   0.4
+  ],
+  "deepfake": [
+   "assets/deepfake.jpeg",
+   "c6e30f8b080a",
+   0.4
+  ],
+  "forty": [
+   "assets/forty.png",
+   "3464a81fbe9c",
+   0.4
+  ],
+  "aicp": [
+   "assets/aicp.png",
+   "6537957f4733",
+   0.4
+  ],
+  "judge": [
+   "assets/judge.jpeg",
+   "e88f8193e8ff",
+   0.4
+  ],
+  "meataversity": [
+   "assets/meataversity.jpg",
+   "948fe699533f",
+   0.4
+  ],
+  "roblox": [
+   "assets/roblox.jpg",
+   "df63daf4d577",
+   0.4
+  ],
+  "cio": [
+   "assets/cio.png",
+   "252c8abf1024",
+   0.35
+  ],
+  "tombras": [
+   "assets/tombras.jpg",
+   "23c72103ef8e",
+   0.4
+  ],
+  "rga_flash": [
+   "assets/rga_flash.jpeg",
+   "525a7c7f3c58",
+   0.4
+  ],
+  "emotional": [
+   "assets/emotional.png",
+   "f8dc4717d22b",
+   0.4
+  ],
+  "podcast": [
+   "assets/podcast.png",
+   "5f7c0c6dc49e",
+   0.4
+  ],
+  "female": [
+   "assets/female.jpg",
+   "a47c7dc26006",
+   0.4
+  ],
+  "afrotech": [
+   "assets/afrotech.jpg",
+   "9a38bd699b8e",
+   0.4
+  ],
+  "alexa": [
+   "assets/alexa.jpeg",
+   "10b3cea0120d",
+   0.4
+  ],
+  "panel": [
+   "assets/panel.jpg",
+   "560e6af0fa51",
+   0.4
+  ],
+  "sxsw": [
+   "assets/sxsw.jpg",
+   "2ee7c6a99c8b",
+   0.4
+  ],
+  "certification": [
+   "assets/certification.png",
+   "d9a4aa80cedc",
+   0.4
+  ],
+  "adweek": [
+   "assets/adweek.gif",
+   "b617e03d982e",
+   0.4
+  ]
+ }
+}
