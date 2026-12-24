@@ -39,7 +39,7 @@ amp-story-grid-layer{
 	width:100%;
 	height:100%;
 	box-sizing:border-box;
-	padding:7em 1.75em 94px 4.3em;
+	padding:7em 1.75em 94px;
 	display:flex;
 	flex-direction:column;
 	gap:1.35em;
@@ -52,74 +52,23 @@ amp-story-grid-layer{
 .eyebrow{
 	position:absolute;
 	top:4.6em;
-	left:4.3em;
+	left:1.75em;
 	right:1.75em;
 	display:flex;
 	align-items:center;
 	gap:.62em;
+}
+.glyph{
+	display:block;
+	width:1.5em;
+	height:1.25em;
+	flex:0 0 auto;
 }
 .eyebrow-label{
 	font-size:1em;
 	font-weight:700;
 	color:var(--ink-3);
 	line-height:1.2;
-}
-
-/* The three lines, in the gutter left of the column (_includes/route.html). They
-   run off both ends of the page and sit in the same place on all of them. The
-   dot lands level with the category label. */
-.route{
-	position:absolute;
-	left:1.35em;
-	top:0;
-	bottom:0;
-	width:1.48em;
-	color:var(--ink);
-}
-.route i{
-	position:absolute;
-	top:0;
-	bottom:0;
-	left:0;
-	width:.24em;
-	background:var(--accent);
-}
-.route i:nth-child(2){
-	left:.62em;
-	background:currentColor;
-}
-.route i:nth-child(3){
-	left:1.24em;
-	background:currentColor;
-}
-.route b{
-	position:absolute;
-	top:4.72em;
-	left:-.36em;
-	width:.96em;
-	height:.96em;
-	border-radius:50%;
-	background:var(--accent);
-}
-.route.on-work b{
-	left:.26em;
-	background:currentColor;
-}
-.route.on-awards b{
-	left:.88em;
-	background:currentColor;
-}
-.pg-quote .route b{
-	top:50%;
-}
-.pg-full .route{
-	color:var(--on-dark);
-}
-amp-story-page[active] .route b{
-	animation:pop .45s ease-out .1s backwards;
-}
-@keyframes pop{
-	from{transform:scale(0)}
 }
 
 /* Media well. flex-shrink is deliberate: a long headline is allowed
@@ -168,15 +117,12 @@ amp-story-page[active] .route b{
 	align-items:center;
 	gap:.55em;
 	flex:0 0 auto;
-	font-size:.78em;
+	font-size:.85em;
 	font-weight:600;
-	/* one line: the longest address and month just fit, reaching a little into
-	   the page's right margin */
-	margin-right:-.8em;
+	letter-spacing:.05em;
 	text-transform:uppercase;
 	color:var(--ink-3);
 	line-height:1.2;
-	white-space:nowrap;
 }
 .meta-sep{
 	width:.24em;
@@ -288,6 +234,7 @@ amp-story-page[active] .route b{
 	height:20%;
 	background:linear-gradient(to bottom, rgba(16,16,20,.6) 0%, rgba(16,16,20,0) 100%);
 }
+.pg-full .glyph,
 .pg-full .eyebrow-label,
 .pg-full .meta{
 	color:rgba(247,245,241,.88);
@@ -301,10 +248,28 @@ amp-story-page[active] .route b{
 	color:var(--on-dark);
 }
 
+/* A landscape clip on the same template: the whole frame, across the page and a
+   little above the middle, clear of the title below it. Black, so that a clip
+   with black edges has none. */
+.pg-wide{
+	background:#000;
+}
+.pg-wide .bleed amp-video,
+.pg-wide .bleed amp-video video{
+	background:#000;
+}
+.pg-wide .bleed amp-video video{
+	object-fit:contain;
+	object-position:50% 40%;
+}
+.pg-wide .veil,
+.pg-wide .veil-top{
+	display:none;
+}
+
 /* ---------- last page: the tagline ---------- */
 
 .pg-end .frame{
-	padding-left:1.75em;
 	justify-content:center;
 	gap:2.4em;
 }
@@ -353,6 +318,9 @@ amp-story-page[active] .lock .n{
 amp-story-page[active] .lock .w{
 	animation:word .5s ease-out var(--at,0s) backwards;
 }
+@keyframes pop{
+	from{transform:scale(0)}
+}
 @keyframes line{
 	/* in px: a bare number will not interpolate to 0 and jumps instead */
 	from{stroke-dashoffset:calc((var(--len) + 8) * 1px)}
@@ -361,7 +329,6 @@ amp-story-page[active] .lock .w{
 	from{opacity:0;transform:translateX(-10px)}
 }
 @media (prefers-reduced-motion:reduce){
-	amp-story-page[active] .route b,
 	amp-story-page[active] .lock .l,
 	amp-story-page[active] .lock .n,
 	amp-story-page[active] .lock .w{
@@ -375,6 +342,7 @@ amp-story-page[active] .lock .w{
 	padding-top:4.6em;
 	justify-content:center;
 	gap:1.6em;
+	padding-left:2.1em;
 	padding-right:2.1em;
 }
 .quote-mark{

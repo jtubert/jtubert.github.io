@@ -1,9 +1,12 @@
 <amp-story-page id="{{ include.id }}" class="pg-article ms-st-pg" auto-advance-after="{{ include.autoAdvance }}">
   <amp-story-grid-layer template="vertical">
     <div class="frame">
-      {% include route.html category=include.category %}
 
       <div class="eyebrow">
+        {%- comment -%} the line this post sits on, as on /work/ {%- endcomment -%}
+        {%- assign cat = include.category | upcase -%}
+        {%- assign lane = site.data.lanes.of[cat] | default: "work" %}
+        {% include lane-glyph.html lane=lane %}
         <span class="eyebrow-label">{{ include.category | capitalize | replace: "Ai ", "AI " }}</span>
       </div>
 

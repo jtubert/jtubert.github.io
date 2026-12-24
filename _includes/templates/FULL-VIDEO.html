@@ -1,4 +1,5 @@
-<amp-story-page id="{{ include.id }}" class="pg-full ms-st-pg" auto-advance-after="{{ include.autoAdvance }}">
+{%- comment -%} a landscape clip is shown whole, not cropped to fill (_data/wide_videos.json) {%- endcomment -%}
+<amp-story-page id="{{ include.id }}" class="pg-full{% if site.data.wide_videos[include.id] %} pg-wide{% endif %} ms-st-pg" auto-advance-after="{{ include.autoAdvance }}">
 
   <amp-story-grid-layer template="fill" class="bleed">
     <amp-video layout="fill" autoplay loop muted poster="{{ include.poster }}" id="hgajlbldbp">
@@ -10,10 +11,13 @@
     <div class="frame">
       <div class="veil"></div>
       <div class="veil-top"></div>
-      {% include route.html category=include.category %}
 
       {% if include.category and include.category != "N/A" and include.category != "" %}
       <div class="eyebrow">
+        {%- comment -%} the line this post sits on, as on /work/ {%- endcomment -%}
+        {%- assign cat = include.category | upcase -%}
+        {%- assign lane = site.data.lanes.of[cat] | default: "work" %}
+        {% include lane-glyph.html lane=lane %}
         <span class="eyebrow-label">{{ include.category | capitalize | replace: "Ai ", "AI " }}</span>
       </div>
       {% endif %}

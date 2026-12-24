@@ -4,6 +4,12 @@
    "year": "2026",
    "items": [
     {
+     "id": "gatorade",
+     "title": "Gatorade activation",
+     "month": "Dec",
+     "category": "WORK"
+    },
+    {
      "id": "latinoaisummit",
      "title": "Responsible AI panel at the Latino AI Summit",
      "month": "Nov",

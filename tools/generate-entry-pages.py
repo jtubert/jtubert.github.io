@@ -211,6 +211,33 @@ def has_audio(path):
         return False
 
 
+def write_wide_videos(rows):
+    """Which FULL-VIDEO clips are wider than tall. The story fills a phone with
+    these, which cuts the sides, and any captions, off a landscape one, so the
+    template shows those whole instead. Read from the file, so the sheet needs
+    no extra column. Without ffprobe the list is left as it was."""
+    wide = {}
+    for r in rows:
+        asset = (r.get('asset') or '').strip()
+        if (r.get('template') or '').strip().upper() != 'FULL-VIDEO' or not on_disk(asset):
+            continue
+        try:
+            out = subprocess.run(
+                ['ffprobe', '-v', 'error', '-select_streams', 'v:0',
+                 '-show_entries', 'stream=width,height', '-of', 'csv=p=0',
+                 os.path.join(ROOT, asset.split('?')[0])],
+                capture_output=True, text=True, timeout=30, check=True).stdout
+            w, h = [int(n) for n in out.strip().split(',')[:2]]
+        except Exception as e:
+            print(f'  wide_videos.json left as it was: cannot measure {asset} ({e})')
+            return
+        if w > h:
+            wide[r['id'].strip()] = True
+    with open(os.path.join(ROOT, '_data', 'wide_videos.json'), 'w', encoding='utf-8') as f:
+        json.dump(wide, f, indent=1, sort_keys=True)
+        f.write('\n')
+
+
 def load_pairs(filename, default_label):
     """id: <url> | <optional caption>, one per line. Used by media_links.yml
     and audio.yml, both repo-side so a sheet download cannot clear them."""
@@ -539,6 +566,7 @@ EMBEDS = load_embeds()
 def main():
     rows = [r for r in csv.DictReader(open(CSV, encoding='utf-8')) if r.get('id')]
     os.makedirs(OUT, exist_ok=True)
+    write_wide_videos(rows)
     # Clear only previously generated entry pages - a stale entry must not
     # linger as a live URL - while leaving hand-written files (index.html) alone.
     for f in os.listdir(OUT):

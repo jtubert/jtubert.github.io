@@ -2,8 +2,13 @@
  "years": [
   {
    "year": "2026",
-   "count": 11,
+   "count": 12,
    "items": [
+    {
+     "id": "gatorade",
+     "title": "Gatorade activation",
+     "month": "Dec"
+    },
     {
      "id": "latinoaisummit",
      "title": "Responsible AI panel at the Latino AI Summit",
@@ -325,5 +330,5 @@
    ]
   }
  ],
- "total": 54
+ "total": 55
 }
