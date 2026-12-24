@@ -128,15 +128,6 @@ html:not(.js) .find,html:not(.js) .filters,html:not(.js) .more{display:none}
 	.post img,.noart{grid-column:3;grid-row:1/3}
 }
 
-/* The logo draws itself once. Every element is styled finished and animated
-   from its start, so with no animation the mark is simply there. */
-.hero-mark .l{stroke-dasharray:100 100;animation:draw 1.9s cubic-bezier(.6,0,.2,1) backwards}
-.hero-mark .n{transform-box:fill-box;transform-origin:center;animation:pop .45s ease-out backwards}
-.l1,.n10{animation-delay:.12s!important}.l2,.n20{animation-delay:.24s!important}.l3,.l4,.n30{animation-delay:1.1s!important}
-.n01{animation-delay:1.6s!important}.n11{animation-delay:1.7s!important}.n21{animation-delay:1.8s!important}.n31,.n40{animation-delay:2.6s!important}
-@keyframes draw{from{stroke-dashoffset:100}}
-@keyframes pop{from{transform:scale(0)}}
 @media (prefers-reduced-motion:reduce){
-	.hero-mark .l,.hero-mark .n{animation:none}
 	.dot,.rail i{transition:none}
 }

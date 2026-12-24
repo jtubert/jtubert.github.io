@@ -149,6 +149,11 @@ only: as text on the cream it is 2.9:1, so words use `--link`. **The AMP story
 has not been moved to the logo yet**, so it keeps `favicons.html` (the photo
 icon) while the ordinary pages use `favicons-site.html`.
 
+**The logo draws itself once per visit**, on whichever page the visit starts:
+the large mark on `/work/`, the header's elsewhere. `_includes/logo-once.html`
+decides from `sessionStorage` (`jt-logo-drawn`) and puts `.draw` on `<html>`. To
+see it again while testing, open a new tab.
+
 **Entry pages** (`_layouts/entry.html`). Flat DOM in the order head, media, CTA,
 body, which is exactly what a phone should stack, so mobile carries no rules at
 all. Above `62rem` the container is `83.5rem` (`.wrap-entry`), the header's own measure, and `.entry-main`
@@ -162,8 +167,8 @@ body. `ojoquote` has no media and falls back to a centred column via
 since on an entry it holds the phone's only menu button. It sits at z-index 6
 under the scrim and drawer. `/work/` is excluded with `body:not(.work-page)`.
 
-**`/work/` landing** (`work/index.html`, `work.css`). A dark intro with the logo
-drawing itself once and three cards, then the list. Three lines (`.rail`) run
+**`/work/` landing** (`work/index.html`, `work.css`). A dark intro with the large
+logo and three cards, then the list. Three lines (`.rail`) run
 its whole length, one per lane, and each post is a dot on its own. The rail is
 one absolutely placed element rather than a piece per row, so there are no
 seams, and `--p` is both the gap between lines and the 45 degree step at their
