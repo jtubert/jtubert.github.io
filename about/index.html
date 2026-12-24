@@ -85,7 +85,10 @@ permalink: /about/
     {%- endcomment -%}
     <div class="about-head">
       <img class="about-photo" src="{{ p.image }}" alt="{{ p.display_name }}" width="96" height="96">
-      <h1>{{ p.display_name }}</h1>
+      <div>
+        <h1>{{ p.display_name }}</h1>
+        <p class="about-tag">{{ p.tagline }}</p>
+      </div>
     </div>
     <p class="about-answer">{{ p.answer_html }}</p>
     {% if updated %}<p class="about-updated">Page updated <time datetime="{{ updated }}">{{ updated | date: "%B %-d, %Y" }}</time></p>{% endif %}

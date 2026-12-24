@@ -91,6 +91,7 @@ h1{
 .about-nav a{text-decoration:none}
 .about-head{display:flex;align-items:center;gap:1.1rem;margin-bottom:1.1rem}
 .about-head h1{margin:0}
+.about-tag{margin:.3rem 0 0;font-size:1rem;line-height:1.35;font-weight:700;color:var(--ink-3)}
 .about-photo{width:84px;height:84px;flex:0 0 auto;border-radius:50%;object-fit:cover;object-position:68% 38%;border:1px solid var(--accent);background:var(--surface)}
 .about-answer{font-size:1.14rem;line-height:1.6;margin:0 0 .7rem;text-wrap:pretty}
 .about-answer cite,.qa cite{font-style:italic}

@@ -19,7 +19,7 @@
 	font-size:1.06rem;font-weight:700;text-decoration:none;
 }
 .hero-cta:hover{background:#ff6a42}
-.hero-mark{display:block;width:112%;height:auto}
+.hero-mark{display:block;width:100%;height:auto}
 .start{padding-bottom:clamp(3.5rem,7vw,6rem)}
 .start h2{margin:0 0 1.5rem;font-size:1.25rem;font-weight:700}
 .picks{
@@ -117,7 +117,6 @@ html:not(.js) .find,html:not(.js) .filters,html:not(.js) .more{display:none}
 }
 @media (max-width:47.99rem){
 	.hero,.picks{grid-template-columns:minmax(0,1fr)}
-	.hero-mark{width:100%}
 	.picks .pt{font-size:1.38rem}
 	.find{flex:1 1 100%}
 	.posts{--p:12px;--l:4px;--d:11px;--lw:42px;--g:12px}
