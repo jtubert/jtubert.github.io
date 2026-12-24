@@ -10,9 +10,11 @@
 	--surface:#e7e2d8;
 	--ink:#17161a;
 	--ink-2:#57534c;
-	--ink-3:#6b665e;
+	--ink-3:#5f5b54;
 	--hair:#dcd6cb;
-	--accent:#e0141d;
+	/* the logo's orange, for fills and lines; words use --link (see site.css) */
+	--accent:#ff4a1c;
+	--link:#b3310c;
 	--on-dark:#f7f5f1;
 }
 
@@ -56,18 +58,15 @@ amp-story-grid-layer{
 	align-items:center;
 	gap:.62em;
 }
-.eyebrow-dot{
-	width:.5em;
-	height:.5em;
-	border-radius:50%;
-	background:var(--accent);
+.glyph{
+	display:block;
+	width:1.5em;
+	height:1.25em;
 	flex:0 0 auto;
 }
 .eyebrow-label{
-	font-size:.84em;
+	font-size:1em;
 	font-weight:700;
-	letter-spacing:.14em;
-	text-transform:uppercase;
 	color:var(--ink-3);
 	line-height:1.2;
 }
@@ -88,10 +87,9 @@ amp-story-grid-layer{
 	   and the well does not move page to page. On a very short screen it
 	   gives up height rather than pushing content off the page. */
 	flex:0 1 auto;
-	border-radius:1.2em;
+	border-radius:.4em;
 	overflow:hidden;
 	box-sizing:border-box;
-	border:1px solid var(--accent);
 	background:var(--surface);
 }
 .media amp-img img{
@@ -144,6 +142,9 @@ amp-story-grid-layer{
 	width:5.4em;
 }
 .sitemark{
+	display:flex;
+	align-items:center;
+	gap:.8em;
 	flex:0 0 auto;
 	font-size:.82em;
 	font-weight:700;
@@ -152,10 +153,23 @@ amp-story-grid-layer{
 	line-height:1.2;
 }
 
+.defs{
+	position:absolute;
+	width:0;
+	height:0;
+}
+.mark{
+	display:block;
+	width:3.6em;
+	height:auto;
+	color:var(--ink);
+	flex:0 0 auto;
+}
+
 /* ---------- cover: full-bleed reel ---------- */
 
-/* The cover video is a designed reel with its own header, ticker and closing
-   name card, so this page carries no text overlay - it would double up.
+/* The cover video is a designed reel with its own header, ticker, closing name
+   card and, since December 2026, the JT logo drawn into its opening and close, so this page carries no text overlay - it would double up.
    The h1 stays for document structure and screen readers, since none of the
    video's own type is machine readable. */
 /* The reel is 1080x2340 and its type sits inside a 400px band at each end,
@@ -220,6 +234,7 @@ amp-story-grid-layer{
 	height:20%;
 	background:linear-gradient(to bottom, rgba(16,16,20,.6) 0%, rgba(16,16,20,0) 100%);
 }
+.pg-full .glyph,
 .pg-full .eyebrow-label,
 .pg-full .meta{
 	color:rgba(247,245,241,.88);
@@ -277,8 +292,5 @@ amp-story-grid-layer{
 }
 
 a{
-	color:var(--accent);
-}
-a:hover{
-	color:#b0101a;
+	color:var(--link);
 }

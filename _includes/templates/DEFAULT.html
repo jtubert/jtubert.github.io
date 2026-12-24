@@ -3,8 +3,11 @@
     <div class="frame">
 
       <div class="eyebrow">
-        <span class="eyebrow-dot"></span>
-        <span class="eyebrow-label">{{ include.category }}</span>
+        {%- comment -%} the line this post sits on, as on /work/ {%- endcomment -%}
+        {%- assign cat = include.category | upcase -%}
+        {%- assign lane = site.data.lanes.of[cat] | default: "work" %}
+        {% include lane-glyph.html lane=lane %}
+        <span class="eyebrow-label">{{ include.category | capitalize | replace: "Ai ", "AI " }}</span>
       </div>
 
       <div class="media">
@@ -33,7 +36,7 @@
         <span>{{ include.date }}</span>
       </div>
 
-      <div class="sitemark">jtubert.com</div>
+      <div class="sitemark"><svg class="mark" viewBox="-4 10 250 194" aria-hidden="true"><use xlink:href="#jt-mark"></use></svg>jtubert.com</div>
 
     </div>
   </amp-story-grid-layer>
@@ -54,7 +57,7 @@
   {%- if host contains "thelatinoaisummit.org" -%}{%- assign cta = "See the Latino AI Summit" -%}{%- endif -%}
   {%- if host contains "docs.google.com" and include.link contains "/presentation/" -%}{%- assign cta = "See the slides" -%}{%- endif -%}
   {%- if host contains "elojodeiberoamerica.com" and include.link contains "/jurados/" -%}{%- assign cta = "See the jury on El Ojo" -%}{%- endif -%}
-  <amp-story-page-outlink layout="nodisplay" theme="custom" cta-accent-color="#e0141d" cta-accent-element="background">
+  <amp-story-page-outlink layout="nodisplay" theme="custom" cta-accent-color="#ff4a1c" cta-accent-element="background">
   {%- comment -%}
     No target here. The AMP runtime overwrites it with target="_top" on every
     page outlink, so target="_blank" is inert. It is deliberate upstream

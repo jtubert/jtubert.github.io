@@ -13,8 +13,11 @@
 
       {% if include.category and include.category != "N/A" and include.category != "" %}
       <div class="eyebrow">
-        <span class="eyebrow-dot"></span>
-        <span class="eyebrow-label">{{ include.category }}</span>
+        {%- comment -%} the line this post sits on, as on /work/ {%- endcomment -%}
+        {%- assign cat = include.category | upcase -%}
+        {%- assign lane = site.data.lanes.of[cat] | default: "work" %}
+        {% include lane-glyph.html lane=lane %}
+        <span class="eyebrow-label">{{ include.category | capitalize | replace: "Ai ", "AI " }}</span>
       </div>
       {% endif %}
 
@@ -43,7 +46,7 @@
   {%- assign cta = "Watch the full video" -%}
   {%- comment -%} a broadcaster's segment page: name the broadcaster {%- endcomment -%}
   {%- if host contains "telemundo47.com" -%}{%- assign cta = "Watch the interview on Telemundo" -%}{%- endif -%}
-  <amp-story-page-outlink layout="nodisplay" theme="custom" cta-accent-color="#e0141d" cta-accent-element="background">
+  <amp-story-page-outlink layout="nodisplay" theme="custom" cta-accent-color="#ff4a1c" cta-accent-element="background">
   {%- comment -%}
     No target here. The AMP runtime overwrites it with target="_top" on every
     page outlink, so target="_blank" is inert. It is deliberate upstream
