@@ -60,6 +60,7 @@ survive a download lives in the repo instead:
 
 Generated, do not edit by hand: `work/*.md`, `_data/featured.json`,
 `_data/years.yml`, `_data/lastmod.json`, `_data/work_list.json`,
+`_data/wide_videos.json`,
 `_data/thumbs.json`, `assets/thumbs/*`.
 
 ## Commands
@@ -158,6 +159,11 @@ words: `_includes/logo/tagline.svg`, on `/work/` and on the story's last page.
 `/about/` prints it from `tagline` in `person.yml`. The same three lines still
 sort posts by type (`_data/lanes.yml`); he chose to keep both meanings rather
 than re-sort the posts.
+
+**`FULL-VIDEO` and landscape clips.** The template fills the page, which crops the
+sides off a landscape video, so the generator measures each one with `ffprobe`
+into `_data/wide_videos.json` and those get `.pg-wide`: the whole frame on
+black. Nothing to set in the sheet. `gatorade` was the first.
 
 **The story's last page** is `templates/END.html`, added by `index.markdown`
 after the sheet's rows, so it is not a post and `story_complete` fires on it.

@@ -1,4 +1,5 @@
-<amp-story-page id="{{ include.id }}" class="pg-full ms-st-pg" auto-advance-after="{{ include.autoAdvance }}">
+{%- comment -%} a landscape clip is shown whole, not cropped to fill (_data/wide_videos.json) {%- endcomment -%}
+<amp-story-page id="{{ include.id }}" class="pg-full{% if site.data.wide_videos[include.id] %} pg-wide{% endif %} ms-st-pg" auto-advance-after="{{ include.autoAdvance }}">
 
   <amp-story-grid-layer template="fill" class="bleed">
     <amp-video layout="fill" autoplay loop muted poster="{{ include.poster }}" id="hgajlbldbp">

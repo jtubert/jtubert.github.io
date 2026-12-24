@@ -248,6 +248,25 @@ amp-story-grid-layer{
 	color:var(--on-dark);
 }
 
+/* A landscape clip on the same template: the whole frame, across the page and a
+   little above the middle, clear of the title below it. Black, so that a clip
+   with black edges has none. */
+.pg-wide{
+	background:#000;
+}
+.pg-wide .bleed amp-video,
+.pg-wide .bleed amp-video video{
+	background:#000;
+}
+.pg-wide .bleed amp-video video{
+	object-fit:contain;
+	object-position:50% 40%;
+}
+.pg-wide .veil,
+.pg-wide .veil-top{
+	display:none;
+}
+
 /* ---------- last page: the tagline ---------- */
 
 .pg-end .frame{
