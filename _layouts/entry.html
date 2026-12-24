@@ -15,11 +15,11 @@
 <title>{{ page.seo_title | default: page.title_plain | escape }}</title>
 <meta name="description" content="{{ page.summary | escape }}">
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">
-{% include favicons.html %}
+{% include favicons-site.html %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
-<style>{% include css/entry.css %}</style>
+<style>{% include css/site.css %}{% include css/entry.css %}</style>
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Juan (John) Tubert">
@@ -80,46 +80,13 @@
 </script>
 </head>
 <body>
+{% include masthead.html here="entry" menu=true %}
 <div class="wrap wrap-entry">
 
-  <header class="masthead">
-    {%- comment -%}
-      Personal site, so the lockup reads as one line: the name links home and
-      the Tombras logo stands in for the word, linking to Tombras. Nothing sits
-      on the right any more.
-    {%- endcomment -%}
-    <a class="whoami" href="/">Juan Tubert, CTO @</a>
-    <a class="brandmark" href="https://www.tombras.com/" target="_blank" rel="noopener" aria-label="Tombras">
-      {%- comment -%}
-        The full wordmark needs about 60px more than a phone has to spare: name,
-        logo and button fit by one pixel at 344px and wrap below that. Phones get
-        the circular mark instead; desktop keeps the wordmark. picture, so only
-        the one that matches is fetched.
-      {%- endcomment -%}
-      <picture>
-        <source media="(min-width: 48rem)" srcset="/assets/tombras-logo.png">
-        <img src="/assets/tombras-mark.png" alt="Tombras" width="76" height="91">
-      </picture>
-    </a>
-    <div class="masthead-nav">
-      {%- comment -%}
-        One opener, two shapes. On a phone it stays an ordinary header button;
-        from 48rem it becomes a tab fixed to the right edge, where the page has
-        margin to spare. A fixed tab on a 390px screen sits on the words.
-      {%- endcomment -%}
-      <button type="button" class="wnav-tab" id="wnav-toggle" aria-expanded="false" aria-controls="wnav-list">
-        <svg class="wnav-tab-list" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="14" y2="17"></line></svg>
-        <svg class="wnav-tab-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 6 9 12 15 18"></polyline></svg>
-        <span class="wnav-tab-label">All posts</span>
-      </button>
-      {% if page.prev_id != "" %}<a class="wnav-step" href="/work/{{ page.prev_id }}/"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="11 6 5 12 11 18"></polyline></svg>Prev</a>{% endif %}
-      {% if page.next_id != "" %}<a class="wnav-step" href="/work/{{ page.next_id }}/">Next<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg></a>{% endif %}
-    </div>
-  </header>
 
   {%- comment -%}
-    Post navigation. The count is the control that opens the full list, so
-    browsing costs one element rather than a second button beside the crumbs.
+    Post navigation, hidden on a phone, where the header's menu button and a
+    swipe do the same job.
     Prev and next are visible here, so the arrow keys need no sentence
     explaining them; the handler at the foot of this file still runs.
   {%- endcomment -%}
@@ -127,6 +94,9 @@
     <a class="wnav-back" href="/work/">
       <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="11 6 5 12 11 18"></polyline></svg>All posts
     </a>
+    <span class="wnav-spacer"></span>
+    {% if page.prev_id != "" %}<a class="wnav-step" href="/work/{{ page.prev_id }}/"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="11 6 5 12 11 18"></polyline></svg>Prev</a>{% endif %}
+    {% if page.next_id != "" %}<a class="wnav-step" href="/work/{{ page.next_id }}/">Next<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg></a>{% endif %}
   </nav>
 
   <main class="entry-main{% if page.asset == "" %} no-media{% endif %}">
@@ -138,8 +108,11 @@
     {%- endcomment -%}
     <div class="hero-head">
       <div class="eyebrow">
-        <span class="eyebrow-dot"></span>
-        <span class="eyebrow-label">{{ page.category }}</span>
+        {%- comment -%} which of the three lines on /work/ this post sits on {%- endcomment -%}
+        {%- assign cat = page.category | upcase -%}
+        {%- assign lane = site.data.lanes.of[cat] | default: "work" %}
+        {% include lane-glyph.html lane=lane %}
+        <span class="eyebrow-label">{{ page.category | capitalize | replace: "Ai ", "AI " }}</span>
       </div>
 
       {% if page.is_quote != "" %}
@@ -292,6 +265,7 @@
     </div>
   </aside>
 </div>
+{% include site-footer.html %}
 <script>
 // Left/right arrows walk the collection. Ignored while typing or with a
 // modifier held, so browser shortcuts (back/forward, tab switching) still win.

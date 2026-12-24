@@ -1,0 +1,25 @@
+{%- comment -%}
+  The header every ordinary page shares. The logo links home, as the name did.
+
+  include.here  the page we are on: "work", "entry", "about" or "bio"
+  include.menu  true on entry pages, which carry the "All posts" drawer. The
+                opener sits here so that a phone has it in the header; from
+                48rem it is a tab fixed to the right edge (see entry.css).
+{%- endcomment -%}
+<header class="masthead">
+  <div class="masthead-in">
+    <a class="logo" href="/" aria-label="Juan Tubert, home">{% include logo/mark.svg %}{% include logo/name.svg %}</a>
+    <nav class="masthead-nav" aria-label="Site">
+      <a class="{% if include.menu %}wide{% endif %}{% if include.here == "work" %}wide{% endif %}" href="{% if include.here == "work" %}#posts{% else %}/work/{% endif %}">Posts</a>
+      <a class="{% unless include.here == "work" %}wide{% endunless %}" href="/about/"{% if include.here == "about" %} aria-current="page"{% endif %}>About</a>
+      <a class="brandmark wide" href="https://www.tombras.com/" target="_blank" rel="noopener">Tombras</a>
+      {%- if include.menu %}
+      <button type="button" class="wnav-tab" id="wnav-toggle" aria-expanded="false" aria-controls="wnav-list">
+        <svg class="wnav-tab-list" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="14" y2="17"></line></svg>
+        <svg class="wnav-tab-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 6 9 12 15 18"></polyline></svg>
+        <span class="wnav-tab-label">All posts</span>
+      </button>
+      {%- endif %}
+    </nav>
+  </div>
+</header>

@@ -11,11 +11,12 @@ permalink: /work/
 <title>Posts — Juan (John) Tubert, CTO at Tombras</title>
 <meta name="description" content="Talks, interviews, press, awards and work by Juan (John) Tubert, Chief Technology Officer at Tombras, from 2017 to today.">
 <link rel="canonical" href="{{ site.url }}/work/">
-{% include favicons.html %}
+{% include favicons-site.html %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
-<style>{% include css/entry.css %}</style>
+<style>{% include css/site.css %}{% include css/work.css %}</style>
+<script>document.documentElement.classList.add("js")</script>
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{ site.url }}/work/">
 <meta property="og:title" content="Posts — Juan (John) Tubert">
@@ -42,7 +43,7 @@ permalink: /work/
         "numberOfItems": {{ site.data.nav.total }},
         "itemListElement": [
           {%- assign n = 0 -%}
-          {%- for g in site.data.nav.years -%}{%- for it in g.items -%}
+          {%- for g in site.data.work_list.years -%}{%- for it in g.items -%}
           {%- assign n = n | plus: 1 %}
           { "@type": "ListItem", "position": {{ n }}, "url": "{{ site.url }}/work/{{ it.id }}/", "name": {{ it.title | jsonify }} }{% unless n == site.data.nav.total %},{% endunless %}
           {%- endfor -%}{%- endfor %}
@@ -53,292 +54,185 @@ permalink: /work/
 }
 </script>
 </head>
-<body class="stage-page">
-{%- comment -%}
-  Full-bleed footage behind everything. Fixed rather than absolute: the page is
-  about one viewport tall, so nothing gains from scrolling it, and fixed avoids
-  the repaint. It sits at z-index -1, under the drawer and the scrim.
-{%- endcomment -%}
-<div class="stage-bg">
-  <video id="stage-video" autoplay muted loop playsinline preload="metadata"></video>
-  <div class="stage-veil"></div>
-</div>
-{%- comment -%}
-  One of five backdrops per visit. The pick runs here, inline and immediately
-  after the element, rather than at the foot of the page: poster and source
-  have to be set in the same breath and before first paint, or the browser
-  paints one clip's still and then loads another's video under it.
-
-  No src or poster in the markup at all, for the same reason - a served
-  default would be fetched and then replaced. The cost is that with scripting
-  off there is no backdrop, which the veil over the dark ground survives.
-
-  Each entry carries its own phone focal point, because cover-cropping a wide
-  clip to a portrait screen keeps only about a quarter of its width and the
-  quarter worth keeping is different in every one of them.
-{%- endcomment -%}
-<script>
-(function () {
-  var v = document.getElementById('stage-video');
-  if (!v) return;
-  var bgs = [
-    { f: 'sofa',     x: '64%', alt: 'Juan Tubert being interviewed at El Ojo de Iberoamerica' },
-    { f: 'ojostage', x: '52%', alt: 'Juan Tubert presenting on stage at El Ojo de Iberoamerica' },
-    { f: 'workwall', x: '50%', alt: 'A wall of the work on this page' },
-    { f: 'nodes',    x: '58%', alt: 'A generative image pipeline being built node by node' },
-    { f: 'pods',     x: '50%', alt: 'PODS containers on the streets of New York' }
-  ];
-  var b = bgs[Math.floor(Math.random() * bgs.length)];
-  v.poster = '/assets/bg/' + b.f + '.jpg';
-  v.setAttribute('aria-label', b.alt);
-  v.style.setProperty('--focus-x', b.x);
-  v.src = '/assets/bg/' + b.f + '.mp4';
-  if (window.jtEvent) jtEvent('backdrop_shown', { backdrop_id: b.f });
-})();
-</script>
-<div class="wrap wrap-index">
-  <header class="masthead">
-    {%- comment -%}
-      Personal site, so the lockup reads as one line: the name links home and
-      the Tombras logo stands in for the word, linking to Tombras.
-    {%- endcomment -%}
-    <a class="whoami" href="/">Juan Tubert, CTO @</a>
-    <a class="brandmark" href="https://www.tombras.com/" target="_blank" rel="noopener" aria-label="Tombras">
-      {%- comment -%}
-        The full wordmark needs about 60px more than a phone has to spare: name,
-        logo and button fit by one pixel at 344px and wrap below that. Phones get
-        the circular mark instead; desktop keeps the wordmark. picture, so only
-        the one that matches is fetched.
-      {%- endcomment -%}
-      <picture>
-        <source media="(min-width: 48rem)" srcset="/assets/tombras-logo.png">
-        <img src="/assets/tombras-mark.png" alt="Tombras" width="76" height="91">
-      </picture>
-    </a>
-    <div class="masthead-nav">
-      {%- comment -%}
-        The same opener the entry pages carry, in the same two shapes: an
-        ordinary header button on a phone, a tab fixed to the right edge from
-        48rem. There is no prev/next here because there is nothing to step
-        through - this page is the top of the collection.
-      {%- endcomment -%}
-      <button type="button" class="wnav-tab" id="wnav-toggle" aria-expanded="false" aria-controls="wnav-list">
-        <svg class="wnav-tab-list" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="14" y2="17"></line></svg>
-        <svg class="wnav-tab-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 6 9 12 15 18"></polyline></svg>
-        <span class="wnav-tab-label">All posts</span>
-      </button>
+<body class="work-page">
+<div class="intro">
+  {% include masthead.html here="work" %}
+  <div class="in">
+    <div class="hero">
+      <div>
+        {%- comment -%} A list of what he is, not a description of the page. {%- endcomment %}
+        <h1>CTO at Tombras, Latino, technologist, judge for the Webby and AICP Awards, thought leader, speaker and sometimes writer.</h1>
+        <a class="hero-cta" href="#posts">See all {{ site.data.nav.total }} posts</a>
+      </div>
+      {% include logo/mark-animated.svg %}
     </div>
-  </header>
 
-  {%- comment -%}
-    The copy sits at the foot of the footage, not centred in it: the type
-    needs one quiet side and the veil gives it the left, which is also the
-    side he is not sitting on. The full list is not on the page any more - it
-    lives in the drawer behind the edge tab, which every entry page carries
-    too. The drawer is rendered server-side, so all
-    {{ site.data.nav.total }} links are in this page's markup either way.
-  {%- endcomment -%}
-  <main class="index-hero">
-    <p class="kicker">Posts</p>
-    {%- comment -%}
-      A list of what he is, not a description of the page. It runs long on
-      purpose, so it is set smaller than the h1 on an entry page.
-    {%- endcomment -%}
-    <h1>CTO at Tombras, Latino, technologist, judge for the Webby and AICP Awards, thought leader, speaker and sometimes writer.</h1>
-    {%- comment -%}
-      Points at the control that holds the rest, since they are not on the
-      page. Below 48rem it is a different control in every respect worth
-      naming: the tab is labelled "All posts" and sits on the right edge, but
-      on a phone it collapses to an unlabelled hamburger in the header, so the
-      narrow line names the icon and the corner instead. Naming the label
-      there would send a reader looking for words not on their screen, and
-      "on the right" alone would point at the middle of the edge rather than
-      the top of it.
-    {%- endcomment -%}
-    <p class="lede">
-      <span class="lede-wide">Click All posts on the right,</span><span class="lede-narrow" data-text="Tap the hamburger menu at the top right,"></span>
-      or these three are a good place to start.
-    </p>
-
-    <ul class="picks">
-    {%- for f in site.data.featured.items %}
-      <li>
-        <a href="/work/{{ f.id }}/">
-          <img src="/assets/thumbs/{{ f.id }}.jpg" alt="{{ site.data.thumb_alt[f.id] | default: f.title | escape }}" width="52" height="52" loading="lazy" decoding="async">
-          <span class="txt">
-            <span class="pk">{{ f.category }}</span>
+    <section class="start" aria-labelledby="start-h">
+      <h2 id="start-h">A good place to start</h2>
+      <ul class="picks">
+      {%- for f in site.data.featured.items %}
+        <li>
+          <a href="/work/{{ f.id }}/">
+            <img src="/assets/thumbs/cards/{{ f.id }}.jpg" alt="{{ site.data.thumb_alt[f.id] | default: f.title | escape }}" width="960" height="640" loading="lazy" decoding="async">
+            <span class="pk">{{ f.category | capitalize | replace: "Ai ", "AI " }}</span>
             {%- comment -%}
-              Titles run long enough to be a subtitle, and a third of a 44rem
-              column fits about two lines. _data/pick_titles.yml says what to
-              show; without an entry, the part before the first colon, which is
-              the half that names the thing for most of the sheet's titles.
+              _data/pick_titles.yml says what to show; without an entry, the part
+              before the first colon, which is the half that names the thing for
+              most of the sheet's titles.
             {%- endcomment -%}
             {%- assign pt = site.data.pick_titles[f.id] -%}
-            {%- unless pt -%}{%- assign pt = f.title | split: ":" | first -%}{%- endunless -%}
+            {%- unless pt -%}{%- assign pt = f.title | split: ":" | first -%}{%- endunless %}
             <span class="pt">{{ pt }}</span>
-          </span>
-        </a>
-      </li>
-    {%- endfor %}
-    </ul>
-
-    <p class="alt"><a href="/about/">About Juan</a> &middot; the same material runs as an <a href="/">AMP story</a>.</p>
-  </main>
-
-  <div class="wnav-scrim" id="wnav-scrim" hidden></div>
-  <aside class="wnav-drawer" id="wnav-list" hidden aria-label="All posts">
-    <div class="wnav-dhead">
-      <span class="wnav-dtitle">All posts &middot; {{ site.data.nav.total }}</span>
-      <button type="button" class="wnav-close" id="wnav-close" aria-label="Close">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
-      </button>
-    </div>
-    {% include wnav-search.html %}
-    <div class="wnav-scroll" id="wnav-scroll">
-      {%- for g in site.data.nav.years %}
-      <div class="wnav-yhead">{{ g.year }}</div>
-      {%- for it in g.items %}
-      <a class="wnav-row" href="/work/{{ it.id }}/"><span class="wnav-mo">{{ it.month }}</span>{{ it.title }}</a>
+          </a>
+        </li>
       {%- endfor %}
-      {%- endfor %}
-    </div>
-  </aside>
+      </ul>
+    </section>
+  </div>
 </div>
+
+{%- comment -%}
+  Every post, from _data/work_list.json: the sheet's entries sorted by month,
+  each with its category. _data/lanes.yml says which of the three lines a
+  category sits on. All of it is server-side; the script below only filters,
+  searches, and folds everything before the two newest years.
+{%- endcomment %}
+{%- assign lanes = site.data.lanes -%}
+{%- assign n_press = 0 -%}{%- assign n_work = 0 -%}{%- assign n_awards = 0 -%}{%- assign n_older = 0 -%}
+{%- for g in site.data.work_list.years -%}
+  {%- assign yi = forloop.index -%}
+  {%- for it in g.items -%}
+    {%- assign cat = it.category | upcase -%}
+    {%- assign lane = lanes.of[cat] | default: "work" -%}
+    {%- if lane == "press" -%}{%- assign n_press = n_press | plus: 1 -%}
+    {%- elsif lane == "awards" -%}{%- assign n_awards = n_awards | plus: 1 -%}
+    {%- else -%}{%- assign n_work = n_work | plus: 1 -%}{%- endif -%}
+    {%- if yi > 2 -%}{%- assign n_older = n_older | plus: 1 -%}{%- endif -%}
+  {%- endfor -%}
+{%- endfor %}
+<main class="all in" id="posts">
+  <div class="all-head">
+    <h2>All posts</h2>
+    <div class="find">
+      <label for="q">Search posts</label>
+      <input type="search" id="q" autocomplete="off">
+    </div>
+  </div>
+  <div class="filters" id="filters" role="group" aria-label="Filter posts">
+    <button type="button" data-lane="" aria-pressed="true">{% include lane-glyph.html lane="all" %}All {{ site.data.nav.total }}</button>
+    {%- for l in lanes.lanes %}
+    {%- if l.id == "press" %}{% assign n = n_press %}{% elsif l.id == "awards" %}{% assign n = n_awards %}{% else %}{% assign n = n_work %}{% endif %}
+    <button type="button" data-lane="{{ l.id }}" aria-pressed="false">{% include lane-glyph.html lane=l.id %}{{ l.label }} {{ n }}</button>
+    {%- endfor %}
+  </div>
+
+  <div class="posts" id="list" data-lane="">
+    <div class="rail" aria-hidden="true">{% for l in lanes.lanes %}<i class="l-{{ l.id }}"></i>{% endfor %}</div>
+    {%- for g in site.data.work_list.years %}
+    <section class="year{% if forloop.index > 2 %} older{% endif %}" data-year="{{ g.year }}">
+      <h3>{{ g.year }}</h3>
+      {%- for it in g.items %}
+      {%- assign cat = it.category | upcase %}
+      {%- assign lane = lanes.of[cat] | default: "work" %}
+      <a class="post l-{{ lane }}" data-lane="{{ lane }}" href="/work/{{ it.id }}/">
+        <span class="dot"></span>
+        <span class="mo">{{ it.month }}</span>
+        <span class="tt">{{ it.title | escape }}</span>
+        <span class="tg">{{ it.category | capitalize | replace: "Ai ", "AI " }}</span>
+        {%- comment -%}
+          The picture only repeats the title beside it, but Bing reports an empty
+          alt as a missing one, so it says what it is.
+        {%- endcomment %}
+        {% if site.data.thumbs.list[it.id] %}<img src="/assets/thumbs/list/{{ it.id }}.jpg" alt="{{ site.data.thumb_alt[it.id] | default: it.title | escape }}" width="288" height="192" loading="lazy" decoding="async">{% else %}<span class="noart">{% include logo/mark.svg %}</span>{% endif %}
+      </a>
+      {%- endfor %}
+    </section>
+    {%- endfor %}
+  </div>
+  <p class="found" id="found"></p>
+  <p class="sr" id="said" role="status"></p>
+  {%- if n_older > 0 %}
+  <button type="button" class="more" id="more">Show {{ n_older }} earlier posts</button>
+  {%- endif %}
+</main>
+{% include site-footer.html %}
 <script>
 (function () {
-  var toggle = document.getElementById('wnav-toggle');
-  var list = document.getElementById('wnav-list');
-  var scrim = document.getElementById('wnav-scrim');
-  var close = document.getElementById('wnav-close');
+  var list = document.getElementById('list');
+  var q = document.getElementById('q');
+  var filters = document.getElementById('filters');
+  var more = document.getElementById('more');
+  var found = document.getElementById('found');
+  var said = document.getElementById('said');
+  if (!list || !q || !filters) return;
+  var lane = '', expanded = !more, index = null;
 
-  function isOpen() { return list && !list.hidden; }
+  // Accents are stripped both sides, so "iberoamerica" finds "Iberoamérica":
+  // the titles come from a sheet and are inconsistently accented.
+  function norm(s) {
+    return s.normalize ? s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase() : s.toLowerCase();
+  }
 
-  {% include js/wnav-search.js %}
-
-  function open() {
-    if (!list) return;
-    stopHint();
-    list.hidden = false;
-    if (scrim) scrim.hidden = false;
-    document.body.classList.add('wnav-open');
-    toggle.setAttribute('aria-expanded', 'true');
-    // after a frame, so the panel is laid out and focusable before focus moves
-    requestAnimationFrame(function () {
-      if (!wnavFocusSearch()) (close || list).focus({ preventScroll: true });
+  function rows() {
+    if (index) return index;
+    index = [];
+    list.querySelectorAll('.year').forEach(function (y) {
+      var g = { el: y, rows: [] };
+      y.querySelectorAll('.post').forEach(function (p) {
+        g.rows.push({ el: p, lane: p.getAttribute('data-lane'),
+                      text: norm(y.getAttribute('data-year') + ' ' + p.textContent) });
+      });
+      index.push(g);
     });
+    return index;
   }
 
-  function shut(refocus) {
-    if (!list) return;
-    wnavReset();            // reopening never shows the last visit's filter
-    list.hidden = true;
-    if (scrim) scrim.hidden = true;
-    document.body.classList.remove('wnav-open');
-    toggle.setAttribute('aria-expanded', 'false');
-    if (refocus) toggle.focus();
+  // Every term has to appear, so terms narrow: "ojo 2025" is El Ojo in 2025.
+  // Filtering or searching looks at every year, folded or not.
+  function draw() {
+    var terms = norm(q.value.trim()).split(/\s+/).filter(Boolean);
+    var narrowed = lane !== '' || terms.length > 0, hits = 0;
+    rows().forEach(function (g) {
+      var shown = 0;
+      g.rows.forEach(function (r) {
+        var ok = (!lane || r.lane === lane) && terms.every(function (t) { return r.text.indexOf(t) !== -1; });
+        r.el.hidden = !ok;
+        if (ok) shown++;
+      });
+      g.el.hidden = !shown;
+      hits += shown;
+    });
+    list.setAttribute('data-lane', lane);
+    list.classList.toggle('open', expanded || narrowed);
+    list.hidden = hits === 0;
+    if (more) more.hidden = expanded || narrowed;
+    found.textContent = hits ? '' : 'No posts match that search. Try another word, or choose All.';
+    said.textContent = !narrowed ? '' : hits === 0 ? 'No posts found' : hits === 1 ? '1 post' : hits + ' posts';
   }
 
-  if (toggle) {
-    toggle.addEventListener('click', function () { isOpen() ? shut(true) : open(); });
-    if (close) close.addEventListener('click', function () { shut(true); });
-    if (scrim) scrim.addEventListener('click', function () { shut(true); });
-    if (list) list.setAttribute('tabindex', '-1');
-  }
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && isOpen()) shut(true);
+  filters.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    lane = b.getAttribute('data-lane');
+    filters.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    if (window.jtEvent) jtEvent('list_filter', { lane: lane || 'all' });
+    draw();
   });
-
-  // Nobody reaches the other 49 posts without this drawer, and an edge tab is
-  // easy to miss, so the page shows it: the panel slides in and back out once
-  // on load, then the tab nudges every 30s until the drawer has been opened,
-  // which is the point at which the hint has done its job.
-  //
-  // The peek is a picture of the drawer rather than the drawer. It leaves
-  // [hidden] set and drives the slide from a class instead, moves no focus,
-  // locks no body scroll, raises no scrim and never touches aria-expanded, so
-  // the open/shut state is exactly where it was and analytics.html reports no
-  // menu_open for it. While it shows, the panel is inert and aria-hidden, so
-  // it is not in the tab order or the accessibility tree either.
-  //
-  // Nothing hints under prefers-reduced-motion: a panel that moves by itself
-  // and a tab that moves every 30 seconds are the two things it asks for less
-  // of. Any move the visitor makes ends the peek early, and the nudge holds
-  // off while the drawer is open or the tab is in the background.
-  var PEEK_AT = 700, PEEK_HOLD = 1300, PEEK_SLIDE = 360, NUDGE_EVERY = 30000;
-  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var timers = [], nudgeTimer = null, peeking = false;
-
-  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
-  function clearTimers() { timers.forEach(clearTimeout); timers = []; }
-
-  function showPanel(on) {
-    peeking = on;
-    list.classList.toggle('wnav-peek', on);
-    if (on) {
-      list.setAttribute('aria-hidden', 'true');
-      if ('inert' in list) list.inert = true;
-    } else {
-      list.removeAttribute('aria-hidden');
-      if ('inert' in list) list.inert = false;
-    }
-  }
-
-  function nudge() {
-    if (isOpen() || document.hidden) return;
-    toggle.classList.remove('wnav-nudge');
-    void toggle.offsetWidth;            // reflow, or a second nudge never runs
-    toggle.classList.add('wnav-nudge');
-  }
-
-  // End the peek and move on to the reminder. Called both when the peek runs
-  // its course and when the visitor cuts it short, which are the same thing.
-  function endPeek() {
-    clearTimers();
-    if (peeking) {
-      peeking = false;
-      list.classList.remove('wnav-peek');
-      // hold the panel out of reach until it has slid away again
-      later(function () { if (!peeking) showPanel(false); }, PEEK_SLIDE);
-    }
-    if (!nudgeTimer) nudgeTimer = setInterval(nudge, NUDGE_EVERY);
-  }
-
-  // Stop hinting for good, and hand the panel straight back: open() calls this
-  // before it takes focus, so a click landing mid-peek cannot focus into a
-  // panel that is still inert.
-  function stopHint() {
-    clearTimers();
-    if (nudgeTimer) { clearInterval(nudgeTimer); nudgeTimer = null; }
-    if (toggle) toggle.classList.remove('wnav-nudge');
-    if (peeking) showPanel(false);
-  }
-
-  if (toggle && list && !reduced) {
-    later(function () {
-      if (isOpen()) return;
-      showPanel(true);
-      later(endPeek, PEEK_HOLD);
-    }, PEEK_AT);
-
-    toggle.addEventListener('animationend', function () {
-      toggle.classList.remove('wnav-nudge');
-    });
-
-    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (ev) {
-      document.addEventListener(ev, endPeek, { once: true, passive: true });
-    });
-  }
-
-  // Autoplay is an attribute, so the only way to honour a reduced-motion
-  // preference is to stop the clip once it exists. The poster stands in.
-  var bg = document.getElementById('stage-video');
-  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (bg && still && still.matches) {
-    bg.removeAttribute('autoplay');
-    bg.removeAttribute('loop');
-    bg.pause();
-  }
+  q.addEventListener('input', draw);
+  q.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && q.value) { e.preventDefault(); q.value = ''; draw(); }
+  });
+  if (more) more.addEventListener('click', function () {
+    expanded = true;
+    draw();
+    if (window.jtEvent) jtEvent('list_expand', {});
+    // the button is gone, so focus goes to the first post it revealed
+    var first = list.querySelector('.older .post');
+    if (first) first.focus({ preventScroll: true });
+  });
+  // the browser refills the box on Back; the list has to agree with it
+  if (q.value) draw();
+  window.addEventListener('pageshow', function () { if (q.value) draw(); });
 })();
 </script>
 </body>

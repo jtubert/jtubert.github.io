@@ -1,59 +1,6 @@
-:root{
-	--ground:#f2efe9;
-	--surface:#e7e2d8;
-	--ink:#17161a;
-	--ink-2:#57534c;
-	--ink-3:#6b665e;
-	--hair:#dcd6cb;
-	--accent:#e0141d;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{
-	margin:0;
-	background:var(--ground);
-	color:var(--ink);
-	font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
-	-webkit-font-smoothing:antialiased;
-	line-height:1.5;
-}
-a{color:var(--accent)}
-.wrap{max-width:44rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
-.masthead{
-	display:flex;
-	align-items:center;
-	justify-content:flex-start;
-	gap:.4rem;
-	flex-wrap:wrap;
-	padding:.9rem 0 1.6rem;
-	border-bottom:1px solid var(--hair);
-	margin-bottom:2.2rem;
-}
-.masthead a{
-	text-decoration:none;
-	font-weight:800;
-	letter-spacing:-.02em;
-	color:var(--ink);
-	font-size:1.05rem;
-}
-.masthead .brandmark{
-	flex:0 0 auto;
-	line-height:0;
-	display:block;
-}
-.masthead .brandmark picture{display:block;line-height:0}
-.masthead .brandmark img{
-	/* sized to sit in the line of text, since the logo now stands in for the
-	   word "Tombras" rather than being a separate mark in the corner.
-	   The boxes centre correctly, but the mark's ink runs taller than the
-	   letterforms beside it, so centring the boxes leaves it reading 1.3px
-	   high. Measured from rendered pixels; in em so it holds if the size
-	   changes. */
-	height:1.5em;
-	width:auto;
-	display:block;
-	transform:translateY(.08em);
-}
+/* /work/<id>/, /about/ and /bio/. The tokens, the header and the footer are in
+   site.css, which every page includes first. */
+.wrap{max-width:44rem;margin:0 auto;padding:2.2rem 1.25rem 4rem}
 /* the pager doubles as the hint that the arrow keys work */
 .pager-key{
 	display:inline-block;
@@ -65,12 +12,12 @@ a{color:var(--accent)}
 	line-height:1.35;
 	opacity:.7;
 }
-.eyebrow{display:flex;align-items:center;gap:.55rem;margin-bottom:1rem}
-.eyebrow-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+.eyebrow{display:flex;align-items:center;gap:.75rem;color:var(--ink);margin-bottom:1rem}
 .eyebrow-label{
-	font-size:.78rem;font-weight:700;letter-spacing:.14em;
-	text-transform:uppercase;color:var(--ink-3);
+	font-size:1rem;font-weight:700;color:var(--ink-3);
 }
+/* the sheet writes categories in capitals; "AI TEST" keeps its first word */
+.eyebrow-label{text-transform:none}
 h1{
 	margin:0 0 1rem;
 	font-size:clamp(1.9rem,5.5vw,2.9rem);
@@ -88,9 +35,8 @@ h1{
 .meta-sep{width:3px;height:3px;border-radius:50%;background:var(--hair)}
 .media{
 	width:100%;
-	border-radius:14px;
+	border-radius:6px;
 	overflow:hidden;
-	border:1px solid var(--accent);
 	background:var(--surface);
 	line-height:0;
 }
@@ -102,7 +48,7 @@ h1{
 	display:inline-flex;align-items:center;gap:.6rem;
 	min-height:52px;padding:.7rem 1.5rem;
 	max-width:100%;box-sizing:border-box;
-	border-radius:12px;background:var(--accent);color:#fff;
+	border-radius:26px;background:var(--accent);color:var(--dark);
 	font-size:1rem;font-weight:700;line-height:1.25;text-decoration:none;
 	/* labels name the outlet, so they can run long - wrap rather than overflow */
 	text-wrap:pretty;
@@ -114,106 +60,6 @@ h1{
 	font-size:.95rem;color:var(--ink-2);
 }
 .backlink a{font-weight:700}
-/* ---- /work/ landing ----
-   Full-bleed footage with the copy at its foot. The dark treatment is scoped
-   to .stage-page so the entry pages, which share this stylesheet, are
-   untouched by any of it. */
-.stage-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#131215;line-height:0}
-.stage-bg video{width:100%;height:100%;object-fit:cover;display:block}
-/* Two layers, because one diagonal could not do both jobs. The diagonal keeps
-   the left quiet for the type and leaves the right open on the person, who
-   sits on the right of a locked-off two-shot. On its own it put the copy
-   halfway along its own ramp, over the brightest part it covers, so a second
-   pass darkens the foot where the copy actually sits. */
-.stage-veil{position:absolute;inset:0;
-	background:
-		linear-gradient(180deg,rgba(12,11,14,0) 38%,rgba(12,11,14,.42) 72%,rgba(12,11,14,.72) 100%),
-		linear-gradient(100deg,rgba(12,11,14,.93) 0%,rgba(12,11,14,.7) 46%,rgba(12,11,14,.24) 100%)}
-
-/* one column, pinned to the foot of the viewport */
-.stage-page .wrap-index{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
-.index-hero{margin-top:auto;max-width:40rem}
-
-.stage-page{color:#fff}
-.stage-page .masthead{border-bottom-color:rgba(255,255,255,.2)}
-.stage-page .whoami{color:#fff}
-/* the wordmark is red and near-black, and the near-black half vanishes on
-   footage, so the whole lockup goes white here */
-.stage-page .brandmark img{filter:brightness(0) invert(1)}
-
-.kicker{
-	margin:0 0 .55rem;
-	font-size:.72rem;font-weight:700;letter-spacing:.16em;
-	text-transform:uppercase;color:rgba(255,255,255,.72);
-}
-/* a sentence, not a title: about 120 characters against the 30 an entry page
-   carries, so it takes a smaller size than the shared h1 */
-.index-hero h1{
-	margin:0 0 .9rem;
-	max-width:34rem;
-	font-size:clamp(1.5rem,3.6vw,2.15rem);
-	line-height:1.2;
-	letter-spacing:-.024em;
-	color:#fff;
-}
-.stage-page .lede{margin:0 0 2rem;font-size:1.02rem;max-width:32rem;color:rgba(255,255,255,.82)}
-.lede-narrow{display:none}
-/* the phone wording is generated, so a crawler reading the HTML gets one instruction, not both */
-.lede-narrow::before{content:attr(data-text)}
-
-.picks{
-	list-style:none;margin:0;padding:0;
-	display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;
-}
-.picks a{display:flex;gap:.7rem;align-items:flex-start;text-decoration:none}
-.picks a:hover .pt{color:var(--accent)}
-.picks img{
-	width:52px;height:52px;flex:0 0 auto;display:block;
-	object-fit:cover;border-radius:9px;border:1px solid var(--accent);
-	background:#131215;
-}
-.picks .txt{min-width:0}
-.picks .pk{
-	display:block;margin-bottom:.2rem;
-	font-size:.66rem;font-weight:700;letter-spacing:.14em;
-	text-transform:uppercase;color:rgba(255,255,255,.62);
-}
-.picks .pt{
-	display:block;
-	font-size:.92rem;font-weight:800;letter-spacing:-.015em;line-height:1.25;
-	text-wrap:pretty;color:#fff;
-}
-
-.alt{margin:2.2rem 0 0;font-size:.9rem;color:rgba(255,255,255,.58)}
-.alt a{font-weight:700}
-
-.stage-page .wnav-tab{background:var(--accent);color:#fff;border-color:var(--accent)}
-.stage-page .wnav-tab:hover{background:#b01016;border-color:#b01016}
-
-/* Three picks side by side stop being readable once each column is under
-   about 9rem, which is where a phone lands. They stack instead, and the
-   thumbnail grows because it is no longer competing for the width. */
-@media (max-width:34rem){
-	.picks{grid-template-columns:1fr;gap:.85rem}
-	.picks img{width:56px;height:56px}
-	.picks .pt{font-size:1rem}
-}
-
-/* A 390px-wide window onto a 960x540 clip keeps roughly a quarter of its
-   width. Centred, that quarter is the gap between the two men; at 64% it is
-   him. The veil also turns vertical, because a diagonal built for a wide
-   screen leaves the foot of a tall one too bright to read on. */
-@media (max-width:47.99rem){
-	/* below here the tab is a bare hamburger, so the sentence stops naming a
-	   label the reader cannot see */
-	.lede-wide{display:none}
-	.lede-narrow{display:inline}
-	/* each clip sets its own --focus-x; 50% is the fallback when scripting
-	   is off and there is no video to position anyway */
-	.stage-bg video{object-position:var(--focus-x,50%) 50%}
-	.stage-veil{background:linear-gradient(180deg,rgba(12,11,14,.72) 0%,rgba(12,11,14,.5) 26%,rgba(12,11,14,.86) 66%,rgba(12,11,14,.94) 100%)}
-}
-
 .media-note{
 	display:flex;align-items:center;gap:.4rem;
 	margin:.5rem 0 0;
@@ -234,7 +80,7 @@ h1{
 	display:inline-flex;align-items:center;gap:.4rem;
 	color:var(--ink-3);text-decoration:none;
 }
-.media-link a:hover{color:var(--accent);text-decoration:underline}
+.media-link a:hover{color:var(--link);text-decoration:underline}
 .media-link svg{width:14px;height:14px;flex:0 0 auto}
 
 /* ---- /about/ ----
@@ -265,14 +111,6 @@ h1{
 .qa th[scope="row"]{white-space:nowrap;width:1%}
 .qa .src{font-size:.85rem;color:var(--ink-3);margin-top:.7rem}
 
-/* ---- desktop: /work/ landing ----
-   The wrap runs to 70rem so the masthead rule lines up with the one on the
-   entry pages beside it. The copy stays left in a 40rem block inside that,
-   which is what leaves the right of the frame open on the footage. */
-@media (min-width:62rem){
-	.wrap-index{max-width:70rem;padding-left:2rem;padding-right:2rem;padding-bottom:3rem}
-}
-
 /* ---- desktop: media left, everything else right ----
    The pages were a 44rem column at every width, leaving ~280px of dead margin
    either side on a laptop. 46 of the 49 entries are title + media + CTA and
@@ -282,7 +120,8 @@ h1{
    Placement only - the DOM order (head, media, CTA, body) is already what a
    phone should stack, so the narrow layout needs no rules at all. */
 @media (min-width:62rem){
-	.wrap-entry{max-width:70rem;padding-left:2rem;padding-right:2rem}
+	/* the same measure as the header, so their edges line up */
+	.wrap-entry{max-width:83.5rem;padding-left:clamp(1.25rem,4vw,3rem);padding-right:clamp(1.25rem,4vw,3rem)}
 	.entry-main{
 		display:grid;
 		grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);
@@ -314,24 +153,23 @@ h1{
 	padding:.8rem 0 .9rem;
 	font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
 }
-.masthead-nav{display:flex;align-items:center;gap:.6rem;margin-left:auto;font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-.wnav-back{display:inline-flex;align-items:center;gap:.4rem;color:var(--accent);text-decoration:none;flex:0 0 auto}
+.wnav-back{display:inline-flex;align-items:center;gap:.4rem;color:var(--link);text-decoration:none;flex:0 0 auto}
 .wnav-spacer{flex:1}
 /* One opener in two shapes. On a phone it is an ordinary header button; from
    48rem it becomes a tab clinging to the right edge, the way a bookmark sticks
    out of a book, present the whole time you read. Fixed positioning only where
    the page has margin to spare: on a 390px screen a fixed tab sits on the
    words. Outlined rather than filled either way, so it never competes with the
-   CTA, the only filled red on the page. */
+   CTA, the only filled orange on the page. */
 .wnav-tab{
 	display:inline-flex;align-items:center;gap:.45rem;
 	padding:.34rem .7rem;border:1px solid var(--accent);border-radius:8px;
-	background:rgba(255,255,255,.55);color:var(--accent);
+	background:rgba(255,255,255,.55);color:var(--link);
 	font:inherit;font-size:.72rem;font-weight:700;letter-spacing:.08em;
 	text-transform:uppercase;cursor:pointer;
 }
 .wnav-tab-chev{display:none}
-.wnav-tab:hover{background:var(--accent);color:#fff}
+.wnav-tab:hover{background:var(--accent);color:var(--dark)}
 .wnav-tab:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 @media (min-width:48rem){
@@ -355,7 +193,7 @@ h1{
 	.wnav-tab:hover{padding-right:.85rem}
 }
 .wnav-step{display:inline-flex;align-items:center;gap:.35rem;color:var(--ink-2);text-decoration:none;flex:0 0 auto}
-.wnav-step:hover{color:var(--accent)}
+.wnav-step:hover{color:var(--link)}
 
 /* Phone: prev and next come off the header, the opener becomes a plain
    hamburger, and the page is swipeable instead. 44px minimum so it is a real
@@ -368,6 +206,7 @@ h1{
 	.wnav-tab{
 		min-width:44px;min-height:44px;
 		justify-content:center;gap:0;padding:.4rem;
+		border:0;background:var(--accent);color:var(--dark);
 	}
 	.wnav-tab .wnav-tab-label{
 		position:absolute;width:1px;height:1px;padding:0;margin:-1px;
@@ -375,16 +214,6 @@ h1{
 	}
 	.wnav-tab-list{width:18px;height:18px}
 
-	/* The header holds the only route to the menu on a phone, so it stays put.
-	   Its bleed runs past the wrap's 1.25rem gutters so text does not scroll
-	   by in them, and it is tighter than at rest, so it costs about 64px rather
-	   than 85. Under the scrim (8) and drawer (9). Not on /work/: that page fits
-	   one screen over a dark backdrop the cream ground would cover. */
-	body:not(.stage-page) .masthead{
-		position:sticky;top:0;z-index:6;
-		margin:0 -1.25rem 2.2rem;padding:.55rem 1.25rem;
-		background:var(--ground);
-	}
 	/* in-page anchors land below the bar instead of under it */
 	html{scroll-padding-top:5rem}
 }
@@ -423,65 +252,13 @@ body.wnav-open{overflow:hidden}
 	.wnav-scrim,.wnav-scrim:not([hidden]){transition:none}
 }
 
-/* The drawer is the only way to the other 49 posts and an edge tab is easy to
-   miss, so /work/ shows it once on load: the panel slides in and straight back
-   out, and afterwards the tab nudges every 30s until the drawer has been
-   opened. Both are scoped to .stage-page, which is /work/ alone, so the entry
-   pages sharing this stylesheet carry neither.
-
-   The peek keeps [hidden] set, so :not([hidden]) never matches and the real
-   open state is untouched; this rule outranks the base .wnav-drawer instead.
-   That also keeps the scrim out of it, and the script keeps focus and body
-   scroll where they were: it is a picture of the drawer, not the drawer. */
-.stage-page .wnav-drawer.wnav-peek{
-	transform:none;visibility:visible;
-	transition:transform .34s cubic-bezier(.22,.61,.36,1),visibility 0s;
-}
-/* A decaying bounce, not a twitch. The first version travelled 6px over
-   430ms, which measured as real movement and still went unnoticed: the tab
-   sits on the far right margin while the reader is on the headline at the
-   left, so peripheral vision is all it gets. 18px over 1.1s, hopping three
-   times, is what reads from across the page. The phone's hamburger is inside
-   the masthead the eye is already near, so it travels less. */
-@keyframes wnav-nudge{
-	0%,100%{transform:translateX(0)}
-	14%{transform:translateX(-11px)}
-	30%{transform:translateX(0)}
-	44%{transform:translateX(-7px)}
-	58%{transform:translateX(0)}
-	72%{transform:translateX(-3px)}
-	86%{transform:translateX(0)}
-}
-.stage-page .wnav-tab.wnav-nudge{animation:wnav-nudge 1.1s cubic-bezier(.3,.7,.4,1)}
-@media (min-width:48rem){
-	/* Above this the tab is centred on the edge with translateY(-50%), which the
-	   keyframes have to carry or it jumps to the top of the window for as long
-	   as the animation runs. */
-	@keyframes wnav-nudge-edge{
-		0%,100%{transform:translateY(-50%) translateX(0)}
-		14%{transform:translateY(-50%) translateX(-18px)}
-		30%{transform:translateY(-50%) translateX(0)}
-		44%{transform:translateY(-50%) translateX(-11px)}
-		58%{transform:translateY(-50%) translateX(0)}
-		72%{transform:translateY(-50%) translateX(-5px)}
-		86%{transform:translateY(-50%) translateX(0)}
-	}
-	.stage-page .wnav-tab.wnav-nudge{animation-name:wnav-nudge-edge}
-}
-/* After both, and more specific than the block above, which the peek rule
-   would otherwise outrank. The script already declines to hint at all here;
-   this is the belt to that pair of braces. */
-@media (prefers-reduced-motion:reduce){
-	.stage-page .wnav-drawer.wnav-peek{transition:none}
-	.stage-page .wnav-tab.wnav-nudge{animation:none}
-}
 .wnav-dhead{
 	display:flex;align-items:center;justify-content:space-between;
 	padding-bottom:.85rem;border-bottom:1px solid var(--hair);margin-bottom:.4rem;flex:0 0 auto;
 }
 .wnav-dtitle{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
 .wnav-close{border:0;background:none;padding:.2rem;cursor:pointer;color:var(--ink-2);line-height:0}
-.wnav-close:hover{color:var(--accent)}
+.wnav-close:hover{color:var(--link)}
 /* The keyword filter at the top of the list. appearance:none is what stops
    iOS rounding the field into something that is not the rest of the drawer;
    it also removes WebKit's own clear button, which is why there is one here. */
@@ -503,7 +280,7 @@ body.wnav-open{overflow:hidden}
 	width:28px;height:28px;border:0;border-radius:6px;
 	background:none;color:var(--ink-3);cursor:pointer;line-height:0;
 }
-.wnav-qclear:hover{color:var(--accent)}
+.wnav-qclear:hover{color:var(--link)}
 .wnav-qnote{margin:.55rem 0 0;font-size:.72rem;color:var(--ink-3);flex:0 0 auto}
 /* Scoped to the drawer to outrank .wnav-row's own display:flex, which sits
    three lines below this and would otherwise win on source order at equal
@@ -516,10 +293,10 @@ body.wnav-open{overflow:hidden}
 	font-size:.89rem;font-weight:600;color:var(--ink-2);
 	line-height:1.35;text-decoration:none;text-wrap:pretty;
 }
-.wnav-row:hover{color:var(--accent)}
+.wnav-row:hover{color:var(--link)}
 .wnav-mo{flex:0 0 32px;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
 .wnav-row.on{color:var(--ink);font-weight:800}
-.wnav-row.on .wnav-mo{color:var(--accent)}
+.wnav-row.on .wnav-mo{color:var(--link)}
 /* on a phone a 392px panel is just the screen, so make it one */
 @media (max-width:30rem){
 	.wnav-drawer{width:100%;border-left:0;padding:1.4rem 1.25rem}
@@ -537,7 +314,7 @@ body.wnav-open{overflow:hidden}
 .pager-link.next:only-child{grid-column:2}
 .pager-dir{
 	font-size:.72rem;font-weight:700;letter-spacing:.1em;
-	text-transform:uppercase;color:var(--accent);
+	text-transform:uppercase;color:var(--link);
 }
 .pager-title{font-size:.92rem;font-weight:700;line-height:1.3;letter-spacing:-.01em;text-wrap:pretty}
 @media (max-width:34rem){
@@ -547,7 +324,7 @@ body.wnav-open{overflow:hidden}
 
 /* quote entries: the title IS the quotation, so set it as one */
 .quote{margin:0 0 2rem;padding:0;border:0}
-.quote-mark{display:block;width:2.6rem;height:auto;color:var(--accent);margin-bottom:1.3rem}
+.quote-mark{display:block;width:2.6rem;height:auto;color:var(--link);margin-bottom:1.3rem}
 .quote-text{
 	margin:0 0 1.5rem;
 	font-size:clamp(1.75rem,5vw,2.55rem);
