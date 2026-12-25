@@ -27,6 +27,11 @@ a{color:var(--link)}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
 .masthead,.site-foot{background:var(--dark);color:#fff}
+/* The header stays put on every page and at every width. Under the drawer's tab
+   (7), scrim (8) and drawer (9) on entry pages. */
+.masthead{position:sticky;top:0;z-index:6}
+/* in-page anchors land below the bar instead of under it */
+html{scroll-padding-top:7rem}
 .masthead-in,.site-foot-in{
 	max-width:83.5rem;margin:0 auto;padding:1.4rem clamp(1.25rem,4vw,3rem);
 	display:flex;align-items:center;justify-content:space-between;gap:1.25rem;
@@ -51,10 +56,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 	.masthead .logo{gap:clamp(.7rem,3.6vw,1rem)}
 	.masthead .logo-mark{width:clamp(46px,17.4vw,68px)}
 	.masthead .logo-name{width:clamp(116px,44vw,172px)}
-	/* The header holds the only route to the menu on a phone, so it stays put.
-	   Under the scrim (8) and the drawer (9). Not on /work/, which has no
-	   drawer and lists everything itself. */
-	body:not(.work-page) .masthead{position:sticky;top:0;z-index:6}
+	/* A slimmer bar on a phone, where it holds the only route to the menu.
+	   Not on /work/, whose larger logo is the page's opening. */
 	body:not(.work-page) .masthead-in{padding-top:.6rem;padding-bottom:.6rem}
 	body:not(.work-page) .masthead .logo-mark{width:clamp(40px,14.4vw,54px)}
 	body:not(.work-page) .masthead .logo-name{width:clamp(104px,40vw,150px)}

@@ -3,6 +3,8 @@
 
 /* ---- the dark half: who he is, and three places to start ---- */
 .intro{background:var(--dark);color:#fff;overflow:hidden}
+/* the header sits outside .intro so it can stick, and still hides what spills out */
+.work-page .masthead{overflow:hidden}
 .hero{
 	display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
 	align-items:center;gap:2.5rem 1.5rem;
