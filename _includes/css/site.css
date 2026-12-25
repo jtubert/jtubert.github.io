@@ -63,9 +63,9 @@ html{scroll-padding-top:7rem}
 	body:not(.work-page) .masthead .logo-name{width:clamp(104px,40vw,150px)}
 }
 
-/* The logo draws itself once per visit, on the page the visit starts on: the
-   large mark on /work/, the header's everywhere else. _includes/logo-once.html
-   puts .draw on <html> for that one page view. Every part is styled finished
+/* The logo draws itself on every page view: the large mark on /work/, the
+   header's everywhere else. _includes/logo-draw.html puts .draw on <html> and
+   tries to play its sound. Every part is styled finished
    and animated from its start, so without .draw the mark is simply there. */
 .draw .hero-mark .l,.draw body:not(.work-page) .masthead .l{
 	/* the gap is longer than the line and the start sits past its end, or the

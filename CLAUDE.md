@@ -192,10 +192,14 @@ The reel has a soundtrack (December 2026): blips and synth notes made for it, no
 samples, nothing to license. Stories start muted; the player shows a speaker
 button because the file has an audio track.
 
-**The logo draws itself once per visit**, on whichever page the visit starts:
-the large mark on `/work/`, the header's elsewhere. `_includes/logo-once.html`
-decides from `sessionStorage` (`jt-logo-drawn`) and puts `.draw` on `<html>`. To
-see it again while testing, open a new tab.
+**The logo draws itself on every page view**, with sound: the large mark on
+`/work/`, the header's elsewhere. `_includes/logo-draw.html` puts `.draw` on
+`<html>` and plays `assets/logo-draw.m4a`, the cover reel's soundtrack from
+0.15 s to 3.25 s (first blip on the first dot, the word chimes near the words),
+faded out and 3 dB down. Browsers refuse sound before a click or tap, and
+Safari and Firefox refuse it by default, so a refused play is ignored and the
+logo draws in silence. No sound button, by his choice (December 2026). Reduced
+motion draws nothing and plays nothing.
 
 **Entry pages** (`_layouts/entry.html`). Flat DOM in the order head, media, CTA,
 body, which is exactly what a phone should stack, so mobile carries no rules at

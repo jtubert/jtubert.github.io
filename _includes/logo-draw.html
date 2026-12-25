@@ -1,0 +1,31 @@
+{%- comment -%}
+  The logo draws itself on every page view, with the sound cut from the cover
+  reel's opening (assets/logo-draw.m4a). In the head, so the class is there
+  before the first paint and the finished logo never flashes ahead of the
+  animation.
+
+  Browsers refuse sound until the visitor has clicked or tapped, and refuse it
+  outright in Safari and Firefox by default, so the play is attempted and a
+  refusal is ignored: the logo then draws in silence. There is no button, by
+  his choice. Reduced motion draws nothing and plays nothing.
+
+  A page opened in a background tab waits until it is looked at.
+{%- endcomment -%}
+<script>
+(function () {
+  function draw() {
+    document.documentElement.classList.add('draw');
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    try {
+      var played = new Audio('/assets/logo-draw.m4a').play();
+      if (played && played.catch) played.catch(function () {});
+    } catch (e) {}
+  }
+  if (!document.hidden) return draw();
+  document.addEventListener('visibilitychange', function seen() {
+    if (document.hidden) return;
+    document.removeEventListener('visibilitychange', seen);
+    draw();
+  });
+})();
+</script>
