@@ -154,11 +154,12 @@ each page, because inlining it per page added about 50 KB. The publisher logo is
 `assets/logo/publisher.png`.
 
 **The tagline** (December 2026) is "Connecting business, creativity and
-technology", drawn as the logo with its three lines running on into the three
-words: `_includes/logo/tagline.svg`, on `/work/` and on the story's last page.
+technology", drawn as the logo with its three lines meeting in an orange hub and
+leaving it for the three words: `_includes/logo/tagline.svg`, on `/work/` and on the story's last page.
 `/about/` prints it from `tagline` in `person.yml`. The same three lines still
 sort posts by type (`_data/lanes.yml`); he chose to keep both meanings rather
-than re-sort the posts.
+than re-sort the posts. The first version ran the lines to the words without
+their touching; he pointed out the irony. Keep them connected.
 
 **JT Routes** is a typeface drawn from the logo, in `assets/fonts/`, built by
 `tools/build-font.py`. Capitals, figures, punctuation and Spanish accents; lower

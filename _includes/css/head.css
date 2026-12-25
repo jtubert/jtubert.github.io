@@ -294,21 +294,27 @@ amp-story-grid-layer{
 }
 /* It draws itself, as on /work/ (site.css). AMP rejects pathLength, so --len is
    each line's measured length; the dash gap is longer than any of them. */
-.l0{--len:377}
-.l1{--len:406;--at:.12s}
+.l0{--len:334}
+.l1{--len:368;--at:.12s}
 .l2{--len:404;--at:.24s}
-.l3{--len:253;--at:1.1s}
+.l5{--len:210;--at:.3s}
 .l4{--len:136;--at:1.1s}
+.o0,.o2{--len:69;--at:2.1s}
+.o1{--len:50;--at:2.1s}
 .n10{--at:.12s}
 .n20{--at:.24s}
-.n30{--at:1.1s}
-.n01{--at:1.6s}
-.n11{--at:1.7s}
+.n50{--at:.3s}
 .n21{--at:1.8s}
-.n31,.n40{--at:2.6s}
+.hub{--at:1.85s}
+.n40,.end{--at:2.6s}
 amp-story-page[active] .lock .l{
 	stroke-dasharray:var(--len) 900;
 	animation:line 1.9s cubic-bezier(.6,0,.2,1) var(--at,0s) backwards;
+}
+amp-story-page[active] .lock .o0,
+amp-story-page[active] .lock .o1,
+amp-story-page[active] .lock .o2{
+	animation-duration:.75s;
 }
 amp-story-page[active] .lock .n{
 	transform-box:fill-box;
