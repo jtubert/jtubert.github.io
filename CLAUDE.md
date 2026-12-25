@@ -160,6 +160,11 @@ words: `_includes/logo/tagline.svg`, on `/work/` and on the story's last page.
 sort posts by type (`_data/lanes.yml`); he chose to keep both meanings rather
 than re-sort the posts.
 
+**JT Routes** is a typeface drawn from the logo, in `assets/fonts/`, built by
+`tools/build-font.py`. Capitals, figures, punctuation and Spanish accents; lower
+case maps to capitals. Nothing on the site loads it yet. For large, short text
+only: small, the three lines blur together. Not beside the JT, which it repeats.
+
 **`FULL-VIDEO` and landscape clips.** The template fills the page, which crops the
 sides off a landscape video, so the generator measures each one with `ffprobe`
 into `_data/wide_videos.json` and those get `.pg-wide`: the whole frame on
