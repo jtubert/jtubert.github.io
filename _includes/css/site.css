@@ -45,13 +45,19 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .site-foot nav{flex-wrap:wrap}
 @media (max-width:47.99rem){
 	.masthead-nav .wide{display:none}
+	/* The logo gives way before the links do. A phone can be 320px wide, or less
+	   with its display zoomed, and /work/ hides what spills out of its header. */
+	.masthead-in{gap:.75rem}
+	.masthead .logo{gap:clamp(.7rem,3.6vw,1rem)}
+	.masthead .logo-mark{width:clamp(46px,17.4vw,68px)}
+	.masthead .logo-name{width:clamp(116px,44vw,172px)}
 	/* The header holds the only route to the menu on a phone, so it stays put.
 	   Under the scrim (8) and the drawer (9). Not on /work/, which has no
 	   drawer and lists everything itself. */
 	body:not(.work-page) .masthead{position:sticky;top:0;z-index:6}
 	body:not(.work-page) .masthead-in{padding-top:.6rem;padding-bottom:.6rem}
-	body:not(.work-page) .masthead .logo-mark{width:54px}
-	body:not(.work-page) .masthead .logo-name{width:150px}
+	body:not(.work-page) .masthead .logo-mark{width:clamp(40px,14.4vw,54px)}
+	body:not(.work-page) .masthead .logo-name{width:clamp(104px,40vw,150px)}
 }
 
 /* The logo draws itself once per visit, on the page the visit starts on: the
