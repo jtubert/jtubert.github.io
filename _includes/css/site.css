@@ -75,7 +75,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 	animation:logo-pop .45s ease-out var(--at,0s) backwards;
 }
 .l1,.n10{--at:.12s}.l2,.n20{--at:.24s}.l3,.l4,.n30{--at:1.1s}
-/* the tagline's words, each as its line arrives */
+/* the tagline: the lines reach the hub together, and leave it together */
+.l5,.n50{--at:.3s}.hub{--at:1.85s}.o0,.o1,.o2{--at:2.1s}.end{--at:2.6s}
+.draw .hero-mark :is(.o0,.o1,.o2){animation-duration:.75s}
 .w{fill:currentColor;font:700 32px Manrope,system-ui,sans-serif;letter-spacing:-.6px}
 .draw .hero-mark .w{animation:logo-word .5s ease-out var(--at,0s) backwards}
 .n01{--at:1.6s}.n11{--at:1.7s}.n21{--at:1.8s}.n31,.n40{--at:2.6s}
