@@ -448,6 +448,9 @@ bugs in this repo were only caught that way:
   responsive checks flip at exactly 992px, 0 pages below and 48 above.
 - The AMP story's outlink count caught one template that a text search missed
   (41 of 42).
+- `/work/`'s intro has `overflow:hidden`, so `scrollWidth` says nothing about its
+  header: "About" was cut off at 320px while that check passed. Measure the
+  elements, and include 320px, which is a 390px iPhone with display zoom on.
 - Blank grid thumbnails came from measuring variance **across** channels; a solid
   cyan scores high. Per-channel spatial standard deviation is the right metric.
 
