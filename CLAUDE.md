@@ -177,11 +177,17 @@ after the sheet's rows, so it is not a post and `story_complete` fires on it.
 The three lines once also ran down the left of every story page; he saw it live
 and did not like it (December 2026). Do not bring them back.
 
-**The cover reel has the logo baked in.** `assets/homepage-cover.mp4` carries its
-own titles, so the logo drawing itself, the orange, and the closing name are
-edits to the video, not elements over it. Changing any of them means re-editing
-the video; `homepage-cover.jpg` is its frame at 2.6 s and has to follow. The
-untouched reel is in git history at `03ef337`.
+**The cover reel has the logo baked in.** `assets/homepage-cover.mp4` (18.9 s)
+opens with the tagline drawing itself on black for 5.1 s; the last pulse opens
+into cream from the Technology dot, and the logo shrinks to where the reel's own
+opening line has it. It carries its own titles, so all of this is an edit to the
+video, not elements over it, and changing any of it means re-editing the video.
+`homepage-cover.jpg` is the finished tagline on black, to match how the video
+starts. The untouched reel is in git history at `03ef337`.
+
+The reel has a soundtrack (December 2026): blips and synth notes made for it, no
+samples, nothing to license. Stories start muted; the player shows a speaker
+button because the file has an audio track.
 
 **The logo draws itself once per visit**, on whichever page the visit starts:
 the large mark on `/work/`, the header's elsewhere. `_includes/logo-once.html`
