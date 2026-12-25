@@ -185,6 +185,9 @@ video, not elements over it, and changing any of it means re-editing the video.
 `homepage-cover.jpg` is the finished tagline on black, to match how the video
 starts. The untouched reel is in git history at `03ef337`.
 
+The projects grid has a Gatorade row (the film at 56.6 s, for the orange tent, at
+his request), made by trimming the other three rows; its label moved with them.
+
 The reel has a soundtrack (December 2026): blips and synth notes made for it, no
 samples, nothing to license. Stories start muted; the player shows a speaker
 button because the file has an audio track.
