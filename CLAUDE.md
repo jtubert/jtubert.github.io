@@ -224,9 +224,11 @@ spanning the real rows, stretches them and opens gaps under the meta, CTA and
 body. `ojoquote` has no media and falls back to a centred column via
 `.no-media`.
 
-**Below `48rem` the masthead is sticky** on entry pages, `/about/` and `/bio/`,
-since on an entry it holds the phone's only menu button. It sits at z-index 6
-under the scrim and drawer. `/work/` is excluded with `body:not(.work-page)`.
+**The masthead is sticky on every page and width**, at z-index 6 under the scrim
+and drawer. It slides away while the footer's logo is on screen, since the two
+are identical (`.at-foot`, set in `site-footer.html`), and comes back on
+scrolling up. It moves with `top`, never a transform, which would re-anchor the
+fixed "All posts" tab inside it.
 
 **`/work/` landing** (`work/index.html`, `work.css`). A dark intro with the large
 logo and three cards, then the list. Three lines (`.rail`) run

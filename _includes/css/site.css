@@ -29,7 +29,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .masthead,.site-foot{background:var(--dark);color:#fff}
 /* The header stays put on every page and at every width. Under the drawer's tab
    (7), scrim (8) and drawer (9) on entry pages. */
-.masthead{position:sticky;top:0;z-index:6}
+.masthead{position:sticky;top:0;z-index:6;transition:top .3s ease}
+/* Out of the way once the footer's own logo is on screen (site-footer.html).
+   Moved with top and not a transform: a transform would become the frame for
+   the entry pages' fixed "All posts" tab, which sits inside this header. */
+.at-foot .masthead{top:-8rem}
+.at-foot .masthead:has(:focus-visible){top:0}
+@media (prefers-reduced-motion:reduce){.masthead{transition:none}}
 /* in-page anchors land below the bar instead of under it */
 html{scroll-padding-top:7rem}
 .masthead-in,.site-foot-in{
