@@ -6,6 +6,14 @@
    "note": "Where I was interviewed or quoted.",
    "items": [
     {
+     "url": "https://interact.org.ar/news-inteligencia-artificial-el-diferencial-est-en-el-contexto-y-el-criterio-humano",
+     "date": "Oct 2026",
+     "outlet": "Interact Argentina",
+     "line": "The edge in AI is context and human judgment, on my Lab IA talk",
+     "lang": "es",
+     "iso": "2026-10"
+    },
+    {
      "id": "telemundo",
      "outlet": "Telemundo 47",
      "line": "Where AI can be trusted, and why it needs control",
@@ -20,6 +28,14 @@
      "lang": "es",
      "date": "Sep 2026",
      "iso": "2026-09"
+    },
+    {
+     "url": "https://www.latinspots.com/latin_tv/tombras-nina-balance-cannes-2026/3320",
+     "date": "Jul 2026",
+     "outlet": "LatinSpots TV",
+     "line": "How Fragmental Medal, our Cannes Lions work for Gatorade, was made",
+     "lang": "es",
+     "iso": "2026-07"
     },
     {
      "id": "latinspot",
@@ -57,6 +73,13 @@
      "outlet": "El Ojo de Iberoamérica",
      "line": "An interview straight after our talk on AI and agencies",
      "date": "Dec 2025",
+     "iso": "2025-12"
+    },
+    {
+     "url": "https://www.uschamber.com/co/good-company/launch-pad/ultramodern-for-niche-businesses",
+     "date": "Dec 2025",
+     "outlet": "US Chamber of Commerce",
+     "line": "Three businesses using ultramodern tech in niche ways",
      "iso": "2025-12"
     },
     {
@@ -116,6 +139,13 @@
      "line": "How diversity in tech can help eliminate bias in AI",
      "date": "Nov 2019",
      "iso": "2019-11"
+    },
+    {
+     "url": "https://www.forbes.com/sites/shelleyzalis/2019/04/10/what-do-you-wish-for-your-child-in-the-workplace/",
+     "date": "Apr 2019",
+     "outlet": "Forbes",
+     "line": "What do you wish for your child in the workplace?",
+     "iso": "2019-04"
     }
    ]
   },
@@ -130,6 +160,13 @@
      "line": "You Work for Your User: How to Design User-Centric Products in the Age of AI, with Brian Hanley and Rick Barber",
      "date": "Feb 2026",
      "iso": "2026-02"
+    },
+    {
+     "url": "https://www.linkedin.com/posts/jtubert_ai-cto-leadership-activity-7408873024784842752-SjB2",
+     "date": "Dec 2025",
+     "outlet": "LinkedIn",
+     "line": "The CTO's paradox: leading AI innovation with intention",
+     "iso": "2025-12"
     },
     {
      "id": "cio",
@@ -165,6 +202,41 @@
      "outlet": "R/GA Ventures",
      "line": "Will chatbots be successful and part of our future?",
      "iso": "2016-10"
+    },
+    {
+     "url": "https://jtubert.medium.com/7-things-you-probably-didnt-know-about-ibeacons-ce15bc42b2dd",
+     "date": "Aug 2014",
+     "outlet": "Medium",
+     "line": "7 things you probably didn't know about iBeacons",
+     "iso": "2014-08"
+    },
+    {
+     "url": "https://jtubert.medium.com/5-tips-for-getting-the-most-out-of-your-baas-4e5bd2b0e37e",
+     "date": "Jun 2014",
+     "outlet": "R/GA",
+     "line": "5 tips for getting the most out of your BaaS",
+     "iso": "2014-06"
+    },
+    {
+     "url": "https://jtubert.medium.com/8-things-to-consider-when-selecting-a-baas-provider-f34d558d2702",
+     "date": "Jul 2013",
+     "outlet": "R/GA",
+     "line": "8 things to consider when selecting a BaaS provider",
+     "iso": "2013-07"
+    },
+    {
+     "url": "https://jtubert.medium.com/parse-rga-850222a48071",
+     "date": "Mar 2013",
+     "outlet": "R/GA",
+     "line": "Parse @RGA",
+     "iso": "2013-03"
+    },
+    {
+     "url": "https://medium.com/@jtubert/automation-with-open-standards-25e476b9e9b9",
+     "date": "Aug 2011",
+     "outlet": "R/GA",
+     "line": "Automation with open standards",
+     "iso": "2011-08"
     }
    ]
   },
@@ -173,6 +245,30 @@
    "title": "Coverage of the work",
    "note": "Stories about campaigns, projects and agency news I was part of.",
    "items": [
+    {
+     "url": "https://www.adlatina.com/publicidad/preestreno-gatorade-y-tombras-buenos-aires-vuelven-a-motivar-a-los-runners-de-el-cruce",
+     "date": "Dec 2026",
+     "outlet": "Adlatina",
+     "line": "Gatorade and Tombras motivate the runners of El Cruce",
+     "lang": "es",
+     "iso": "2026-12"
+    },
+    {
+     "url": "https://www.cronista.com/negocios/una-agencia-top-de-new-york-elige-argentina-para-los-avisos-que-miran-los-latinos-de-eeuu/",
+     "date": "Jul 2026",
+     "outlet": "El Cronista",
+     "line": "Why Tombras chose Argentina for its first office abroad",
+     "lang": "es",
+     "iso": "2026-07"
+    },
+    {
+     "url": "https://www.latinspots.com/noticia/tombrasnia-soar-en-grande/95567",
+     "date": "Feb 2026",
+     "outlet": "LatinSpots",
+     "line": "TombrasNiña: dreaming big",
+     "lang": "es",
+     "iso": "2026-02"
+    },
     {
      "url": "https://www.ksat.com/business/2026/01/31/a-chatbot-entirely-powered-by-humans-not-artificial-intelligence-this-chilean-community-shows-why/",
      "date": "Jan 2026",
@@ -192,6 +288,14 @@
      "date": "Sep 2025",
      "outlet": "El Cronista",
      "line": "Tombras opens its media service in Buenos Aires",
+     "lang": "es",
+     "iso": "2025-09"
+    },
+    {
+     "url": "https://www.lanacion.com.ar/economia/negocios/publicidad-tombras-media-desembarca-en-la-argentina-y-apunta-a-expandir-su-operacion-en-la-region-nid04092025/",
+     "date": "Sep 2025",
+     "outlet": "La Nación",
+     "line": "Tombras Media arrives in Argentina",
      "lang": "es",
      "iso": "2025-09"
     },
@@ -221,6 +325,14 @@
      "date": "Aug 2024",
      "outlet": "Little Black Book",
      "line": "Tombras begins its global expansion with Niña",
+     "iso": "2024-08"
+    },
+    {
+     "url": "https://www.adlatina.com/negocios/tombrasnina-combinar-la-riqueza-creativa-argentina-con-la-ambicion-estadounidense-nos-parece-la-mezcla-perfecta",
+     "date": "Aug 2024",
+     "outlet": "Adlatina",
+     "line": "How TombrasNiña came about, including the question I asked on my first day",
+     "lang": "es",
      "iso": "2024-08"
     },
     {

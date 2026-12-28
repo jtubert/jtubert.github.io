@@ -31,8 +31,9 @@ Everything is driven from one Google Sheet, and every entry appears twice:
    outside link with no post (`url`, with its own `date`). The generator fills in
    post dates, sorts, and writes `_data/press_list.json`. **A new sheet row filed
    as INTERVIEW, QUOTE or PODCAST joins the first group by itself**, with the
-   sheet's title until it gets a line in `press.json`. Three Medium pieces from
-   2013 and 2014 (iBeacons, two on BaaS) were left out as dated. On phones the
+   sheet's title until it gets a line in `press.json`. Left out on purpose:
+   staff announcements that only list his name, reprints of one press release,
+   and LBB's "Soul of Production", which interviews Chad Hopenwasser. On phones the
    header has no room for the link; the footer, `/about/` and `/bio/` carry it.
 
 ## Content pipeline

@@ -20,7 +20,11 @@
     {"id": "emotional", "outlet": "Communication Arts", "line": "The Emotional AI: how agencies use AI as a creative tool"},
     {"id": "podcast", "outlet": "R/GA FutureVision podcast", "line": "GPT-3, and technology for a human-first approach"},
     {"url": "https://jtubert.medium.com/the-data-that-most-people-use-to-train-their-artificial-intelligence-models-comes-with-a-built-in-4190cae82f55", "date": "July 2020", "outlet": "HackTown", "line": "Why the data most people use to train AI comes with a built-in bias"},
-    {"id": "afrotech", "outlet": "AfroTech", "line": "How diversity in tech can help eliminate bias in AI"}
+    {"id": "afrotech", "outlet": "AfroTech", "line": "How diversity in tech can help eliminate bias in AI"},
+    {"url": "https://interact.org.ar/news-inteligencia-artificial-el-diferencial-est-en-el-contexto-y-el-criterio-humano", "date": "October 2026", "outlet": "Interact Argentina", "line": "The edge in AI is context and human judgment, on my Lab IA talk", "lang": "es"},
+    {"url": "https://www.uschamber.com/co/good-company/launch-pad/ultramodern-for-niche-businesses", "date": "December 2025", "outlet": "US Chamber of Commerce", "line": "Three businesses using ultramodern tech in niche ways"},
+    {"url": "https://www.forbes.com/sites/shelleyzalis/2019/04/10/what-do-you-wish-for-your-child-in-the-workplace/", "date": "April 2019", "outlet": "Forbes", "line": "What do you wish for your child in the workplace?"},
+    {"url": "https://www.latinspots.com/latin_tv/tombras-nina-balance-cannes-2026/3320", "date": "July 2026", "outlet": "LatinSpots TV", "line": "How Fragmental Medal, our Cannes Lions work for Gatorade, was made", "lang": "es"}
    ]
   },
   {
@@ -33,7 +37,13 @@
     {"url": "https://jtubert.medium.com/how-to-train-predict-and-host-your-gtp-2-model-for-free-23bb257702ee", "date": "July 2019", "outlet": "Medium", "line": "How to train, predict and host your GPT-2 model for free"},
     {"url": "https://uxdesign.cc/how-to-hire-more-women-in-tech-in-silicon-valley-8347e1c6c5f4", "date": "March 2019", "outlet": "UX Collective", "line": "How to hire more women in tech in Silicon Valley"},
     {"id": "adweek", "outlet": "Adweek", "line": "Tech companies need to improve their voice assistants to make them inclusive for all users"},
-    {"url": "https://medium.com/rga-ventures/will-chatbots-be-successful-and-part-of-our-future-b4d8430c522c", "date": "October 2016", "outlet": "R/GA Ventures", "line": "Will chatbots be successful and part of our future?"}
+    {"url": "https://medium.com/rga-ventures/will-chatbots-be-successful-and-part-of-our-future-b4d8430c522c", "date": "October 2016", "outlet": "R/GA Ventures", "line": "Will chatbots be successful and part of our future?"},
+    {"url": "https://jtubert.medium.com/7-things-you-probably-didnt-know-about-ibeacons-ce15bc42b2dd", "date": "August 2014", "outlet": "Medium", "line": "7 things you probably didn't know about iBeacons"},
+    {"url": "https://jtubert.medium.com/5-tips-for-getting-the-most-out-of-your-baas-4e5bd2b0e37e", "date": "June 2014", "outlet": "R/GA", "line": "5 tips for getting the most out of your BaaS"},
+    {"url": "https://jtubert.medium.com/8-things-to-consider-when-selecting-a-baas-provider-f34d558d2702", "date": "July 2013", "outlet": "R/GA", "line": "8 things to consider when selecting a BaaS provider"},
+    {"url": "https://medium.com/@jtubert/automation-with-open-standards-25e476b9e9b9", "date": "August 2011", "outlet": "R/GA", "line": "Automation with open standards"},
+    {"url": "https://www.linkedin.com/posts/jtubert_ai-cto-leadership-activity-7408873024784842752-SjB2", "date": "December 2025", "outlet": "LinkedIn", "line": "The CTO's paradox: leading AI innovation with intention"},
+    {"url": "https://jtubert.medium.com/parse-rga-850222a48071", "date": "March 2013", "outlet": "R/GA", "line": "Parse @RGA"}
    ]
   },
   {
@@ -54,7 +64,12 @@
     {"id": "forty", "outlet": "Campaign US", "line": "40 Over 40 honorees, 2023"},
     {"id": "meataversity", "outlet": "Muse by Clios", "line": "Steak-umm enters the metaverse with the Meataversity"},
     {"url": "https://lbbonline.com/news/steak-umm-has-just-launched-its-own-university-in-the-metaverse-to-tackle-misinformation", "date": "November 2022", "outlet": "Little Black Book", "line": "Steak-umm launches its own university in the metaverse"},
-    {"id": "alexa", "outlet": "Campaign US", "line": "R/GA creates a Spartan Alexa skill for Assassin's Creed"}
+    {"id": "alexa", "outlet": "Campaign US", "line": "R/GA creates a Spartan Alexa skill for Assassin's Creed"},
+    {"url": "https://www.adlatina.com/publicidad/preestreno-gatorade-y-tombras-buenos-aires-vuelven-a-motivar-a-los-runners-de-el-cruce", "date": "December 2026", "outlet": "Adlatina", "line": "Gatorade and Tombras motivate the runners of El Cruce", "lang": "es"},
+    {"url": "https://www.cronista.com/negocios/una-agencia-top-de-new-york-elige-argentina-para-los-avisos-que-miran-los-latinos-de-eeuu/", "date": "July 2026", "outlet": "El Cronista", "line": "Why Tombras chose Argentina for its first office abroad", "lang": "es"},
+    {"url": "https://www.lanacion.com.ar/economia/negocios/publicidad-tombras-media-desembarca-en-la-argentina-y-apunta-a-expandir-su-operacion-en-la-region-nid04092025/", "date": "September 2025", "outlet": "La Nación", "line": "Tombras Media arrives in Argentina", "lang": "es"},
+    {"url": "https://www.adlatina.com/negocios/tombrasnina-combinar-la-riqueza-creativa-argentina-con-la-ambicion-estadounidense-nos-parece-la-mezcla-perfecta", "date": "August 2024", "outlet": "Adlatina", "line": "How TombrasNiña came about, including the question I asked on my first day", "lang": "es"},
+    {"url": "https://www.latinspots.com/noticia/tombrasnia-soar-en-grande/95567", "date": "February 2026", "outlet": "LatinSpots", "line": "TombrasNiña: dreaming big", "lang": "es"}
    ]
   }
  ]
