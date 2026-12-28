@@ -22,6 +22,18 @@
 	.press-total{margin:0}
 	.press-total b{display:block;margin:0 0 .3rem;font-size:4.4rem}
 }
+/* the outlets' logos, all at one scale so they keep the balance of the graphic
+   they came from; --w is each one's own width in pixels */
+.press-names{margin:0 0 3.4rem}
+.press-names h2{margin:0 0 .6rem;font-size:1rem;font-weight:600;color:var(--ink-3)}
+.press-names ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr}
+.press-names a{display:flex;align-items:center;justify-content:center;height:5rem;padding:0 .6rem;border-radius:10px}
+.press-names a:hover{background:rgba(13,13,15,.05)}
+.press-names img{width:calc(var(--w) * .56px);max-width:100%;height:auto}
+@media (min-width:48rem){
+	.press-names ul{grid-template-columns:repeat(5,1fr)}
+	.press-names a{height:7rem}
+}
 .press-group{margin:0 0 3rem}
 .press-group h2{font-size:1.45rem;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin:0}
 .press-note{margin:.25rem 0 1rem;color:var(--ink-3)}

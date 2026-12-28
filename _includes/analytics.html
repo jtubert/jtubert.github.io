@@ -31,7 +31,7 @@
       if (a.closest('.media-link') || a.closest('.media')) return 'pdf';
       if (a.closest('.picks')) return 'pick';
       if (a.closest('.posts')) return 'list';
-      if (a.closest('.press-list')) return 'press';
+      if (a.closest('.press-list, .press-names')) return 'press';
       if (a.closest('.wnav-drawer')) return 'menu';
       if (a.closest('.wnav-step') || a.closest('.pager-link')) return 'pager';
       if (a.closest('.brandmark')) return 'brand';
