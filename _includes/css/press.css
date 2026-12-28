@@ -22,6 +22,20 @@
 	.press-total{margin:0}
 	.press-total b{display:block;margin:0 0 .3rem;font-size:4.4rem}
 }
+/* the best-known names: each is a stop on a line, orange then ink */
+.press-names{margin:0 0 3.4rem}
+.press-names h2{margin:0 0 1.3rem;font-size:1rem;font-weight:600;color:var(--ink-3)}
+.press-names ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;row-gap:1.5rem}
+.press-names li{--c:var(--ink);position:relative;padding:1.05rem .8rem 0 0;border-top:3px solid var(--c)}
+.press-names li::before{content:"";position:absolute;left:0;top:-8px;width:13px;height:13px;border-radius:50%;background:var(--c)}
+.press-names li:nth-child(-n+2){--c:var(--accent)}
+.press-names a{display:block;font-size:1.12rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:var(--ink);text-decoration:none}
+.press-names a:hover{color:var(--link);text-decoration:underline;text-underline-offset:.2em}
+@media (min-width:48rem){
+	.press-names ul{grid-template-columns:repeat(4,1fr);row-gap:2rem}
+	.press-names li:nth-child(-n+4){--c:var(--accent)}
+	.press-names a{font-size:1.4rem}
+}
 .press-group{margin:0 0 3rem}
 .press-group h2{font-size:1.45rem;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin:0}
 .press-note{margin:.25rem 0 1rem;color:var(--ink-3)}

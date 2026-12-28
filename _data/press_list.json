@@ -14,6 +14,7 @@
      "iso": "2026-10"
     },
     {
+     "featured": 3,
      "id": "telemundo",
      "outlet": "Telemundo 47",
      "line": "Where AI can be trusted, and why it needs control",
@@ -22,6 +23,7 @@
      "iso": "2026-09"
     },
     {
+     "featured": 4,
      "id": "lanacion",
      "outlet": "La Nación",
      "line": "What AI changes in advertising production, and what it does not",
@@ -54,8 +56,10 @@
      "iso": "2026-02"
     },
     {
+     "featured": 6,
      "id": "ny1",
      "outlet": "NY1 and Spectrum Noticias",
+     "short": "NY1",
      "line": "Quili.AI, and the water cost of AI data centers",
      "lang": "es",
      "date": "Jan 2026",
@@ -106,6 +110,7 @@
      "iso": "2024-11"
     },
     {
+     "featured": 5,
      "url": "https://business.google.com/us/think/ai-excellence/tombras-ai-powered-ad-campaign/",
      "date": "Oct 2024",
      "outlet": "Think with Google",
@@ -113,6 +118,7 @@
      "iso": "2024-10"
     },
     {
+     "featured": 7,
      "id": "emotional",
      "outlet": "Communication Arts",
      "line": "The Emotional AI: how agencies use AI as a creative tool",
@@ -134,6 +140,7 @@
      "iso": "2020-07"
     },
     {
+     "featured": 8,
      "id": "afrotech",
      "outlet": "AfroTech",
      "line": "How diversity in tech can help eliminate bias in AI",
@@ -141,6 +148,7 @@
      "iso": "2019-11"
     },
     {
+     "featured": 1,
      "url": "https://www.forbes.com/sites/shelleyzalis/2019/04/10/what-do-you-wish-for-your-child-in-the-workplace/",
      "date": "Apr 2019",
      "outlet": "Forbes",
@@ -190,6 +198,7 @@
      "iso": "2019-03"
     },
     {
+     "featured": 2,
      "id": "adweek",
      "outlet": "Adweek",
      "line": "Tech companies need to improve their voice assistants to make them inclusive for all users",

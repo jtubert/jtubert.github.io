@@ -32,7 +32,10 @@ Everything is driven from one Google Sheet, and every entry appears twice:
    post dates, sorts, and writes `_data/press_list.json`. **A new sheet row filed
    as INTERVIEW, QUOTE or PODCAST joins the first group by itself**, with the
    sheet's title until it gets a line in `press.json`. The counts at the top are
-   computed from that list. Left out on purpose:
+   computed from that list. The names under them are the items with `featured`
+   set, in that order: outlets that interviewed, quoted or published him, so not
+   Ad Age, AP or Fast Company, which cover the work. They are set in type, not
+   the outlets' logos. Left out on purpose:
    staff announcements that only list his name, reprints of one press release,
    and LBB's "Soul of Production", which interviews Chad Hopenwasser. On phones the
    header has no room for the link; the footer, `/about/` and `/bio/` carry it.
