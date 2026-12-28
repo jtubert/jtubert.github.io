@@ -10,3 +10,12 @@
     </nav>
   </div>
 </footer>
+{%- comment -%} the header and footer carry the same logo, so the sticky header leaves when this one arrives {%- endcomment -%}
+<script>
+(function () {
+  if (!window.IntersectionObserver) return;
+  new IntersectionObserver(function (seen) {
+    document.documentElement.classList.toggle('at-foot', seen[seen.length - 1].isIntersecting);
+  }).observe(document.querySelector('.site-foot .logo'));
+})();
+</script>
