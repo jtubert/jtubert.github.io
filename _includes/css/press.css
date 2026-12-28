@@ -1,0 +1,22 @@
+/* /press/: one line per item. A phone stacks outlet, line and date; from 48rem
+   they are three columns. The whole row is the link. */
+.wrap-press{max-width:62rem}
+.press-intro{font-size:1.14rem;line-height:1.6;margin:0 0 2.4rem;max-width:40rem;text-wrap:pretty}
+.press-group{margin:0 0 3rem}
+.press-group h2{font-size:1.45rem;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin:0}
+.press-note{margin:.25rem 0 1rem;color:var(--ink-3)}
+.press-list{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--hair)}
+.press-row{
+	display:grid;gap:.15rem;padding:.95rem 0;
+	border-top:1px solid var(--hair);color:var(--ink);text-decoration:none;line-height:1.4;
+}
+.press-outlet{font-weight:800}
+.press-line{color:var(--ink-2);text-wrap:pretty}
+.press-row:hover .press-line{color:var(--link);text-decoration:underline;text-underline-offset:.2em}
+.press-when{font-size:.88rem;font-weight:600;color:var(--ink-3)}
+.press-out{width:.7em;height:.7em;margin-left:.35em;color:var(--link)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (min-width:48rem){
+	.press-row{grid-template-columns:13rem minmax(0,1fr) 9.5rem;gap:1.5rem;align-items:baseline}
+	.press-when{text-align:right}
+}

@@ -26,6 +26,14 @@ Everything is driven from one Google Sheet, and every entry appears twice:
    `/about/` does not carry (R/GA Buenos Aires, PayWithaTweet, Nike+, the Clio
    AI Specialty Award for PODS). A WebPage `about` the Person, not a second
    ProfilePage. `llms.txt` repeats the text.
+5. **`/press/`** lists interviews and quotes, articles he wrote, and coverage of
+   the work, from `_data/press.json`. An item is either a post (`id`) or an
+   outside link with no post (`url`, with its own `date`). The generator fills in
+   post dates, sorts, and writes `_data/press_list.json`. **A new sheet row filed
+   as INTERVIEW, QUOTE or PODCAST joins the first group by itself**, with the
+   sheet's title until it gets a line in `press.json`. Three Medium pieces from
+   2013 and 2014 (iBeacons, two on BaaS) were left out as dated. On phones the
+   header has no room for the link; the footer, `/about/` and `/bio/` carry it.
 
 ## Content pipeline
 
@@ -53,6 +61,7 @@ survive a download lives in the repo instead:
 | `_data/embeds.yml` | Entries whose entry-page hero is a broadcaster's player iframe instead of the sheet's asset. `id: <iframe src> | <iframe title>`. The story keeps the sheet's asset, since AMP cannot frame the player. Jekyll parses it as YAML, so no `: ` in a title. Currently only `telemundo`. |
 | `_data/person.yml` | **The facts about him, stated once.** Every Person node in the structured data, `/about/` and `llms.txt` read it. Change a fact here and nowhere else. |
 | `_data/bio.yml` | The `/bio/` text, his own words. Edit the wording here, not in the page. |
+| `_data/press.json` | The `/press/` list: groups, outlets, one-line descriptions and outside links. |
 | `_data/about.yml` | The `/about/` questions. `lead` is both the visible answer and the FAQPage text, so they cannot drift. |
 | `_data/schema_types.yml` | Entries more specific than CreativeWork, keyed by id. Currently only `book` (Book, with its two co-authors). |
 | `_data/titles.json` | Hand-written short `<title>` forms for posts too long even without the name suffix. Each records the sheet title it was written for, and is ignored with a warning once that changes. |
@@ -60,7 +69,7 @@ survive a download lives in the repo instead:
 
 Generated, do not edit by hand: `work/*.md`, `_data/featured.json`,
 `_data/years.yml`, `_data/lastmod.json`, `_data/work_list.json`,
-`_data/wide_videos.json`,
+`_data/wide_videos.json`, `_data/press_list.json`,
 `_data/thumbs.json`, `assets/thumbs/*`.
 
 ## Commands
@@ -300,7 +309,7 @@ the video instead.
   `_includes/analytics.html` relies on GA detecting anything by itself. It
   emits `outbound_click` (any other host, with `link_kind` saying whether it
   was the CTA, the logo, a body link and so on), `pdf_open`, `menu_open`,
-  `menu_nav`, `pick_click`, `list_click`, `pager_nav` and `audio_play`. Some
+  `menu_nav`, `pick_click`, `list_click`, `press_click`, `pager_nav` and `audio_play`. Some
   cannot be caught by a link listener and report from their own handlers:
   `pager_nav` with `method` `key` or `swipe` from the script in
   `_layouts/entry.html`, and `list_filter` and `list_expand` from

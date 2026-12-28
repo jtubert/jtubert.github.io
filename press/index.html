@@ -1,0 +1,103 @@
+---
+layout: null
+permalink: /press/
+---
+{%- assign p = site.data.person -%}
+{%- assign updated = site.data.lastmod.press -%}
+{%- capture desc -%}Interviews with {{ p.display_name }}, {{ p.job_title }} at {{ p.employer.name }}, articles he wrote, and press coverage of his work.{%- endcapture -%}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{% include analytics.html %}
+<title>Press and articles — {{ p.display_name }}</title>
+<meta name="description" content="{{ desc | escape }}">
+<link rel="canonical" href="{{ site.url }}/press/">
+{% include favicons-site.html %}
+{% include logo-draw.html %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>{% include css/site.css %}{% include css/entry.css %}{% include css/press.css %}</style>
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ site.url }}/press/">
+<meta property="og:title" content="Press and articles: {{ p.display_name }}">
+<meta property="og:description" content="{{ desc | escape }}">
+<meta property="og:image" content="{{ site.url }}{{ p.image }}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:creator" content="@{{ site.twitter_username }}">
+
+{%- comment -%}
+  One ItemList per group, saying only what the page shows: the line, the outlet
+  is in the visible text, and where it goes.
+{%- endcomment -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {% include jsonld/website.html %},
+    {% include jsonld/person.html %},
+    {
+      "@type": "CollectionPage",
+      "@id": "{{ site.url }}/press/#page",
+      "url": "{{ site.url }}/press/",
+      "name": "Press and articles: {{ p.display_name }}",
+      "description": {{ desc | jsonify }},
+      "isPartOf": { "@id": "{{ site.url }}/#website" },
+      "about": { "@id": {{ p.id | jsonify }} },
+      {% if updated %}"dateModified": "{{ updated }}",
+      {% endif %}"inLanguage": "en",
+      "mainEntity": [
+        {%- for g in site.data.press_list.groups %}
+        {
+          "@type": "ItemList",
+          "name": {{ g.title | jsonify }},
+          "itemListElement": [
+            {%- for it in g.items %}
+            {%- capture href %}{% if it.id %}{{ site.url }}/work/{{ it.id }}/{% else %}{{ it.url }}{% endif %}{% endcapture %}
+            {%- capture name %}{{ it.outlet }}: {{ it.line }}{% endcapture %}
+            { "@type": "ListItem", "position": {{ forloop.index }}, "name": {{ name | jsonify }}, "url": {{ href | jsonify }} }{% unless forloop.last %},{% endunless %}
+            {%- endfor %}
+          ]
+        }{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+{% include masthead.html here="press" %}
+<div class="wrap wrap-press">
+
+  <nav class="about-nav" aria-label="Site">
+    <a href="/about/">About</a> &middot; <a href="/bio/">Bio</a> &middot; <a href="/work/">All {{ site.data.nav.total }} posts</a>
+  </nav>
+
+  <main>
+    <h1>Press and articles</h1>
+    <p class="press-intro">Interviews I have given, articles I have written, and stories about the work. Writing about me or booking a talk? There is a <a href="/bio/">short bio</a> you can use.</p>
+
+    {%- for g in site.data.press_list.groups %}
+    <section class="press-group" id="{{ g.id }}">
+      <h2>{{ g.title }}</h2>
+      <p class="press-note">{{ g.note }}</p>
+      <ul class="press-list">
+        {%- for it in g.items %}
+        <li><a class="press-row" {% if it.id %}href="/work/{{ it.id }}/"{% else %}href="{{ it.url | escape }}" target="_blank" rel="noopener noreferrer"{% endif %}>
+          <span class="press-outlet">{{ it.outlet | escape }}</span>
+          <span class="press-line">{{ it.line | escape }}{% unless it.id %}<svg class="press-out" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg><span class="sr-only"> (opens the original in a new tab)</span>{% endunless %}</span>
+          <span class="press-when"><time datetime="{{ it.iso }}">{{ it.date }}</time>{% if it.lang == "es" %} &middot; Spanish{% endif %}</span>
+        </a></li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endfor %}
+  </main>
+</div>
+{% include site-footer.html %}
+</body>
+</html>

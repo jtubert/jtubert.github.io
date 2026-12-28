@@ -31,6 +31,7 @@
       if (a.closest('.media-link') || a.closest('.media')) return 'pdf';
       if (a.closest('.picks')) return 'pick';
       if (a.closest('.posts')) return 'list';
+      if (a.closest('.press-list')) return 'press';
       if (a.closest('.wnav-drawer')) return 'menu';
       if (a.closest('.wnav-step') || a.closest('.pager-link')) return 'pager';
       if (a.closest('.brandmark')) return 'brand';
@@ -45,7 +46,7 @@
     // "JunCreativity, Media..." and "BOOKYou Work for Your User".
     function labelOf(a, kind) {
       var t = '';
-      var strip = { menu: '.wnav-mo', pick: '.pk', list: '.mo, .tg' }[kind];
+      var strip = { menu: '.wnav-mo', pick: '.pk', list: '.mo, .tg', press: '.press-outlet, .press-when, .sr-only' }[kind];
       if (strip) {
         var copy = a.cloneNode(true);
         copy.querySelectorAll(strip).forEach(function (lead) { lead.remove(); });
@@ -94,6 +95,7 @@
       if (kind === 'menu')  jtEvent('menu_nav',  { to_path: url.pathname, link_text: label });
       if (kind === 'pick')  jtEvent('pick_click',{ to_path: url.pathname, link_text: label });
       if (kind === 'list')  jtEvent('list_click',{ to_path: url.pathname, link_text: label });
+      if (kind === 'press') jtEvent('press_click', { to_path: url.pathname, link_text: label });
       if (kind === 'pager') jtEvent('pager_nav', { to_path: url.pathname, method: 'button' });
     }, true);
 

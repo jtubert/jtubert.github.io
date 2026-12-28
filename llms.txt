@@ -31,6 +31,7 @@ In his own words, from {{ site.url }}/bio/:
 
 - [About {{ p.display_name }}]({{ site.url }}/about/): who he is, answered question by question, with a source for each answer.
 - [Bio of {{ p.display_name }}]({{ site.url }}/bio/): his own third-person biography.
+- [Press]({{ site.url }}/press/): interviews and quotes, articles he wrote, and coverage of the work, each with outlet and date.
 - [All posts]({{ site.url }}/work/): every entry, newest first.
 - [Sitemap]({{ site.url }}/sitemap.xml)
 
