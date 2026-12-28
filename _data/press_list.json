@@ -14,7 +14,10 @@
      "iso": "2026-10"
     },
     {
-     "featured": 3,
+     "featured": 8,
+     "logo": "telemundo",
+     "w": 132,
+     "h": 113,
      "id": "telemundo",
      "outlet": "Telemundo 47",
      "line": "Where AI can be trusted, and why it needs control",
@@ -23,7 +26,10 @@
      "iso": "2026-09"
     },
     {
-     "featured": 4,
+     "featured": 7,
+     "logo": "lanacion",
+     "w": 252,
+     "h": 30,
      "id": "lanacion",
      "outlet": "La Nación",
      "line": "What AI changes in advertising production, and what it does not",
@@ -56,7 +62,10 @@
      "iso": "2026-02"
     },
     {
-     "featured": 6,
+     "featured": 9,
+     "logo": "ny1",
+     "w": 88,
+     "h": 106,
      "id": "ny1",
      "outlet": "NY1 and Spectrum Noticias",
      "short": "NY1",
@@ -110,7 +119,10 @@
      "iso": "2024-11"
     },
     {
-     "featured": 5,
+     "featured": 10,
+     "logo": "thinkwithgoogle",
+     "w": 121,
+     "h": 114,
      "url": "https://business.google.com/us/think/ai-excellence/tombras-ai-powered-ad-campaign/",
      "date": "Oct 2024",
      "outlet": "Think with Google",
@@ -118,7 +130,6 @@
      "iso": "2024-10"
     },
     {
-     "featured": 7,
      "id": "emotional",
      "outlet": "Communication Arts",
      "line": "The Emotional AI: how agencies use AI as a creative tool",
@@ -140,7 +151,6 @@
      "iso": "2020-07"
     },
     {
-     "featured": 8,
      "id": "afrotech",
      "outlet": "AfroTech",
      "line": "How diversity in tech can help eliminate bias in AI",
@@ -149,6 +159,9 @@
     },
     {
      "featured": 1,
+     "logo": "forbes",
+     "w": 222,
+     "h": 60,
      "url": "https://www.forbes.com/sites/shelleyzalis/2019/04/10/what-do-you-wish-for-your-child-in-the-workplace/",
      "date": "Apr 2019",
      "outlet": "Forbes",
@@ -198,7 +211,10 @@
      "iso": "2019-03"
     },
     {
-     "featured": 2,
+     "featured": 5,
+     "logo": "adweek",
+     "w": 217,
+     "h": 64,
      "id": "adweek",
      "outlet": "Adweek",
      "line": "Tech companies need to improve their voice assistants to make them inclusive for all users",
@@ -279,6 +295,10 @@
      "iso": "2026-02"
     },
     {
+     "featured": 2,
+     "logo": "ap",
+     "w": 116,
+     "h": 94,
      "url": "https://www.ksat.com/business/2026/01/31/a-chatbot-entirely-powered-by-humans-not-artificial-intelligence-this-chilean-community-shows-why/",
      "date": "Jan 2026",
      "outlet": "Associated Press",
@@ -286,6 +306,10 @@
      "iso": "2026-01"
     },
     {
+     "featured": 3,
+     "logo": "fastcompany",
+     "w": 257,
+     "h": 41,
      "url": "https://www.fastcompany.com/91483599/how-a-unique-chatbot-is-helping-a-small-chile-community-push-back-on-ai-quilicura-climate-drought",
      "date": "Jan 2026",
      "outlet": "Fast Company",
@@ -309,6 +333,10 @@
      "iso": "2025-09"
     },
     {
+     "featured": 4,
+     "logo": "adage",
+     "w": 207,
+     "h": 66,
      "id": "adage",
      "outlet": "Ad Age",
      "line": "Tombras named Agency of the Year",
@@ -366,6 +394,10 @@
      "iso": "2023-11"
     },
     {
+     "featured": 6,
+     "logo": "campaign",
+     "w": 237,
+     "h": 52,
      "id": "forty",
      "outlet": "Campaign US",
      "line": "40 Over 40 honorees, 2023",

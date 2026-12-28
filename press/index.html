@@ -108,7 +108,7 @@ permalink: /press/
       </ul>
     </div>
 
-    {%- comment -%} the best-known names, as stops on the logo's lines; type, not the outlets' own logos {%- endcomment -%}
+    {%- comment -%} the best-known outlets, cut from the graphic Juan supplied and otherwise untouched {%- endcomment -%}
     {%- assign names = "" | split: "" -%}
     {%- for g in site.data.press_list.groups -%}
       {%- assign some = g.items | where_exp: "i", "i.featured" -%}
@@ -116,10 +116,10 @@ permalink: /press/
     {%- endfor -%}
     {%- assign names = names | sort: "featured" %}
     <section class="press-names" aria-labelledby="names">
-      <h2 id="names">Interviewed, quoted or published in</h2>
+      <h2 id="names">Featured in</h2>
       <ul>
         {%- for it in names %}
-        <li><a {% if it.id %}href="/work/{{ it.id }}/"{% else %}href="{{ it.url | escape }}" target="_blank" rel="noopener noreferrer"{% endif %}>{{ it.short | default: it.outlet | escape }}{% unless it.id %}<span class="sr-only"> (opens the original in a new tab)</span>{% endunless %}</a></li>
+        <li><a {% if it.id %}href="/work/{{ it.id }}/"{% else %}href="{{ it.url | escape }}" target="_blank" rel="noopener noreferrer"{% endif %}><img src="/assets/press/{{ it.logo }}.png" alt="{{ it.short | default: it.outlet | escape }}" width="{{ it.w }}" height="{{ it.h }}" style="--w:{{ it.w }}">{% unless it.id %}<span class="sr-only"> (opens the original in a new tab)</span>{% endunless %}</a></li>
         {%- endfor %}
       </ul>
     </section>
