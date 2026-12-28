@@ -1,7 +1,8 @@
 {%- comment -%}
   The header every ordinary page shares. The logo links home, as the name did.
 
-  include.here  the page we are on: "work", "entry", "about" or "bio"
+  include.here  the page we are on: "work", "entry", "about", "bio" or
+                "press"
   include.menu  true on entry pages, which carry the "All posts" drawer. The
                 opener sits here so that a phone has it in the header; from
                 48rem it is a tab fixed to the right edge (see entry.css).
@@ -11,6 +12,7 @@
     <a class="logo" href="/" aria-label="Juan Tubert, home">{% include logo/mark.svg %}{% include logo/name.svg %}</a>
     <nav class="masthead-nav" aria-label="Site">
       <a class="{% if include.menu %}wide{% endif %}{% if include.here == "work" %}wide{% endif %}" href="{% if include.here == "work" %}#posts{% else %}/work/{% endif %}">Posts</a>
+      <a class="wide" href="/press/"{% if include.here == "press" %} aria-current="page"{% endif %}>Press</a>
       <a class="{% unless include.here == "work" %}wide{% endunless %}" href="/about/"{% if include.here == "about" %} aria-current="page"{% endif %}>About</a>
       <a class="brandmark wide" href="https://www.tombras.com/" target="_blank" rel="noopener">Tombras</a>
       {%- if include.menu %}

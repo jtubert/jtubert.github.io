@@ -1,0 +1,390 @@
+{
+ "groups": [
+  {
+   "id": "voice",
+   "title": "Interviews and quotes",
+   "note": "Where I was interviewed or quoted.",
+   "items": [
+    {
+     "url": "https://interact.org.ar/news-inteligencia-artificial-el-diferencial-est-en-el-contexto-y-el-criterio-humano",
+     "date": "Oct 2026",
+     "outlet": "Interact Argentina",
+     "line": "The edge in AI is context and human judgment, on my Lab IA talk",
+     "lang": "es",
+     "iso": "2026-10"
+    },
+    {
+     "id": "telemundo",
+     "outlet": "Telemundo 47",
+     "line": "Where AI can be trusted, and why it needs control",
+     "lang": "es",
+     "date": "Sep 2026",
+     "iso": "2026-09"
+    },
+    {
+     "id": "lanacion",
+     "outlet": "La Nación",
+     "line": "What AI changes in advertising production, and what it does not",
+     "lang": "es",
+     "date": "Sep 2026",
+     "iso": "2026-09"
+    },
+    {
+     "url": "https://www.latinspots.com/latin_tv/tombras-nina-balance-cannes-2026/3320",
+     "date": "Jul 2026",
+     "outlet": "LatinSpots TV",
+     "line": "How Fragmental Medal, our Cannes Lions work for Gatorade, was made",
+     "lang": "es",
+     "iso": "2026-07"
+    },
+    {
+     "id": "latinspot",
+     "outlet": "LatinSpots",
+     "line": "How Tombras has evolved across creativity, media, technology and AI",
+     "lang": "es",
+     "date": "Jun 2026",
+     "iso": "2026-06"
+    },
+    {
+     "url": "https://www.latinspots.com/noticia/gonzalo-vecino-y-juan-tubert-cmo-usar-la-ia-para-construir-una-agencia-ms-eficiente/95438",
+     "date": "Feb 2026",
+     "outlet": "LatinSpots",
+     "line": "How to use AI to build a more efficient agency, with Gonzalo Vecino",
+     "lang": "es",
+     "iso": "2026-02"
+    },
+    {
+     "id": "ny1",
+     "outlet": "NY1 and Spectrum Noticias",
+     "line": "Quili.AI, and the water cost of AI data centers",
+     "lang": "es",
+     "date": "Jan 2026",
+     "iso": "2026-01"
+    },
+    {
+     "id": "angie",
+     "outlet": "Angie Hernández",
+     "line": "A conversation about AI for people outside advertising",
+     "date": "Dec 2025",
+     "iso": "2025-12"
+    },
+    {
+     "id": "posttalk",
+     "outlet": "El Ojo de Iberoamérica",
+     "line": "An interview straight after our talk on AI and agencies",
+     "date": "Dec 2025",
+     "iso": "2025-12"
+    },
+    {
+     "url": "https://www.uschamber.com/co/good-company/launch-pad/ultramodern-for-niche-businesses",
+     "date": "Dec 2025",
+     "outlet": "US Chamber of Commerce",
+     "line": "Three businesses using ultramodern tech in niche ways",
+     "iso": "2025-12"
+    },
+    {
+     "url": "https://www.uschamber.com/co/good-company/launch-pad/ai-dooh-advertising-optimization",
+     "date": "Sep 2025",
+     "outlet": "US Chamber of Commerce",
+     "line": "How brands are using AI in digital out-of-home advertising",
+     "iso": "2025-09"
+    },
+    {
+     "id": "interview",
+     "outlet": "LatinSpots",
+     "line": "How creativity and technology work together at TombrasNiña",
+     "lang": "es",
+     "date": "Jan 2025",
+     "iso": "2025-01"
+    },
+    {
+     "id": "human",
+     "outlet": "Adlatina",
+     "line": "Why human creativity is irreplaceable, even with AI",
+     "lang": "es",
+     "date": "Nov 2024",
+     "iso": "2024-11"
+    },
+    {
+     "url": "https://business.google.com/us/think/ai-excellence/tombras-ai-powered-ad-campaign/",
+     "date": "Oct 2024",
+     "outlet": "Think with Google",
+     "line": "Creating the impossible ad with AI: the PODS campaign",
+     "iso": "2024-10"
+    },
+    {
+     "id": "emotional",
+     "outlet": "Communication Arts",
+     "line": "The Emotional AI: how agencies use AI as a creative tool",
+     "date": "May 2021",
+     "iso": "2021-05"
+    },
+    {
+     "id": "podcast",
+     "outlet": "R/GA FutureVision podcast",
+     "line": "GPT-3, and technology for a human-first approach",
+     "date": "Oct 2020",
+     "iso": "2020-10"
+    },
+    {
+     "url": "https://jtubert.medium.com/the-data-that-most-people-use-to-train-their-artificial-intelligence-models-comes-with-a-built-in-4190cae82f55",
+     "date": "Jul 2020",
+     "outlet": "HackTown",
+     "line": "Why the data most people use to train AI comes with a built-in bias",
+     "iso": "2020-07"
+    },
+    {
+     "id": "afrotech",
+     "outlet": "AfroTech",
+     "line": "How diversity in tech can help eliminate bias in AI",
+     "date": "Nov 2019",
+     "iso": "2019-11"
+    },
+    {
+     "url": "https://www.forbes.com/sites/shelleyzalis/2019/04/10/what-do-you-wish-for-your-child-in-the-workplace/",
+     "date": "Apr 2019",
+     "outlet": "Forbes",
+     "line": "What do you wish for your child in the workplace?",
+     "iso": "2019-04"
+    }
+   ]
+  },
+  {
+   "id": "written",
+   "title": "Written by me",
+   "note": "A book, and articles under my name.",
+   "items": [
+    {
+     "id": "book",
+     "outlet": "Book",
+     "line": "You Work for Your User: How to Design User-Centric Products in the Age of AI, with Brian Hanley and Rick Barber",
+     "date": "Feb 2026",
+     "iso": "2026-02"
+    },
+    {
+     "url": "https://www.linkedin.com/posts/jtubert_ai-cto-leadership-activity-7408873024784842752-SjB2",
+     "date": "Dec 2025",
+     "outlet": "LinkedIn",
+     "line": "The CTO's paradox: leading AI innovation with intention",
+     "iso": "2025-12"
+    },
+    {
+     "id": "cio",
+     "date": "Jun 2021",
+     "outlet": "CIO Applications",
+     "line": "The future of chatbots",
+     "iso": "2021-06"
+    },
+    {
+     "url": "https://jtubert.medium.com/how-to-train-predict-and-host-your-gtp-2-model-for-free-23bb257702ee",
+     "date": "Jul 2019",
+     "outlet": "Medium",
+     "line": "How to train, predict and host your GPT-2 model for free",
+     "iso": "2019-07"
+    },
+    {
+     "url": "https://uxdesign.cc/how-to-hire-more-women-in-tech-in-silicon-valley-8347e1c6c5f4",
+     "date": "Mar 2019",
+     "outlet": "UX Collective",
+     "line": "How to hire more women in tech in Silicon Valley",
+     "iso": "2019-03"
+    },
+    {
+     "id": "adweek",
+     "outlet": "Adweek",
+     "line": "Tech companies need to improve their voice assistants to make them inclusive for all users",
+     "date": "Nov 2017",
+     "iso": "2017-11"
+    },
+    {
+     "url": "https://medium.com/rga-ventures/will-chatbots-be-successful-and-part-of-our-future-b4d8430c522c",
+     "date": "Oct 2016",
+     "outlet": "R/GA Ventures",
+     "line": "Will chatbots be successful and part of our future?",
+     "iso": "2016-10"
+    },
+    {
+     "url": "https://jtubert.medium.com/7-things-you-probably-didnt-know-about-ibeacons-ce15bc42b2dd",
+     "date": "Aug 2014",
+     "outlet": "Medium",
+     "line": "7 things you probably didn't know about iBeacons",
+     "iso": "2014-08"
+    },
+    {
+     "url": "https://jtubert.medium.com/5-tips-for-getting-the-most-out-of-your-baas-4e5bd2b0e37e",
+     "date": "Jun 2014",
+     "outlet": "R/GA",
+     "line": "5 tips for getting the most out of your BaaS",
+     "iso": "2014-06"
+    },
+    {
+     "url": "https://jtubert.medium.com/8-things-to-consider-when-selecting-a-baas-provider-f34d558d2702",
+     "date": "Jul 2013",
+     "outlet": "R/GA",
+     "line": "8 things to consider when selecting a BaaS provider",
+     "iso": "2013-07"
+    },
+    {
+     "url": "https://jtubert.medium.com/parse-rga-850222a48071",
+     "date": "Mar 2013",
+     "outlet": "R/GA",
+     "line": "Parse @RGA",
+     "iso": "2013-03"
+    },
+    {
+     "url": "https://medium.com/@jtubert/automation-with-open-standards-25e476b9e9b9",
+     "date": "Aug 2011",
+     "outlet": "R/GA",
+     "line": "Automation with open standards",
+     "iso": "2011-08"
+    }
+   ]
+  },
+  {
+   "id": "coverage",
+   "title": "Coverage of the work",
+   "note": "Stories about campaigns, projects and agency news I was part of.",
+   "items": [
+    {
+     "url": "https://www.adlatina.com/publicidad/preestreno-gatorade-y-tombras-buenos-aires-vuelven-a-motivar-a-los-runners-de-el-cruce",
+     "date": "Dec 2026",
+     "outlet": "Adlatina",
+     "line": "Gatorade and Tombras motivate the runners of El Cruce",
+     "lang": "es",
+     "iso": "2026-12"
+    },
+    {
+     "url": "https://www.cronista.com/negocios/una-agencia-top-de-new-york-elige-argentina-para-los-avisos-que-miran-los-latinos-de-eeuu/",
+     "date": "Jul 2026",
+     "outlet": "El Cronista",
+     "line": "Why Tombras chose Argentina for its first office abroad",
+     "lang": "es",
+     "iso": "2026-07"
+    },
+    {
+     "url": "https://www.latinspots.com/noticia/tombrasnia-soar-en-grande/95567",
+     "date": "Feb 2026",
+     "outlet": "LatinSpots",
+     "line": "TombrasNiña: dreaming big",
+     "lang": "es",
+     "iso": "2026-02"
+    },
+    {
+     "url": "https://www.ksat.com/business/2026/01/31/a-chatbot-entirely-powered-by-humans-not-artificial-intelligence-this-chilean-community-shows-why/",
+     "date": "Jan 2026",
+     "outlet": "Associated Press",
+     "line": "Quili.AI, a chatbot powered entirely by humans",
+     "iso": "2026-01"
+    },
+    {
+     "url": "https://www.fastcompany.com/91483599/how-a-unique-chatbot-is-helping-a-small-chile-community-push-back-on-ai-quilicura-climate-drought",
+     "date": "Jan 2026",
+     "outlet": "Fast Company",
+     "line": "How Quili.AI helps a small Chilean community push back on AI",
+     "iso": "2026-01"
+    },
+    {
+     "url": "https://www.cronista.com/negocios/la-agencia-estadounidense-tombras-abre-su-servicio-de-medios-y-quiere-competir-con-las-grandes/",
+     "date": "Sep 2025",
+     "outlet": "El Cronista",
+     "line": "Tombras opens its media service in Buenos Aires",
+     "lang": "es",
+     "iso": "2025-09"
+    },
+    {
+     "url": "https://www.lanacion.com.ar/economia/negocios/publicidad-tombras-media-desembarca-en-la-argentina-y-apunta-a-expandir-su-operacion-en-la-region-nid04092025/",
+     "date": "Sep 2025",
+     "outlet": "La Nación",
+     "line": "Tombras Media arrives in Argentina",
+     "lang": "es",
+     "iso": "2025-09"
+    },
+    {
+     "id": "adage",
+     "outlet": "Ad Age",
+     "line": "Tombras named Agency of the Year",
+     "date": "Apr 2025",
+     "iso": "2025-04"
+    },
+    {
+     "id": "freezerflag",
+     "outlet": "Ad Age",
+     "line": "The Steak-umm Freezer Flag",
+     "date": "Apr 2025",
+     "iso": "2025-04"
+    },
+    {
+     "id": "argentina",
+     "outlet": "Ad Age",
+     "line": "Tombras acquires the Argentine agency Niña",
+     "date": "Aug 2024",
+     "iso": "2024-08"
+    },
+    {
+     "url": "https://lbbonline.com/news/tombras-begins-global-expansion-through-acquisition-of-nina",
+     "date": "Aug 2024",
+     "outlet": "Little Black Book",
+     "line": "Tombras begins its global expansion with Niña",
+     "iso": "2024-08"
+    },
+    {
+     "url": "https://www.adlatina.com/negocios/tombrasnina-combinar-la-riqueza-creativa-argentina-con-la-ambicion-estadounidense-nos-parece-la-mezcla-perfecta",
+     "date": "Aug 2024",
+     "outlet": "Adlatina",
+     "line": "How TombrasNiña came about, including the question I asked on my first day",
+     "lang": "es",
+     "iso": "2024-08"
+    },
+    {
+     "id": "googlepods",
+     "outlet": "Ad Age",
+     "line": "How Tombras used AI to create 6,000 location-based ads for PODS",
+     "date": "Jun 2024",
+     "iso": "2024-06"
+    },
+    {
+     "id": "independent",
+     "outlet": "Ad Age",
+     "line": "Tombras named Independent Agency of the Year",
+     "date": "Mar 2024",
+     "iso": "2024-03"
+    },
+    {
+     "id": "deepfake",
+     "outlet": "Ad Age",
+     "line": "Steak-umm warns of the dangers of deepfakes with DeepSteaks",
+     "date": "Nov 2023",
+     "iso": "2023-11"
+    },
+    {
+     "id": "forty",
+     "outlet": "Campaign US",
+     "line": "40 Over 40 honorees, 2023",
+     "date": "Jul 2023",
+     "iso": "2023-07"
+    },
+    {
+     "id": "meataversity",
+     "outlet": "Muse by Clios",
+     "line": "Steak-umm enters the metaverse with the Meataversity",
+     "date": "Nov 2022",
+     "iso": "2022-11"
+    },
+    {
+     "url": "https://lbbonline.com/news/steak-umm-has-just-launched-its-own-university-in-the-metaverse-to-tackle-misinformation",
+     "date": "Nov 2022",
+     "outlet": "Little Black Book",
+     "line": "Steak-umm launches its own university in the metaverse",
+     "iso": "2022-11"
+    },
+    {
+     "id": "alexa",
+     "outlet": "Campaign US",
+     "line": "R/GA creates a Spartan Alexa skill for Assassin's Creed",
+     "date": "Aug 2019",
+     "iso": "2019-08"
+    }
+   ]
+  }
+ ]
+}

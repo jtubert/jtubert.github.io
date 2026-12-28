@@ -64,7 +64,7 @@ def pages():
         nav = json.load(f)
     # keep in step with the fixed <url> entries at the top of sitemap.xml: /bio/
     # shipped without being added here and went unsubmitted until it was
-    urls = [f"{SITE}/", f"{SITE}/about/", f"{SITE}/bio/", f"{SITE}/work/"]
+    urls = [f"{SITE}/", f"{SITE}/about/", f"{SITE}/bio/", f"{SITE}/press/", f"{SITE}/work/"]
     for g in nav["years"]:
         urls += [f"{SITE}/work/{it['id']}/" for it in g["items"]]
     return list(dict.fromkeys(urls))

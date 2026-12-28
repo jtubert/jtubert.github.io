@@ -126,6 +126,7 @@ def write_lastmod(entries):
         'work':  git_date(CSV, j('work', 'index.html'), j('_data', 'selected.yml'), j('_data', 'lanes.yml')),
         'about': git_date(j('about', 'index.html'), j('_data', 'about.yml'), j('_data', 'person.yml')),
         'bio': git_date(j('bio', 'index.html'), j('_data', 'bio.yml'), j('_data', 'person.yml')),
+        'press': git_date(j('press', 'index.html'), j('_data', 'press.json')),
         'entries': entries,
     }
     with open(j('_data', 'lastmod.json'), 'w', encoding='utf-8') as f:
@@ -350,6 +351,52 @@ def write_work_list(eligible, year_of):
     with open(os.path.join(ROOT, '_data', 'work_list.json'), 'w', encoding='utf-8') as f:
         json.dump({'years': groups}, f, ensure_ascii=False, indent=1)
     return groups
+
+
+# the categories that mean somebody else interviewed or quoted him
+PRESS_CATEGORIES = ('INTERVIEW', 'QUOTE', 'PODCAST')
+
+
+def write_press_list(eligible):
+    """What /press/ lists: _data/press.json with each post's month filled in
+    from the sheet, plus any interview, quote or podcast row that file does not
+    mention yet, so a new one shows up without anybody editing it."""
+    with open(os.path.join(ROOT, '_data', 'press.json'), encoding='utf-8') as f:
+        groups = json.load(f)['groups']
+    rows = {r['id'].strip(): r for r in eligible}
+    listed = {it['id'] for g in groups for it in g['items'] if 'id' in it}
+
+    def when(label):
+        words = (label or '').split()
+        if len(words) == 2 and words[0][:3].title() in MONTH_ABBR and words[1].isdigit():
+            return int(words[1]), MONTH_ABBR.index(words[0][:3].title()) + 1
+        return None
+
+    for eid, r in rows.items():
+        if eid in listed or (r.get('category') or '').strip().upper() not in PRESS_CATEGORIES:
+            continue
+        host = (r.get('link') or '').split('//')[-1].split('/')[0].lower()
+        host = host[4:] if host.startswith('www.') else host
+        groups[0]['items'].append({'id': eid, 'outlet': OUTLETS.get(host, (host, ''))[0],
+                                   'line': strip_tags(r.get('title') or '')})
+        print(f'  press: {eid} added by its category; give it a line in _data/press.json if it needs one')
+
+    for g in groups:
+        kept = []
+        for it in g['items']:
+            if 'id' in it and it['id'] not in rows:
+                print(f"  warning: _data/press.json lists {it['id']}, which is not a post; left out")
+                continue
+            ym = when(it.get('date') or rows.get(it.get('id'), {}).get('date'))
+            if not ym:
+                print(f"  warning: no usable date for {it.get('id') or it['url']} on /press/; left out")
+                continue
+            kept.append((ym, {**it, 'date': f'{MONTH_ABBR[ym[1] - 1]} {ym[0]}',
+                              'iso': f'{ym[0]}-{ym[1]:02d}'}))
+        g['items'] = [it for _, it in sorted(kept, key=lambda t: t[0], reverse=True)]
+    with open(os.path.join(ROOT, '_data', 'press_list.json'), 'w', encoding='utf-8') as f:
+        json.dump({'groups': groups}, f, ensure_ascii=False, indent=1)
+        f.write('\n')
 
 
 def write_featured(items):
@@ -684,6 +731,7 @@ def main():
     order, counts, year_of = write_year_index(eligible, featured)
     nav = write_nav(eligible, year_of)
     write_work_list(eligible, year_of)
+    write_press_list(eligible)
     print(f"generated {written} entry pages in work/")
     print(f"  featured: {featured}")
     dated = sum(1 for v in lastmod['entries'].values() if v)
