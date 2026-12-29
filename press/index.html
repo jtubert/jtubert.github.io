@@ -119,7 +119,9 @@ permalink: /press/
       <h2 id="names">Featured in</h2>
       <ul>
         {%- for it in names %}
-        <li><a {% if it.id %}href="/work/{{ it.id }}/"{% else %}href="{{ it.url | escape }}" target="_blank" rel="noopener noreferrer"{% endif %}><img src="/assets/press/{{ it.logo }}.png" alt="{{ it.short | default: it.outlet | escape }}" width="{{ it.w }}" height="{{ it.h }}" style="--w:{{ it.w }}">{% unless it.id %}<span class="sr-only"> (opens the original in a new tab)</span>{% endunless %}</a></li>
+        {%- comment -%} a logo opens the article itself where there is one; the rows below keep going to the posts {%- endcomment -%}
+        {%- assign out = it.source | default: it.url -%}
+        <li><a {% if out %}href="{{ out | escape }}" target="_blank" rel="noopener noreferrer"{% else %}href="/work/{{ it.id }}/"{% endif %}><img src="/assets/press/{{ it.logo }}.png" alt="{{ it.short | default: it.outlet | escape }}" width="{{ it.w }}" height="{{ it.h }}" style="--w:{{ it.w }}">{% if out %}<span class="sr-only"> (opens the original in a new tab)</span>{% endif %}</a></li>
         {%- endfor %}
       </ul>
     </section>

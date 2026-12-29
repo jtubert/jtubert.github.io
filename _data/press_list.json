@@ -22,6 +22,7 @@
      "outlet": "Telemundo 47",
      "line": "Where AI can be trusted, and why it needs control",
      "lang": "es",
+     "source": "https://www.telemundo47.com/video/noticias/local/la-inteligencia-articial-y-sus-aplicaciones-en-la-sociedad/2657083/",
      "date": "Sep 2026",
      "iso": "2026-09"
     },
@@ -34,6 +35,7 @@
      "outlet": "La Nación",
      "line": "What AI changes in advertising production, and what it does not",
      "lang": "es",
+     "source": "https://www.lanacion.com.ar/tecnologia/estamos-haciendo-campanas-100-prompteadas-sin-prender-camaras-el-detras-de-escena-de-una-industria-nid26092026/",
      "date": "Sep 2026",
      "iso": "2026-09"
     },
@@ -50,6 +52,7 @@
      "outlet": "LatinSpots",
      "line": "How Tombras has evolved across creativity, media, technology and AI",
      "lang": "es",
+     "source": "https://www.latinspots.com/noticia/creatividad-media-tecnologa-e-ia-la-evolucin-de-tombras-desde-ba/97755",
      "date": "Jun 2026",
      "iso": "2026-06"
     },
@@ -71,6 +74,7 @@
      "short": "NY1",
      "line": "Quili.AI, and the water cost of AI data centers",
      "lang": "es",
+     "source": "https://spectrumnoticias.com/us/noticias/noticias/2026/01/31/iniciativa-en-chile-busca-concientizar-sobre-los-efectos-ambientales-de-la-ia",
      "date": "Jan 2026",
      "iso": "2026-01"
     },
@@ -78,6 +82,7 @@
      "id": "angie",
      "outlet": "Angie Hernández",
      "line": "A conversation about AI for people outside advertising",
+     "source": "https://www.instagram.com/reel/DSdmyYxgKez/?igsh=MWhlOTd1ZXd5bjNpNA%3D%3D",
      "date": "Dec 2025",
      "iso": "2025-12"
     },
@@ -85,6 +90,7 @@
      "id": "posttalk",
      "outlet": "El Ojo de Iberoamérica",
      "line": "An interview straight after our talk on AI and agencies",
+     "source": "https://youtu.be/1JrpntUr7WU",
      "date": "Dec 2025",
      "iso": "2025-12"
     },
@@ -107,6 +113,7 @@
      "outlet": "LatinSpots",
      "line": "How creativity and technology work together at TombrasNiña",
      "lang": "es",
+     "source": "https://www.latinspots.com/noticia/tombrasnia-creatividad-y-tecnologa-unidas-para-innovar/89887",
      "date": "Jan 2025",
      "iso": "2025-01"
     },
@@ -115,6 +122,7 @@
      "outlet": "Adlatina",
      "line": "Why human creativity is irreplaceable, even with AI",
      "lang": "es",
+     "source": "https://www.adlatina.com/publicidad/juan-tubert-la-creatividad-humana-es-irremplazable-incluso-en-la-era-de-la-ia",
      "date": "Nov 2024",
      "iso": "2024-11"
     },
@@ -133,6 +141,7 @@
      "id": "emotional",
      "outlet": "Communication Arts",
      "line": "The Emotional AI: how agencies use AI as a creative tool",
+     "source": "https://www.commarts.com/columns/the-emotional-ai",
      "date": "May 2021",
      "iso": "2021-05"
     },
@@ -140,6 +149,7 @@
      "id": "podcast",
      "outlet": "R/GA FutureVision podcast",
      "line": "GPT-3, and technology for a human-first approach",
+     "source": "https://jtubert.medium.com/podcast-transcript-test-and-learn-exploring-technology-for-a-human-first-approach-8eba0edc2886",
      "date": "Oct 2020",
      "iso": "2020-10"
     },
@@ -154,6 +164,7 @@
      "id": "afrotech",
      "outlet": "AfroTech",
      "line": "How diversity in tech can help eliminate bias in AI",
+     "source": "https://afrotech.com/r-ga-tech-leaders-discuss-how-diversity-in-tech-can-help-eliminate-bias-in-ai",
      "date": "Nov 2019",
      "iso": "2019-11"
     },
@@ -179,6 +190,7 @@
      "id": "book",
      "outlet": "Book",
      "line": "You Work for Your User: How to Design User-Centric Products in the Age of AI, with Brian Hanley and Rick Barber",
+     "source": "https://www.amazon.com/dp/B0GK86JBSR",
      "date": "Feb 2026",
      "iso": "2026-02"
     },
@@ -194,6 +206,7 @@
      "date": "Jun 2021",
      "outlet": "CIO Applications",
      "line": "The future of chatbots",
+     "source": "https://www.cioapplications.com/magazines/June2021/Chatbot/",
      "iso": "2021-06"
     },
     {
@@ -218,6 +231,7 @@
      "id": "adweek",
      "outlet": "Adweek",
      "line": "Tech companies need to improve their voice assistants to make them inclusive for all users",
+     "source": "https://www.adweek.com/digital/tech-companies-need-to-improve-their-voice-assistants-to-make-them-inclusive-for-all-users/",
      "date": "Nov 2017",
      "iso": "2017-11"
     },
@@ -340,6 +354,7 @@
      "id": "adage",
      "outlet": "Ad Age",
      "line": "Tombras named Agency of the Year",
+     "source": "https://adage.com/article/special-report-agency-list-creativity-awards/tombras-best-agencies-2025/2603541/",
      "date": "Apr 2025",
      "iso": "2025-04"
     },
@@ -347,6 +362,7 @@
      "id": "freezerflag",
      "outlet": "Ad Age",
      "line": "The Steak-umm Freezer Flag",
+     "source": "https://adage.com/creativity/work/steak-umm-made-freezer-flag-so-you-can-always-find-it-your-mess-fridge/2604536/",
      "date": "Apr 2025",
      "iso": "2025-04"
     },
@@ -354,6 +370,7 @@
      "id": "argentina",
      "outlet": "Ad Age",
      "line": "Tombras acquires the Argentine agency Niña",
+     "source": "https://adage.com/article/agency-news/tombras-acquires-argentine-agency-nina/2575451/",
      "date": "Aug 2024",
      "iso": "2024-08"
     },
@@ -376,6 +393,7 @@
      "id": "googlepods",
      "outlet": "Ad Age",
      "line": "How Tombras used AI to create 6,000 location-based ads for PODS",
+     "source": "https://adage.com/article/special-report-cannes-lions/how-tombras-used-ai-create-6000-location-based-ads-pods/2566186",
      "date": "Jun 2024",
      "iso": "2024-06"
     },
@@ -383,6 +401,7 @@
      "id": "independent",
      "outlet": "Ad Age",
      "line": "Tombras named Independent Agency of the Year",
+     "source": "https://adage.com/article/special-report-agency-list-creativity-awards/best-agencies-2024-tombras/2542871",
      "date": "Mar 2024",
      "iso": "2024-03"
     },
@@ -390,6 +409,7 @@
      "id": "deepfake",
      "outlet": "Ad Age",
      "line": "Steak-umm warns of the dangers of deepfakes with DeepSteaks",
+     "source": "https://adage.com/article/marketing-news-strategy/steak-umm-warns-dangers-deepfakes-deepsteaks-prank-video/2525681",
      "date": "Nov 2023",
      "iso": "2023-11"
     },
@@ -401,6 +421,7 @@
      "id": "forty",
      "outlet": "Campaign US",
      "line": "40 Over 40 honorees, 2023",
+     "source": "https://www.campaignlive.com/article/meet-2023-campaign-us-40-40-honorees/1829690",
      "date": "Jul 2023",
      "iso": "2023-07"
     },
@@ -408,6 +429,7 @@
      "id": "meataversity",
      "outlet": "Muse by Clios",
      "line": "Steak-umm enters the metaverse with the Meataversity",
+     "source": "https://musebyclios.com/advertising/steak-umm-isnt-messing-around-as-it-enters-the-metaverse/",
      "date": "Nov 2022",
      "iso": "2022-11"
     },
@@ -422,6 +444,7 @@
      "id": "alexa",
      "outlet": "Campaign US",
      "line": "R/GA creates a Spartan Alexa skill for Assassin's Creed",
+     "source": "https://www.campaignlive.com/article/r-ga-creates-spartan-alexa-skill-new-assassins-creed-game/1493253",
      "date": "Aug 2019",
      "iso": "2019-08"
     }

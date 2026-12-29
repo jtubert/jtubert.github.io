@@ -34,7 +34,11 @@ Everything is driven from one Google Sheet, and every entry appears twice:
    sheet's title until it gets a line in `press.json`. The counts at the top are
    computed from that list. The logos under them are the items with `featured`
    set, in that order, from `assets/press/`: cut from a graphic he supplied
-   (December 2026) and not redrawn or recoloured. "Featured in" covers him and
+   (December 2026) and not redrawn or recoloured. **A logo opens the article
+   itself** in a new tab, from the post's sheet `link` (`source` in
+   `press_list.json`), and falls back to the post only when it has no outside
+   link; the rows in the list still go to the posts. He asked for this in
+   December 2026, after the La Nación logo led to his page. "Featured in" covers him and
    the work, since AP and Fast Company do not name him. Left out on purpose:
    staff announcements that only list his name, reprints of one press release,
    and LBB's "Soul of Production", which interviews Chad Hopenwasser. On phones the

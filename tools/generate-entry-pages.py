@@ -391,7 +391,14 @@ def write_press_list(eligible):
             if not ym:
                 print(f"  warning: no usable date for {it.get('id') or it['url']} on /press/; left out")
                 continue
-            kept.append((ym, {**it, 'date': f'{MONTH_ABBR[ym[1] - 1]} {ym[0]}',
+            extra = {}
+            if 'id' in it:
+                # the post's own outside link, so a featured logo can open the
+                # article itself; posts with none keep pointing at their page
+                link = (rows[it['id']].get('link') or '').strip()
+                if not blank(link) and link.startswith('http') and 'jtubert.com' not in link.split('/')[2]:
+                    extra['source'] = link
+            kept.append((ym, {**it, **extra, 'date': f'{MONTH_ABBR[ym[1] - 1]} {ym[0]}',
                               'iso': f'{ym[0]}-{ym[1]:02d}'}))
         g['items'] = [it for _, it in sorted(kept, key=lambda t: t[0], reverse=True)]
     with open(os.path.join(ROOT, '_data', 'press_list.json'), 'w', encoding='utf-8') as f:
