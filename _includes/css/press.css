@@ -2,26 +2,6 @@
    they are three columns. The whole row is the link. */
 .wrap-press{max-width:62rem}
 .press-intro{font-size:1.14rem;line-height:1.6;margin:0 0 2.4rem;max-width:40rem;text-wrap:pretty}
-/* the counts at the top, drawn as the logo's three lines ending in dots */
-.press-stats{margin:0 0 3rem;padding:1.4rem 1.4rem 1.6rem;border-radius:12px;background:var(--dark);color:#fff}
-.press-total{margin:0 0 1rem;font-size:1rem;font-weight:600;color:#c9c5bd}
-.press-total b{margin-right:.15em;font-size:2.6rem;font-weight:800;letter-spacing:-.03em;line-height:1;color:#fff}
-.press-stats ul{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
-.press-stats a{
-	display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.55rem 1rem;align-items:baseline;
-	padding:.45rem 0 .7rem;color:#fff;text-decoration:none;
-}
-.press-stat-label{font-weight:600}
-.press-stat-n{font-size:1.35rem;font-weight:800;line-height:1}
-.press-stats a:hover .press-stat-label{text-decoration:underline;text-underline-offset:.2em}
-.press-stat-line{grid-column:1 / -1;position:relative;height:4px;border-radius:2px;background:#fff}
-.press-stat-line::after{content:"";position:absolute;right:0;top:50%;width:14px;height:14px;border-radius:50%;background:inherit;transform:translateY(-50%)}
-.press-stats li:first-child .press-stat-line{background:var(--accent)}
-@media (min-width:48rem){
-	.press-stats{padding:1.8rem 2rem 1.9rem;display:grid;grid-template-columns:12rem minmax(0,1fr);gap:2rem;align-items:center}
-	.press-total{margin:0}
-	.press-total b{display:block;margin:0 0 .3rem;font-size:4.4rem}
-}
 /* the outlets' logos, all at one scale so they keep the balance of the graphic
    they came from; --w is each one's own width in pixels */
 .press-names{margin:0 0 3.4rem}

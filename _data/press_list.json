@@ -42,7 +42,7 @@
     {
      "url": "https://www.latinspots.com/latin_tv/tombras-nina-balance-cannes-2026/3320",
      "date": "Jul 2026",
-     "outlet": "LatinSpots TV",
+     "outlet": "LatinSpots",
      "line": "How Fragmental Medal, our Cannes Lions work for Gatorade, was made",
      "lang": "es",
      "iso": "2026-07"
@@ -70,7 +70,7 @@
      "w": 88,
      "h": 106,
      "id": "ny1",
-     "outlet": "NY1 and Spectrum Noticias",
+     "outlet": "NY1",
      "short": "NY1",
      "line": "Quili.AI, and the water cost of AI data centers",
      "lang": "es",
@@ -147,7 +147,7 @@
     },
     {
      "id": "podcast",
-     "outlet": "R/GA FutureVision podcast",
+     "outlet": "FutureVision podcast",
      "line": "GPT-3, and technology for a human-first approach",
      "source": "https://jtubert.medium.com/podcast-transcript-test-and-learn-exploring-technology-for-a-human-first-approach-8eba0edc2886",
      "date": "Oct 2020",

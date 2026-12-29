@@ -10,7 +10,7 @@
     {"featured": 7, "logo": "lanacion", "w": 252, "h": 30, "id": "lanacion", "outlet": "La Nación", "line": "What AI changes in advertising production, and what it does not", "lang": "es"},
     {"id": "latinspot", "outlet": "LatinSpots", "line": "How Tombras has evolved across creativity, media, technology and AI", "lang": "es"},
     {"url": "https://www.latinspots.com/noticia/gonzalo-vecino-y-juan-tubert-cmo-usar-la-ia-para-construir-una-agencia-ms-eficiente/95438", "date": "February 2026", "outlet": "LatinSpots", "line": "How to use AI to build a more efficient agency, with Gonzalo Vecino", "lang": "es"},
-    {"featured": 9, "logo": "ny1", "w": 88, "h": 106, "id": "ny1", "outlet": "NY1 and Spectrum Noticias", "short": "NY1", "line": "Quili.AI, and the water cost of AI data centers", "lang": "es"},
+    {"featured": 9, "logo": "ny1", "w": 88, "h": 106, "id": "ny1", "outlet": "NY1", "short": "NY1", "line": "Quili.AI, and the water cost of AI data centers", "lang": "es"},
     {"id": "angie", "outlet": "Angie Hernández", "line": "A conversation about AI for people outside advertising"},
     {"id": "posttalk", "outlet": "El Ojo de Iberoamérica", "line": "An interview straight after our talk on AI and agencies"},
     {"url": "https://www.uschamber.com/co/good-company/launch-pad/ai-dooh-advertising-optimization", "date": "September 2025", "outlet": "US Chamber of Commerce", "line": "How brands are using AI in digital out-of-home advertising"},
@@ -18,13 +18,13 @@
     {"id": "human", "outlet": "Adlatina", "line": "Why human creativity is irreplaceable, even with AI", "lang": "es"},
     {"featured": 10, "logo": "thinkwithgoogle", "w": 121, "h": 114, "url": "https://business.google.com/us/think/ai-excellence/tombras-ai-powered-ad-campaign/", "date": "October 2024", "outlet": "Think with Google", "line": "Creating the impossible ad with AI: the PODS campaign"},
     {"id": "emotional", "outlet": "Communication Arts", "line": "The Emotional AI: how agencies use AI as a creative tool"},
-    {"id": "podcast", "outlet": "R/GA FutureVision podcast", "line": "GPT-3, and technology for a human-first approach"},
+    {"id": "podcast", "outlet": "FutureVision podcast", "line": "GPT-3, and technology for a human-first approach"},
     {"url": "https://jtubert.medium.com/the-data-that-most-people-use-to-train-their-artificial-intelligence-models-comes-with-a-built-in-4190cae82f55", "date": "July 2020", "outlet": "HackTown", "line": "Why the data most people use to train AI comes with a built-in bias"},
     {"id": "afrotech", "outlet": "AfroTech", "line": "How diversity in tech can help eliminate bias in AI"},
     {"url": "https://interact.org.ar/news-inteligencia-artificial-el-diferencial-est-en-el-contexto-y-el-criterio-humano", "date": "October 2026", "outlet": "Interact Argentina", "line": "The edge in AI is context and human judgment, on my Lab IA talk", "lang": "es"},
     {"url": "https://www.uschamber.com/co/good-company/launch-pad/ultramodern-for-niche-businesses", "date": "December 2025", "outlet": "US Chamber of Commerce", "line": "Three businesses using ultramodern tech in niche ways"},
     {"featured": 1, "logo": "forbes", "w": 222, "h": 60, "url": "https://www.forbes.com/sites/shelleyzalis/2019/04/10/what-do-you-wish-for-your-child-in-the-workplace/", "date": "April 2019", "outlet": "Forbes", "line": "What do you wish for your child in the workplace?"},
-    {"url": "https://www.latinspots.com/latin_tv/tombras-nina-balance-cannes-2026/3320", "date": "July 2026", "outlet": "LatinSpots TV", "line": "How Fragmental Medal, our Cannes Lions work for Gatorade, was made", "lang": "es"}
+    {"url": "https://www.latinspots.com/latin_tv/tombras-nina-balance-cannes-2026/3320", "date": "July 2026", "outlet": "LatinSpots", "line": "How Fragmental Medal, our Cannes Lions work for Gatorade, was made", "lang": "es"}
    ]
   },
   {

@@ -81,33 +81,6 @@ permalink: /press/
     <h1>Press and articles</h1>
     <p class="press-intro">Interviews I have given, articles I have written, and stories about the work. Writing about me or booking a talk? There is a <a href="/bio/">short bio</a> you can use.</p>
 
-    {%- comment -%}
-      Counted from the list, so they cannot go stale. The lines are the logo's:
-      each is as long as its count, against the longest of the three.
-    {%- endcomment -%}
-    {%- assign total = 0 -%}{%- assign most = 0 -%}{%- assign since = 9999 -%}
-    {%- for g in site.data.press_list.groups -%}
-      {%- assign n = g.items | size -%}
-      {%- assign total = total | plus: n -%}
-      {%- if n > most -%}{%- assign most = n -%}{%- endif -%}
-      {%- assign first = g.items | last -%}
-      {%- assign y = first.iso | slice: 0, 4 | plus: 0 -%}
-      {%- if y < since -%}{%- assign since = y -%}{%- endif -%}
-    {%- endfor %}
-    <div class="press-stats">
-      <p class="press-total"><b>{{ total }}</b> pieces since {{ since }}</p>
-      <ul>
-        {%- for g in site.data.press_list.groups %}
-        {%- assign n = g.items | size %}
-        <li><a href="#{{ g.id }}">
-          <span class="press-stat-label">{{ g.title }}</span>
-          <span class="press-stat-n">{{ n }}</span>
-          <span class="press-stat-line" style="width:{{ n | times: 100 | divided_by: most }}%" aria-hidden="true"></span>
-        </a></li>
-        {%- endfor %}
-      </ul>
-    </div>
-
     {%- comment -%} the best-known outlets, cut from the graphic Juan supplied and otherwise untouched {%- endcomment -%}
     {%- assign names = "" | split: "" -%}
     {%- for g in site.data.press_list.groups -%}

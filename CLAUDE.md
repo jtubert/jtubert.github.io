@@ -31,8 +31,9 @@ Everything is driven from one Google Sheet, and every entry appears twice:
    outside link with no post (`url`, with its own `date`). The generator fills in
    post dates, sorts, and writes `_data/press_list.json`. **A new sheet row filed
    as INTERVIEW, QUOTE or PODCAST joins the first group by itself**, with the
-   sheet's title until it gets a line in `press.json`. The counts at the top are
-   computed from that list. The logos under them are the items with `featured`
+   sheet's title until it gets a line in `press.json`. A box of counts drawn as
+   the logo's lines once topped the page; he did not like it and it was removed
+   (December 2026). The logos are the items with `featured`
    set, in that order, from `assets/press/`: cut from a graphic he supplied
    (December 2026) and not redrawn or recoloured. **A logo opens the article
    itself** in a new tab, from the post's sheet `link` (`source` in
