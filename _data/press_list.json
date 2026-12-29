@@ -138,12 +138,26 @@
      "iso": "2024-10"
     },
     {
+     "url": "https://www.adweek.com/creativity/ai-tool-shows-how-machine-learning-could-make-video-editing-more-efficient/",
+     "date": "Jul 2021",
+     "outlet": "Adweek",
+     "line": "How machine learning could make video editing more efficient",
+     "iso": "2021-07"
+    },
+    {
      "id": "emotional",
      "outlet": "Communication Arts",
      "line": "The Emotional AI: how agencies use AI as a creative tool",
      "source": "https://www.commarts.com/columns/the-emotional-ai",
      "date": "May 2021",
      "iso": "2021-05"
+    },
+    {
+     "url": "https://adage.com/article/special-report-ces/can-technology-save-ces/2303641",
+     "date": "Jan 2021",
+     "outlet": "Ad Age",
+     "line": "Can technology save CES?",
+     "iso": "2021-01"
     },
     {
      "id": "podcast",
@@ -178,6 +192,13 @@
      "outlet": "Forbes",
      "line": "What do you wish for your child in the workplace?",
      "iso": "2019-04"
+    },
+    {
+     "url": "https://www.contagious.com/en/article/insight-an-strategy-volvo-reality",
+     "date": "Jan 2015",
+     "outlet": "Contagious",
+     "line": "Insight and strategy: Volvo Reality",
+     "iso": "2015-01"
     }
    ]
   },
@@ -269,6 +290,20 @@
      "outlet": "R/GA",
      "line": "Parse @RGA",
      "iso": "2013-03"
+    },
+    {
+     "url": "/writing/browserless-javascript-testing/",
+     "date": "Jul 2012",
+     "outlet": "R/GA",
+     "line": "Browserless JavaScript testing",
+     "iso": "2012-07"
+    },
+    {
+     "url": "/writing/rapid-development-with-paas-providers/",
+     "date": "Jun 2012",
+     "outlet": "R/GA",
+     "line": "Rapid development with PaaS providers",
+     "iso": "2012-06"
     },
     {
      "url": "https://medium.com/@jtubert/automation-with-open-standards-25e476b9e9b9",

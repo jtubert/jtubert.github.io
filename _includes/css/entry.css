@@ -87,8 +87,6 @@ h1{
    Answer first: the paragraph under the name is the one answer engines quote,
    so it is set larger than everything after it. Each question below leads with
    its own direct answer in ink, and the detail follows in the quieter colour. */
-.about-nav{margin:-1rem 0 1.8rem;font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-.about-nav a{text-decoration:none}
 .about-head{display:flex;align-items:center;gap:1.1rem;margin-bottom:1.1rem}
 .about-head h1{margin:0}
 .about-tag{margin:.3rem 0 0;font-size:1rem;line-height:1.35;font-weight:700;color:var(--ink-3)}
@@ -98,6 +96,11 @@ h1{
 /* /bio/: prose, sized like the about answer and an entry body */
 .bio p{margin:0 0 1.15rem;font-size:1.06rem;line-height:1.65;color:var(--ink-2);text-wrap:pretty}
 .bio p:first-child{font-size:1.14rem;color:var(--ink)}
+/* /writing/<slug>/: his old articles, republished from the Wayback Machine */
+.article h2{font-size:1.15rem;margin:1.8rem 0 .7rem}
+.article ul{margin:0 0 1.15rem;padding-left:1.2rem;color:var(--ink-2);line-height:1.65}
+.article pre{margin:0 0 1.15rem;padding:1rem;overflow-x:auto;background:var(--surface);border:1px solid var(--hair);border-radius:6px;font-size:.84rem;line-height:1.5}
+.article-note{font-size:.9rem;color:var(--ink-3);border-top:1px solid var(--hair);padding-top:1rem;margin-top:1.5rem}
 .about-updated{font-size:.76rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:0 0 1.2rem}
 .qa{border-top:1px solid var(--hair);padding-top:1.5rem;margin-top:1.5rem}
 .qa h2{font-size:1.18rem;font-weight:800;letter-spacing:-.015em;line-height:1.3;margin:0 0 .55rem;text-wrap:pretty}

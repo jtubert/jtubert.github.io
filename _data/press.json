@@ -24,7 +24,10 @@
     {"url": "https://interact.org.ar/news-inteligencia-artificial-el-diferencial-est-en-el-contexto-y-el-criterio-humano", "date": "October 2026", "outlet": "Interact Argentina", "line": "The edge in AI is context and human judgment, on my Lab IA talk", "lang": "es"},
     {"url": "https://www.uschamber.com/co/good-company/launch-pad/ultramodern-for-niche-businesses", "date": "December 2025", "outlet": "US Chamber of Commerce", "line": "Three businesses using ultramodern tech in niche ways"},
     {"featured": 1, "logo": "forbes", "w": 222, "h": 60, "url": "https://www.forbes.com/sites/shelleyzalis/2019/04/10/what-do-you-wish-for-your-child-in-the-workplace/", "date": "April 2019", "outlet": "Forbes", "line": "What do you wish for your child in the workplace?"},
-    {"url": "https://www.latinspots.com/latin_tv/tombras-nina-balance-cannes-2026/3320", "date": "July 2026", "outlet": "LatinSpots", "line": "How Fragmental Medal, our Cannes Lions work for Gatorade, was made", "lang": "es"}
+    {"url": "https://www.latinspots.com/latin_tv/tombras-nina-balance-cannes-2026/3320", "date": "July 2026", "outlet": "LatinSpots", "line": "How Fragmental Medal, our Cannes Lions work for Gatorade, was made", "lang": "es"},
+    {"url": "https://www.adweek.com/creativity/ai-tool-shows-how-machine-learning-could-make-video-editing-more-efficient/", "date": "July 2021", "outlet": "Adweek", "line": "How machine learning could make video editing more efficient"},
+    {"url": "https://adage.com/article/special-report-ces/can-technology-save-ces/2303641", "date": "January 2021", "outlet": "Ad Age", "line": "Can technology save CES?"},
+    {"url": "https://www.contagious.com/en/article/insight-an-strategy-volvo-reality", "date": "January 2015", "outlet": "Contagious", "line": "Insight and strategy: Volvo Reality"}
    ]
   },
   {
@@ -41,6 +44,8 @@
     {"url": "https://jtubert.medium.com/7-things-you-probably-didnt-know-about-ibeacons-ce15bc42b2dd", "date": "August 2014", "outlet": "Medium", "line": "7 things you probably didn't know about iBeacons"},
     {"url": "https://jtubert.medium.com/5-tips-for-getting-the-most-out-of-your-baas-4e5bd2b0e37e", "date": "June 2014", "outlet": "R/GA", "line": "5 tips for getting the most out of your BaaS"},
     {"url": "https://jtubert.medium.com/8-things-to-consider-when-selecting-a-baas-provider-f34d558d2702", "date": "July 2013", "outlet": "R/GA", "line": "8 things to consider when selecting a BaaS provider"},
+    {"url": "/writing/browserless-javascript-testing/", "date": "July 2012", "outlet": "R/GA", "line": "Browserless JavaScript testing"},
+    {"url": "/writing/rapid-development-with-paas-providers/", "date": "June 2012", "outlet": "R/GA", "line": "Rapid development with PaaS providers"},
     {"url": "https://medium.com/@jtubert/automation-with-open-standards-25e476b9e9b9", "date": "August 2011", "outlet": "R/GA", "line": "Automation with open standards"},
     {"url": "https://www.linkedin.com/posts/jtubert_ai-cto-leadership-activity-7408873024784842752-SjB2", "date": "December 2025", "outlet": "LinkedIn", "line": "The CTO's paradox: leading AI innovation with intention"},
     {"url": "https://jtubert.medium.com/parse-rga-850222a48071", "date": "March 2013", "outlet": "R/GA", "line": "Parse @RGA"}

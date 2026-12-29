@@ -58,3 +58,14 @@ knows_about:
 
 member_of: International Academy of Digital Arts and Sciences   # /work/judge/
 award: Campaign US 40 Over 40, 2023                            # /work/forty/
+
+# From his LinkedIn profile (data export of December 29, 2026); he asked for
+# these to be added in December 2026.
+alumni_of:
+  name: School of Visual Arts
+  url: https://sva.edu/
+  degree: BFA
+  years: 1993 to 1997
+languages:
+  - English
+  - Spanish

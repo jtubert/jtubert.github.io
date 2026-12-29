@@ -1,0 +1,80 @@
+---
+layout: null
+---
+{%- comment -%}
+  An article he wrote for a site that no longer exists, republished here from
+  the Wayback Machine copy so the press page has something to link to. Front
+  matter: title, description, published (ISO date), source (the original
+  publication's name), original (the dead URL) and archive (the Wayback copy).
+{%- endcomment -%}
+{%- assign p = site.data.person -%}
+{%- assign url = site.url | append: page.url -%}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{% include analytics.html %}
+<title>{{ page.title }} — {{ p.display_name }}</title>
+<meta name="description" content="{{ page.description | escape }}">
+<link rel="canonical" href="{{ url }}">
+{% include favicons-site.html %}
+{% include logo-draw.html %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>{% include css/site.css %}{% include css/entry.css %}</style>
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="{{ url }}">
+<meta property="og:title" content="{{ page.title | escape }}">
+<meta property="og:description" content="{{ page.description | escape }}">
+<meta property="og:image" content="{{ site.url }}{{ p.image }}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:creator" content="@{{ site.twitter_username }}">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {% include jsonld/website.html %},
+    {% include jsonld/person.html %},
+    {
+      "@type": "BlogPosting",
+      "@id": "{{ url }}#article",
+      "url": "{{ url }}",
+      "headline": {{ page.title | jsonify }},
+      "description": {{ page.description | jsonify }},
+      "datePublished": "{{ page.published }}T00:00:00-04:00",
+      "author": { "@id": {{ p.id | jsonify }} },
+      "isPartOf": { "@id": "{{ site.url }}/#website" },
+      "citation": {{ page.archive | jsonify }},
+      "inLanguage": "en"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+{% include masthead.html here="press" %}
+<div class="wrap">
+
+  <main class="about">
+    <h1>{{ page.title }}</h1>
+    <p class="about-updated">{{ page.source }} &middot; <time datetime="{{ page.published }}">{{ page.published | date: "%B %-d, %Y" }}</time></p>
+
+    <div class="bio article">
+{{ content }}
+    </div>
+
+    <p class="article-note">First published on the {{ page.source }}, which is no longer online. This copy is from the <a href="{{ page.archive }}" target="_blank" rel="noopener noreferrer">Wayback Machine's archive</a>.</p>
+
+    <p class="backlink">
+      <a href="/press/">Press and writing</a>
+      &middot; <a href="/work/">All {{ site.data.nav.total }} posts</a>
+    </p>
+  </main>
+</div>
+{% include site-footer.html %}
+</body>
+</html>

@@ -15,6 +15,8 @@
   "worksFor": { "@type": "Organization", "name": {{ p.employer.name | jsonify }}, "url": {{ p.employer.url | jsonify }} },
   "memberOf": { "@type": "Organization", "name": {{ p.member_of | jsonify }} },
   "award": {{ p.award | jsonify }},
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": {{ p.alumni_of.name | jsonify }}, "url": {{ p.alumni_of.url | jsonify }} },
+  "knowsLanguage": {{ p.languages | jsonify }},
   "knowsAbout": {{ p.knows_about | jsonify }},
   "image": "{{ site.url }}{{ p.image }}",
   "url": "{{ site.url }}/about/",

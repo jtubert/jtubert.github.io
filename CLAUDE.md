@@ -43,7 +43,9 @@ Everything is driven from one Google Sheet, and every entry appears twice:
    the work, since AP and Fast Company do not name him. Left out on purpose:
    staff announcements that only list his name, reprints of one press release,
    and LBB's "Soul of Production", which interviews Chad Hopenwasser. On phones the
-   header has no room for the link; the footer, `/about/` and `/bio/` carry it.
+   header has no room for the link; the footer carries it. A small row of links
+   under the header on `/press/`, `/about/` and `/bio/` repeated the header; he
+   had it removed (December 2026).
 
 ## Content pipeline
 
@@ -438,6 +440,15 @@ the video instead.
 - **About page facts were confirmed by the user in September 2026**: Tombras as
   "an independent advertising agency", "Buenos Aires, Argentina" as where he is
   from, `x.com/jtubert` as his, and both R/GA titles.
+- **Education, languages and the awards table on `/about/`** come from his
+  LinkedIn data export (December 2026), not from a `/work/` page: a BFA from the
+  School of Visual Arts (1993 to 1997), English and Spanish, and the awards his
+  work won, worded as the teams' awards rather than his own. Person.`award`
+  stays his personal honour only. A 2011 Cannes Grand Prix on LinkedIn is left
+  out because its entry names no campaign.
+- **`/writing/<slug>/`** holds his old R/GA Tech Blog posts, republished from
+  the Wayback Machine (`_layouts/article.html`). R/GA FutureVision pages could
+  not be recovered: the archive kept only R/GA's 404 shell.
 - **He started at Tombras in April 2022**, not June: his LinkedIn post announcing
   the role is dated April 18, 2022 (the "leaving R/GA" post, April 8), which is
   what Crunchbase and The Org say. Corrected in October 2026 in `person.yml`,

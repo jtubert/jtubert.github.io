@@ -73,10 +73,6 @@ permalink: /press/
 {% include masthead.html here="press" %}
 <div class="wrap wrap-press">
 
-  <nav class="about-nav" aria-label="Site">
-    <a href="/about/">About</a> &middot; <a href="/bio/">Bio</a> &middot; <a href="/work/">All {{ site.data.nav.total }} posts</a>
-  </nav>
-
   <main>
     <h1>Press and articles</h1>
     <p class="press-intro">Interviews I have given, articles I have written, and stories about the work. Writing about me or booking a talk? There is a <a href="/bio/">short bio</a> you can use.</p>
@@ -105,9 +101,9 @@ permalink: /press/
       <p class="press-note">{{ g.note }}</p>
       <ul class="press-list">
         {%- for it in g.items %}
-        <li><a class="press-row" {% if it.id %}href="/work/{{ it.id }}/"{% else %}href="{{ it.url | escape }}" target="_blank" rel="noopener noreferrer"{% endif %}>
+        <li><a class="press-row" {% if it.id %}href="/work/{{ it.id }}/"{% else %}href="{{ it.url | escape }}"{% unless it.url contains "/writing/" %} target="_blank" rel="noopener noreferrer"{% endunless %}{% endif %}>
           <span class="press-outlet">{{ it.outlet | escape }}</span>
-          <span class="press-line">{{ it.line | escape }}{% unless it.id %}<svg class="press-out" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg><span class="sr-only"> (opens the original in a new tab)</span>{% endunless %}</span>
+          <span class="press-line">{{ it.line | escape }}{% unless it.id or it.url contains "/writing/" %}<svg class="press-out" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg><span class="sr-only"> (opens the original in a new tab)</span>{% endunless %}</span>
           <span class="press-when"><time datetime="{{ it.iso }}">{{ it.date }}</time>{% if it.lang == "es" %} &middot; Spanish{% endif %}</span>
         </a></li>
         {%- endfor %}
