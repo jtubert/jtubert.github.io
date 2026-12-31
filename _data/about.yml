@@ -51,7 +51,8 @@
 
 - q: Where did Juan Tubert work before Tombras?
   lead: >-
-    At R/GA, for seventeen years, until 2022. He joined when Flash was how
+    At R/GA, for seventeen years, until 2022, where he led the US technology
+    team and co-founded R/GA Buenos Aires. He joined when Flash was how
     interesting work was built on the web and left when the interesting problems
     had moved to machine learning.
   more: >-
@@ -61,7 +62,23 @@
     and SVP and head of technology in New York, when he
     <a href="/work/podcast/">discussed GPT-3 on R/GA's FutureVision podcast</a>
     in 2020.</p>
-    <p class="src">Source: <a href="/work/rga_flash/">After 17 years at R/GA</a></p>
+    <ul>
+    <li>He co-founded R/GA Buenos Aires and started its near-shoring practice in
+    Argentina.</li>
+    <li>He led the technology practice at R/GA San Francisco, then returned to
+    New York in 2020.</li>
+    <li>He helped build a way of working inside major technology clients such as
+    Google and Airbnb, with cross-functional teams embedded at the client.</li>
+    <li>Work he was part of there includes Nike+, which won a Grand Andy; Pay with
+    a Tweet, a Cannes Lions Grand Prix; Love Has No Labels for the Ad Council;
+    BotBot, a Cannes Silver Lion; and <a href="/work/alexa/">Alexios</a>, the
+    Spartan Alexa skill for Ubisoft, a D&amp;AD Pencil. The full list is in the
+    awards table below.</li>
+    <li>He wrote for R/GA's Tech Blog, including posts on
+    <a href="/writing/browserless-javascript-testing/">browserless JavaScript testing</a>
+    and <a href="/writing/rapid-development-with-paas-providers/">building on PaaS providers</a>.</li>
+    </ul>
+    <p class="src">Sources: <a href="/work/rga_flash/">After 17 years at R/GA</a> and his <a href="/bio/">bio</a></p>
 
 - q: What book did Juan Tubert write?
   lead: >-
